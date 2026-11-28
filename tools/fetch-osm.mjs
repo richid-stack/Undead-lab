@@ -35,6 +35,7 @@ const query = `[out:json][timeout:180];
   node["railway"](${b});
   way["waterway"](${b});
   way["natural"](${b});
+  node["natural"](${b});
   way["landuse"](${b});
   way["leisure"](${b});
   way["barrier"](${b});
@@ -49,7 +50,7 @@ const query = `[out:json][timeout:180];
   node["tourism"](${b});
   node["man_made"](${b});
 );
-out geom tags;`;
+out geom;`;
 
 const centre = [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2];
 console.log(`Area "${name}", box ${b}`);
