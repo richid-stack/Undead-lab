@@ -42,7 +42,7 @@ World is streamed in ~100 m chunks. Harmattan haze is both a look and a cheap wa
 
 ## The Legon pipeline (what is built next)
 
-1. `tools/fetch-osm.mjs` pulls OpenStreetMap data for the campus area (the sandbox can't reach the OSM servers, so it runs in a GitHub Action or on your PC and commits the result).
+1. `tools/fetch-osm.mjs` pulls OpenStreetMap data for the campus area (the sandbox can't reach the OSM servers, so it runs in the "Fetch OSM" GitHub Action, which commits the result; `data/osm/legon.json` exists since 2026-11-28).
 2. A builder turns footprints, roads, rails, drains, fences, power lines and landmarks into the game world, in local metres, with chunking.
 3. Landmarks get **hand-dressed** with your reference photos.
 4. Materials swap to real PBR sets; lighting is baked.

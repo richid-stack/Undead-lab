@@ -40,7 +40,7 @@ Still to do: crouch, gamepad, interaction prompts (doors, shops), day/night cycl
 ## M4: Real-place world from OpenStreetMap
 Pipeline (all scripted, repeatable for any neighbourhood):
 1. **Fetch** buildings, roads, footpaths, water/drains, landmarks, shops for a chosen area via the Overpass API.
-   The AI workspace cannot reach Overpass, so this runs on your machine or in a GitHub Action, which commits the result to `data/osm/`.
+   The AI workspace cannot reach Overpass itself, so this runs in the "Fetch OSM" GitHub Action (installed in `.github/workflows/fetch-osm.yml`; the assistant can start it), which commits the result to `data/osm/`, or on your machine with `npm run osm`.
 2. **Build**: project lat/lon to local metres; extrude building footprints (height from `height` / `building:levels`, else a style default);
    roads as ribbons by road class; kerbs, open drains, pavements, shoulders of red laterite; terrain from a public elevation model.
 3. **Dress** with Ghanaian detail by rule: compound houses with walls, gates and courtyards; corrugated-zinc and pitched roofs; shopfronts and kiosks;
@@ -48,7 +48,7 @@ Pipeline (all scripted, repeatable for any neighbourhood):
 4. **Stream** the world in ~100 m chunks with instanced props, building LODs and a baked navmesh per chunk.
 5. **Attribution**: "© OpenStreetMap contributors" in-game.
 
-**First area: University of Ghana, Legon and its surroundings** (Madina, Okponglo, Haatso, East Legon), chosen by the project owner, who knows it well. Run `npm run osm` (or the "Fetch OSM" Action, template in `docs/workflows/fetch-osm.yml`) to download the data into `data/osm/legon.json`.
+**First area: University of Ghana, Legon and its surroundings** (Madina, Okponglo, Haatso, East Legon), chosen by the project owner, who knows it well. **Done (2026-11-28):** `data/osm/legon.json` holds the real data (box 5.630,-0.205 to 5.668,-0.170: 5,346 elements: 2,866 buildings, 1,685 roads and paths, 158 power items, 50 barriers; named places include the Balme Library, Great Hall, Legon Main Entrance, Commonwealth / Mensah Sarbah / Akuafo / Volta / Jubilee halls, the Night Market, the Sports Stadium and the University hospitals). No railway lies inside the box, so the story's Line stays an imagined addition. Re-run the Action with another box to fetch other areas.
 Start with one small area (a few hundred metres, around the Night Market and library) as a vertical slice, then widen to the whole campus, then the surroundings, then more of Accra.
 Design the data format so it scales to the wider country, but do not build all of it up front.
 
