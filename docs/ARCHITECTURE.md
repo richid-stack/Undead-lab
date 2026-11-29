@@ -74,3 +74,10 @@ Everything procedural lives in shaders and JS. Nothing is baked into the GLB fil
 `window.__game` (while playing: `player`, `cam`, `input`, `P`, `level`, `range`, `weapons`, `audio`, `simulate(sec)` to step physics without rendering), `__enterPlay()`, `__playing`.
 
 `window.__col(id, view)`, `__view(name)`, `__camera`, `__setAnim(name)`, `__q(tier)`, `__stop()`, `__cols`, `__ready`, `__frames`.
+
+## Legon map (`src/game/legon.js`, `src/game/pbr.js`)
+
+`buildLegon(P, { say })` fetches `data/osm/legon.json` (bundled as a hashed asset), projects it around the Main Entrance (x east, z south) and returns a level object for `createGame`: `group`, `spawn`, `heading`, `update(dt, player)`, `sun`, `view` (far plane and fog), `places` (label to x,z), `info` (counts), `bounds`, `credit`, `dispose()`.
+Geometry is merged per material per 250 m cell; walls become one Rapier trimesh per cell; trees are instanced per cell with colliders made only near the player; labels are made lazily.
+Materials come from `pbr.js` (photo sets in `public/textures/pbr`, procedural fallback if a set fails to load) and the ground uses an anti-tiling shader patch. The sky is a dome shader that follows the camera.
+Street furniture comes from OSM nodes (bus stops, crossings, benches, bins, fountains, signals); trees and shrubs share one instancing path with four types.

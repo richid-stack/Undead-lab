@@ -16,6 +16,41 @@ It runs automatically before `npm run dev` and `npm run build`, including in the
 | three.js | MIT | Keep the licence notice (Vite does this in the build). | - |
 | Everything in `src/` | Written for this project | You own it; no licence file chosen yet. | Add a `LICENSE` when you decide. |
 
+## Real photo textures (the Legon map)
+
+`public/textures/pbr/<name>/{color,normal,rough}.jpg` are **CC0** PBR materials from [ambientCG](https://ambientcg.com) and [Poly Haven](https://polyhaven.com), resized to at most 1024 px and re-encoded as JPEG.
+They are committed to the repo (about 8 MB) because they are small and public domain. CC0 needs no credit; credit is given anyway.
+The AI workspace cannot reach those two sites, so the copies come from the `zuujis-cc0` mirror repositories on GitHub (also CC0, each with a `MANIFEST.tsv` of SHA-256 hashes).
+`tools/pbr-sources.json` records, for every file, the asset, the source page, the mirror repository, the path it came from and the SHA-256 of the original, so any file can be checked against the source.
+
+| Name in the game | Asset | Mirror repository |
+| --- | --- | --- |
+| `roof_clay` | [clay_roof_tiles_02](https://polyhaven.com/a/clay_roof_tiles_02) (Poly Haven) | `polyhaven-textures-ceramic` |
+| `roof_clay2` | [RoofingTiles014A](https://ambientcg.com/a/RoofingTiles014A) (ambientCG) | `ambientcg-materials-roofing-tiles` |
+| `plaster` | [Plaster001](https://ambientcg.com/a/Plaster001) (ambientCG) | `ambientcg-materials-more-5` |
+| `plaster2` | [Plaster003](https://ambientcg.com/a/Plaster003) (ambientCG) | `ambientcg-materials-more-5` |
+| `asphalt` | [Asphalt004](https://ambientcg.com/a/Asphalt004) (ambientCG) | `ambientcg-materials-asphalt` |
+| `asphalt2` | [Asphalt001](https://ambientcg.com/a/Asphalt001) (ambientCG) | `ambientcg-materials-asphalt` |
+| `laterite` | [Clay001](https://ambientcg.com/a/Clay001) (ambientCG) | `ambientcg-materials-more-2` |
+| `grass` | [Grass006](https://ambientcg.com/a/Grass006) (ambientCG) | `ambientcg-materials-grass` |
+| `grass2` | [Grass003](https://ambientcg.com/a/Grass003) (ambientCG) | `ambientcg-materials-grass` |
+| `paver` | [PavingStones003](https://ambientcg.com/a/PavingStones003) (ambientCG) | `ambientcg-materials-paving-stones` |
+| `concrete` | [Concrete034](https://ambientcg.com/a/Concrete034) (ambientCG) | `ambientcg-materials-concrete-2` |
+| `bark` | [Bark001](https://ambientcg.com/a/Bark001) (ambientCG) | `ambientcg-materials-bark` |
+| `palm_bark` | [palm_tree_bark](https://polyhaven.com/a/palm_tree_bark) (Poly Haven) | `polyhaven-textures-wood-3` |
+
+`src/game/pbr.js` loads them; a set that fails to load falls back to the procedural stand-in, so the map still builds.
+
+## Reference photos and videos (not used as game assets)
+
+The photos and the two campus videos (`Campusvideos` release) are used **only as visual reference** for how Legon looks (colours, roof tiles, tree shapes, road and kerb details). No frame is copied into the game.
+The videos are third-party YouTube content, so they should not stay in a public repository for long: keep them in a private place once the look is captured.
+
+## Files that must not be used
+
+The `asset` release holds four Unreal Engine marketplace packs (Ultra Dynamic Sky, Cinemotion, two templates). They are Unreal-only `.uasset` files, and the archives contain Telegram link files that are typical of unauthorised copies.
+They are not used, extracted or converted anywhere in this project, and they should be removed from the public repository. The sky and the camera sway are written from scratch instead.
+
 ## Hosting
 
 GitHub Pages is free only for **public** repos. Cloudflare Pages and Netlify have free tiers that can deploy from private repos.
@@ -26,8 +61,7 @@ The photo-scanned head is the only truly photoreal asset today. The bodies are s
 The biggest quality jump is better source assets:
 
 - Commission or buy character meshes with proper scans/textures, and check the licence allows web distribution.
-- CC0 texture libraries (Poly Haven, ambientCG) are good for environments. They are not reachable from the AI workspace's network, so
-  add them to the repo yourself or fetch them in a GitHub Action.
+- CC0 texture libraries (Poly Haven, ambientCG) are good for environments. They are not reachable from the AI workspace's network, but their GitHub mirrors are (see above), and that is where the Legon textures come from.
 - Do not use ripped game assets or Google 3D map tiles; their terms forbid it.
 
 ## Map data (when the Ghana world is added)

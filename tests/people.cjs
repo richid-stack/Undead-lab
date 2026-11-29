@@ -54,7 +54,7 @@ const IGNORE = /GPU stall|ReadPixels|Automatic fallback|WebGL: INVALID|favicon|d
   // ---- each hero in the street ----
   const ids = (process.env.HEROES || 'kwesi,abena,ama,kojo').split(',');
   for (const id of ids) {
-    const page = await open(`${BASE}?play=1&hero=${id}&q=${Q}`);
+    const page = await open(`${BASE}?play=1&map=street&hero=${id}&q=${Q}`);
     const up = await page.waitForFunction(() => window.__playing && window.__game && !document.getElementById('load'), null, { timeout: 280000 }).then(() => true).catch(() => false);
     check(`${id}: street loads`, up); if (!up) { await page.context().close(); continue }
     const s = await page.evaluate(() => {

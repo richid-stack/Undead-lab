@@ -58,6 +58,10 @@ export async function selectCollection(id, view = 'lineup') {
 }
 for (const [id, C] of Object.entries(COLS)) { const b = document.createElement('button'); b.textContent = C.label; b.dataset.c = id; b.onclick = () => selectCollection(id); $('cols').appendChild(b) }
 const playBtn = document.createElement('button'); playBtn.textContent = '▶ Play'; playBtn.className = 'play'; $('cols').appendChild(playBtn);
+let playMap = URLQ.get('map') === 'street' ? 'street' : 'legon';
+const mapBtn = document.createElement('button'); mapBtn.className = 'play'; $('cols').appendChild(mapBtn);
+const mapLabel = () => { mapBtn.textContent = playMap === 'legon' ? 'Map: Legon' : 'Map: Test street' }; mapLabel();
+mapBtn.onclick = () => { playMap = playMap === 'legon' ? 'street' : 'legon'; mapLabel() };
 // Play starts the street as the hero picked on the "Choose hero" page; from any other page it takes you there first
 const picked = () => cur === 'cast' && PEOPLE[curView] ? curView : null;
 function playLabel() { playBtn.textContent = picked() ? '▶ Play as ' + PEOPLE[curView].name : cur === 'cast' ? '▶ Pick a hero' : '▶ Play' }
@@ -96,20 +100,21 @@ Object.assign(window, { __view: n => setView(n, true), __col: (id, v) => selectC
 
 // ---- play mode (lazy: Rapier + the street are only fetched when Play is pressed) ----
 export let game = null; let playing = false;
-export async function enterPlay(hero) {
+export async function enterPlay(hero, map) {
   if (playing) return; playing = true;
-  hero = typeof hero === 'string' ? hero : URLQ.get('hero') || 'vanguard';
+  hero = typeof hero === 'string' ? hero : URLQ.get('hero') || 'vanguard'; map = map || URLQ.get('map') || playMap;
   const l = busy('Loading game…');
   try {
     const { createGame } = await import('./game/game.js');
     for (const o of Object.values(COLS)) if (o.inst) o.inst.group.visible = false;
-    game = await createGame({ hero, onExit: exitPlay, say: m => { const e = $('loadmsg'); if (e) e.textContent = m } });
+    game = await createGame({ hero, map, onExit: exitPlay, say: m => { const e = $('loadmsg'); if (e) e.textContent = m } });
   } catch (e) {
     console.error('GAME FAIL', e); l.firstChild.textContent = 'Failed: ' + e.message; game = null; playing = false;
     await new Promise(r => setTimeout(r, 1800)); await selectCollection(cur, curView); return;
   }
   document.body.classList.add('playing');
-  document.querySelector('#name b').textContent = 'Test street'; document.querySelector('#name span').textContent = 'Placeholder yard · real Ghana streets come next';
+  document.querySelector('#name b').textContent = map === 'legon' ? 'Legon' : 'Test street'; document.querySelector('#name span').textContent = map === 'legon' ? 'University of Ghana, Legon · real OpenStreetMap layout · photo-based materials' : 'Placeholder yard';
+  { const nm = $('name'); if (nm) { nm.style.transition = 'opacity 1.6s'; nm.style.opacity = 1; if (map === 'legon') setTimeout(() => { nm.style.opacity = 0 }, 7000) } }
   window.__game = game; window.__playing = true;
   const ld = $('load'); if (ld) { ld.style.opacity = 0; setTimeout(() => ld.remove(), 380) }
 }

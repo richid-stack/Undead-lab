@@ -1,4 +1,4 @@
-// Shooting smoke test: loads ?play=1, goes to the firing range and drives the weapons with real key events.
+// Shooting smoke test: loads ?play=1&map=street, goes to the firing range and drives the weapons with real key events.
 // Checks aiming, semi/auto fire, spread/recoil, reload, weapon switching, hit reactions (plates, drums, mannequins) and
 // writes screenshots to docs/screens/shoot_*.png.
 //
@@ -29,7 +29,7 @@ const IGNORE = /GPU stall|ReadPixels|Automatic fallback|WebGL: INVALID|favicon|d
   const shot = async name => { if (!SHOTS) return; await page.waitForTimeout(1500); await page.screenshot({ path: path.join(OUT, `shoot_${name}.png`) }); console.log('  saved shoot_' + name + '.png') };
 
   const t0 = Date.now();
-  await page.goto(`${BASE}?play=1&q=${Q}`, { waitUntil: 'load', timeout: 120000 });
+  await page.goto(`${BASE}?play=1&map=street&q=${Q}`, { waitUntil: 'load', timeout: 120000 });
   const loaded = await page.waitForFunction(() => window.__playing && window.__game && !document.getElementById('load'), null, { timeout: 280000 }).then(() => true).catch(() => false);
   check('game loads', loaded, `${((Date.now() - t0) / 1000).toFixed(0)}s`);
   if (!loaded) { console.log(errors.join('\n')); await browser.close(); process.exit(1) }

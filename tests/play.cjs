@@ -1,4 +1,4 @@
-// Play-mode smoke test: loads ?play=1 in headless Chromium (software GL), drives the hero with real key events and checks
+// Play-mode smoke test: loads ?play=1&map=street in headless Chromium (software GL), drives the hero with real key events and checks
 // that physics behaves: it walks, runs, jumps and lands, is stopped by walls, and the camera follows. Writes screenshots
 // to docs/screens/play_*.png.
 //
@@ -28,7 +28,7 @@ const IGNORE = /GPU stall|ReadPixels|Automatic fallback|WebGL: INVALID|favicon|d
   const until = (fn, arg, ms = 60000) => page.waitForFunction(fn, arg, { timeout: ms, polling: 100 }).then(() => true).catch(() => false);
 
   const t0 = Date.now();
-  await page.goto(`${BASE}?play=1&q=${Q}`, { waitUntil: 'load', timeout: 120000 });
+  await page.goto(`${BASE}?play=1&map=street&q=${Q}`, { waitUntil: 'load', timeout: 120000 });
   const loaded = await page.waitForFunction(() => window.__playing && window.__game && !document.getElementById('load'), null, { timeout: 280000 }).then(() => true).catch(() => false);
   check('game loads', loaded, `${((Date.now() - t0) / 1000).toFixed(0)}s`);
   if (!loaded) { console.log(errors.join('\n')); await browser.close(); process.exit(1) }

@@ -19,7 +19,8 @@ function woodTex() {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
-export function buildRange(P) {
+export function buildRange(P, { empty = false } = {}) {
+  if (empty) return { group: new THREE.Group(), tags: new Map(), stats: { plates: 0, drums: 0, crates: 0, cans: 0, dummyHits: 0, headshots: 0, dummyDown: 0 }, bodies: [], dummies: [], dummyA: null, dummyB: null, update() {}, tick() {}, dispose() {} };
   const { RAPIER, world, statics } = P;
   const group = new THREE.Group(), tags = new Map(), bodies = [], anims = [], stats = { plates: 0, drums: 0, crates: 0, cans: 0, dummyHits: 0, headshots: 0, dummyDown: 0 };
   const mat = (color, rough = .6, metal = .2) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
