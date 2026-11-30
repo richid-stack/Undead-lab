@@ -18,14 +18,29 @@ import { rng, cvs, canvasTex } from '../core/engine.js';
 import * as T from './textures.js';
 import { pbr, pbrImage, antiTile } from './pbr.js';
 import { buildInterior } from './interior.js';
+import { buildClutter } from './clutter.js';
 import osmUrl from '../../data/osm/legon.json?url';
 
 const DEG = Math.PI / 180, CELL = 250;
 const hash = id => rng((Number(id) * 2654435761) >>> 0 || 1);
 
 // ---------------------------------------------------------------- textures made here (tiled in metres)
-function facadeTex(img) {                                                           // 3.4 m wide x 3.3 m tall: plaster, a louvre window, a sunshade ledge above it
-  const [c, g] = cvs(512, 512), R = rng(5); g.scale(2, 2);
+/** a canvas of grey heights -> a tangent-space normal map (Sobel; canvas y runs down, texture v runs up) */
+function heightNormal(c, k = .5) {
+  const w = c.width, h = c.height, src = c.getContext('2d').getImageData(0, 0, w, h).data, H = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) H[i] = (src[i * 4] * .3 + src[i * 4 + 1] * .59 + src[i * 4 + 2] * .11) / 255;
+  const [o, og] = cvs(w, h), out = og.createImageData(w, h), at = (x, y) => H[((y + h) % h) * w + ((x + w) % w)];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const dx = at(x + 1, y - 1) + 2 * at(x + 1, y) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x - 1, y) - at(x - 1, y + 1), dy = at(x - 1, y + 1) + 2 * at(x, y + 1) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x, y - 1) - at(x + 1, y - 1);
+    let nx = -dx * k, ny = dy * k, nz = 1; const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l; const q = (y * w + x) * 4;
+    out.data[q] = (nx * .5 + .5) * 255; out.data[q + 1] = (ny * .5 + .5) * 255; out.data[q + 2] = (nz * .5 + .5) * 255; out.data[q + 3] = 255;
+  }
+  og.putImageData(out, 0, 0); return canvasTex(o, false, [1, 1]);
+}
+/** a grey-level rectangle on a height canvas that is drawn in the same 256 x 256 logical space as the colour canvas */
+const hrect = (h, x, y, w, ht, v) => { h.fillStyle = `rgb(${v},${v},${v})`; h.fillRect(x, y, w, ht) };
+function facadeTex(img, bars = false) {                                             // 3.4 m wide x 3.3 m tall: plaster, a louvre window (optionally behind burglar bars), a sunshade ledge above it; returns { map, nrm }
+  const [c, g] = cvs(512, 512), R = rng(5), [hc, h] = cvs(512, 512); g.scale(2, 2); h.scale(2, 2);
   g.fillStyle = '#f6f2e8'; g.fillRect(0, 0, 256, 256); if (img) { g.globalCompositeOperation = 'multiply'; g.drawImage(img, 0, 0, 256, 256); g.globalCompositeOperation = 'source-over' }
   for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${R() < .5 ? '120,105,85' : '255,255,255'},${.03 + R() * .07})`; g.fillRect(R() * 256, R() * 256, 1 + R() * 3, 1 + R() * 3) }
   for (let i = 0; i < 9; i++) { const x = R() * 256, gr = g.createLinearGradient(0, 60, 0, 256); gr.addColorStop(0, 'rgba(90,70,50,0)'); gr.addColorStop(1, `rgba(90,70,50,${.1 + R() * .12})`); g.fillStyle = gr; g.fillRect(x, 60, 2 + R() * 6, 196) }
@@ -34,7 +49,13 @@ function facadeTex(img) {                                                       
   const gl = g.createLinearGradient(0, 80, 0, 196); gl.addColorStop(0, '#2d3c4a'); gl.addColorStop(1, '#16202a'); g.fillStyle = gl; g.fillRect(68, 82, 120, 112);
   g.fillStyle = 'rgba(170,190,205,.28)'; for (let y = 86; y < 192; y += 9) g.fillRect(68, y, 120, 3);                                              // louvre blades
   g.fillStyle = 'rgba(210,205,192,1)'; g.fillRect(126, 82, 4, 112); g.fillStyle = '#bdb7a8'; g.fillRect(54, 202, 148, 7);                          // mullion and sill
-  return canvasTex(c, true, [1, 1]);
+  g.fillStyle = 'rgba(70,58,46,.28)'; g.fillRect(54, 209, 148, 6);                                                                             // the shadow the sill throws
+  h.fillStyle = 'rgb(128,128,128)'; h.fillRect(0, 0, 256, 256); if (img) { h.globalAlpha = .35; h.drawImage(img, 0, 0, 256, 256); h.globalAlpha = 1 }
+  hrect(h, 0, 52, 256, 14, 215); hrect(h, 0, 66, 256, 5, 100); hrect(h, 60, 74, 136, 128, 175); hrect(h, 64, 78, 128, 120, 150); hrect(h, 68, 82, 120, 112, 40);
+  for (let y = 86; y < 192; y += 9) { hrect(h, 68, y, 120, 3, 115); hrect(h, 68, y + 3, 120, 2, 70) }
+  hrect(h, 126, 82, 4, 112, 170); hrect(h, 54, 202, 148, 7, 205); hrect(h, 54, 209, 148, 3, 100);
+  if (bars) { g.fillStyle = '#23282c'; for (let x = 72; x < 186; x += 14) { g.fillRect(x, 82, 3, 112); hrect(h, x, 82, 3, 112, 215) } for (const y of [122, 160]) { g.fillRect(68, y, 120, 3); hrect(h, 68, y, 120, 3, 215) } }
+  return { map: canvasTex(c, true, [1, 1]), nrm: heightNormal(hc, .5) };
 }
 function clayTex() {                                                             // 1 m x 1 m of Spanish barrel tiles, laid in rows down the slope
   const [c, g] = cvs(256, 256), R = rng(8), cols = 6, w = 256 / cols;
@@ -72,13 +93,17 @@ function paverTex() {                                                           
   for (let i = 0; i < 900; i++) { g.fillStyle = R() < .5 ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.1)'; g.fillRect(R() * 256, R() * 256, 1 + R() * 3, 1 + R() * 2) }
   return canvasTex(c, true, [1, 1]);
 }
-function blockTex(img) {                                                            // 3.4 m wide x 3.3 m tall: a floor of a concrete hall block (slab edge, railing, paired windows with teal frames)
-  const [c, g] = cvs(512, 512), R = rng(14); g.scale(2, 2); g.fillStyle = '#f2ecdc'; g.fillRect(0, 0, 256, 256); if (img) { g.globalCompositeOperation = 'multiply'; g.drawImage(img, 0, 0, 256, 256); g.globalCompositeOperation = 'source-over' }
+function blockTex(img) {                                                            // 3.4 m wide x 3.3 m tall: a floor of a concrete hall block (slab edge, railing, paired windows with teal frames); returns { map, nrm }
+  const [c, g] = cvs(512, 512), R = rng(14), [hc, h] = cvs(512, 512); g.scale(2, 2); h.scale(2, 2); g.fillStyle = '#f2ecdc'; g.fillRect(0, 0, 256, 256); if (img) { g.globalCompositeOperation = 'multiply'; g.drawImage(img, 0, 0, 256, 256); g.globalCompositeOperation = 'source-over' }
   for (let i = 0; i < 2200; i++) { g.fillStyle = `rgba(${R() < .5 ? '110,95,75' : '255,255,255'},${.03 + R() * .07})`; g.fillRect(R() * 256, R() * 256, 1 + R() * 3, 1 + R() * 3) }
   g.fillStyle = '#d8d0ba'; g.fillRect(0, 226, 256, 30); g.fillStyle = 'rgba(80,65,50,.35)'; g.fillRect(0, 224, 256, 4);
   for (const x0 of [22, 146]) { g.fillStyle = '#1f7f80'; g.fillRect(x0 - 5, 54, 98, 112); g.fillStyle = '#16222c'; g.fillRect(x0, 60, 88, 100); g.fillStyle = 'rgba(160,190,210,.25)'; g.fillRect(x0, 60, 88, 12); g.fillStyle = '#1f7f80'; g.fillRect(x0 + 42, 60, 4, 100) }
   g.fillStyle = '#2b2b2e'; g.fillRect(0, 178, 256, 5); for (let x = 4; x < 256; x += 12) g.fillRect(x, 183, 3, 40);
-  return canvasTex(c, true, [1, 1]);
+  h.fillStyle = 'rgb(128,128,128)'; h.fillRect(0, 0, 256, 256); if (img) { h.globalAlpha = .35; h.drawImage(img, 0, 0, 256, 256); h.globalAlpha = 1 }
+  hrect(h, 0, 226, 256, 30, 190); hrect(h, 0, 224, 256, 4, 90);
+  for (const x0 of [22, 146]) { hrect(h, x0 - 5, 54, 98, 112, 170); hrect(h, x0, 60, 88, 100, 40); hrect(h, x0 + 42, 60, 4, 100, 170) }
+  hrect(h, 0, 178, 256, 5, 205); for (let x = 4; x < 256; x += 12) hrect(h, x, 183, 3, 40, 190);
+  return { map: canvasTex(c, true, [1, 1]), nrm: heightNormal(hc, .5) };
 }
 function leafTex() {                                                             // compound leaves (leaflets in pairs on a stem), soft-edged, on a transparent card
   const [c, g] = cvs(512, 512), R = rng(61), greens = ['#4d7a2a', '#5f8f33', '#6f9f3b', '#7fae43', '#8fb84f', '#436f26'];
@@ -198,12 +223,13 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   /** material options from a photo set (with the procedural map as the fallback); roughness comes from the photo's own map */
   const pm = (k, o, ns = .8) => k ? { ...o, map: k.map, normalMap: k.normalMap, roughnessMap: k.roughnessMap, roughness: 1, normalScale: new THREE.Vector2(ns, ns) } : o;
   const asph = T.asphalt(), conc = T.concrete(), lat = T.laterite(), clayT = clayTex(), paverT = paverTex();
+  const facadeMat = f => std({ map: f.map, normalMap: f.nrm, normalScale: new THREE.Vector2(.95, .95), vertexColors: true, roughness: .9, side: THREE.DoubleSide });
   const M = {
-    wall: std(pm(kPlaster && { map: facadeTex(imPlaster), normalMap: kPlaster.normalMap }, { map: facadeTex(null), vertexColors: true, roughness: .92, side: THREE.DoubleSide }, .55)),
+    wall: facadeMat(facadeTex(imPlaster, false)), wall2: facadeMat(facadeTex(imPlaster, true)),
     clay: std(pm(kRoof, { map: clayT, vertexColors: true, roughness: .72, side: THREE.DoubleSide }, 1)),
     metal: std({ map: T.corrugated(), vertexColors: true, roughness: .6, metalness: .35, side: THREE.DoubleSide }),
     flat: std(pm(kConc, { map: conc, vertexColors: true, roughness: .95, side: THREE.DoubleSide })),
-    plain: std(pm(kPlaster, { map: T.stucco(), vertexColors: true, roughness: .92, side: THREE.DoubleSide }, .6)), block: std(pm(kConc && { map: blockTex(imConc), normalMap: kConc.normalMap }, { map: blockTex(null), vertexColors: true, roughness: .9, side: THREE.DoubleSide }, .5)),
+    plain: std(pm(kPlaster, { map: T.stucco(), vertexColors: true, roughness: .92, side: THREE.DoubleSide }, .6)), block: facadeMat(blockTex(imConc)),
     a1: off(std(pm(kAsph, { map: asph, roughness: .93, color: 0x6f6f72 }, .55)), -3), a2: off(std(pm(kAsph2, { map: asph, roughness: .93, color: 0x7a7977 }, .55)), -2.5), a3: off(std(pm(kAsph2, { map: asph, roughness: .95, color: 0x85817b }, .55)), -2),
     dirt: off(std(pm(kLat, { map: lat, roughness: 1, color: 0xb98d78 }, .7)), -1.5), pave: off(std(pm(kPave, { map: paverT, roughness: .9 }, .9)), -3.5),
     bare: off(std(pm(kLat, { map: lat, roughness: 1, color: 0xc9a995 }, .7)), -1), pitch: off(std({ color: 0x4f8a35, roughness: 1 }), -1.2), track: off(std({ color: 0xa4472c, roughness: 1 }), -1.3),
@@ -275,7 +301,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   const FLAT = new Set(['commercial', 'retail', 'industrial', 'warehouse', 'supermarket']);
   const LEVELS = { hospital: 3, apartments: 3, dormitory: 2, university: 2, college: 2, school: 2, office: 2, hotel: 2, library: 2, public: 2, civic: 2, government: 2 };
   function building(el) {
-    const tags = el.tags, R = hash(el.id), t = tags.building;
+    const tags = el.tags, R = hash(el.id), R3 = hash(Number(el.id) + 77), t = tags.building;
     for (const sh of shapes(el)) {
       const { outer, holes } = sh, A = area2(outer) - holes.reduce((s, h) => s + area2(h), 0); if (A < 6) continue;
       const bx = obb(outer); if (!bx) continue;
@@ -285,9 +311,10 @@ export async function buildLegon(P, { say = () => {} } = {}) {
       const floors = informal ? 1 : Math.max(1, Math.round(H / 3.4));
       let wc = campus ? [.96 + R() * .03, .94 + R() * .03, .89 + R() * .03] : WALLS[(R() * WALLS.length) | 0];
       if (tags['building:colour']) { try { wc = toCol(tags['building:colour']) } catch { /* keep default */ } }
-      const block = !informal && lv >= 3, [cx, cz] = centroid(outer), cell = cellOf(cx, cz), wb = bucket(cell, block ? 'block' : 'wall'), top = flat || block ? H + .45 : H;
+      const block = !informal && lv >= 3, [cx, cz] = centroid(outer), cell = cellOf(cx, cz), bars = !block && !informal && R3() < (campus ? .22 : .55), wb = bucket(cell, block ? 'block' : bars ? 'wall2' : 'wall'), top = flat || block ? H + .45 : H, PB = () => bucket(cell, 'plain');
       if (block && !tags['building:colour']) wc = toCol(['#f3ecd8', '#efe3c8', '#f0e6dc', '#e8efe9'][(R() * 4) | 0]);
-      const base = campus && !block && R() < .6, pb = base ? bucket(cell, 'plain') : null, PR = [.62, .17, .13];
+      const base = campus && !block && R() < .6, PR = [.62, .17, .13];
+      const band = base ? { h: 1.05, c: PR } : !informal && R3() < .85 ? { h: .5, c: [.5 + R3() * .12, .47 + R3() * .1, .42 + R3() * .1] } : null;                        // painted base band, or a plain concrete plinth
       const ring = (r, hole) => {
         const n = r.length;
         for (let i = 0; i < n; i++) {
@@ -295,12 +322,13 @@ export async function buildLegon(P, { say = () => {} } = {}) {
           const nn = hole ? [-dz / len, 0, dx / len] : [dz / len, 0, -dx / len], u1 = Math.max(1, Math.round(len / 3.4)), v1 = informal ? .8 : floors * top / H;
           const A0 = [a[0], 0, a[1]], B0 = [b[0], 0, b[1]], B1 = [b[0], top, b[1]], A1 = [a[0], top, a[1]];
           tri(wb, A0, B0, B1, nn, [0, 0], [u1, 0], [u1, v1], wc); tri(wb, A0, B1, A1, nn, [0, 0], [u1, v1], [0, v1], wc); addColl(cell, A0, B0, B1, A1);
-          if (base) { const o = .03, ox = nn[0] * o, oz = nn[2] * o, hb = 1.05; face(pb, [[a[0] + ox, 0, a[1] + oz], [b[0] + ox, 0, b[1] + oz], [b[0] + ox, hb, b[1] + oz], [a[0] + ox, hb, a[1] + oz]], PR, 2) }
+          if (band) { const o = .03, ox = nn[0] * o, oz = nn[2] * o, hb = band.h; face(PB(), [[a[0] + ox, 0, a[1] + oz], [b[0] + ox, 0, b[1] + oz], [b[0] + ox, hb, b[1] + oz], [a[0] + ox, hb, a[1] + oz]], band.c, 2) }
+          if (flat || block) { const o1 = .06, o2 = .3, y = top + .02; face(PB(), [[a[0] + nn[0] * o1, y, a[1] + nn[2] * o1], [b[0] + nn[0] * o1, y, b[1] + nn[2] * o1], [b[0] - nn[0] * o2, y, b[1] - nn[2] * o2], [a[0] - nn[0] * o2, y, a[1] - nn[2] * o2]], [.8, .78, .74], 2) }                 // parapet coping
         }
       };
       if (el === balmeEl && !tags['building:colour']) enter = { outer, holes, H, wc }; else { ring(outer, false); for (const h of holes) ring(h, true) }
       const kind = flat || block ? 'flat' : (campus || (!informal && R() < .5) || /roof_tiles|tile/.test(tags['roof:material'] || '')) && tags['roof:material'] !== 'metal' ? 'clay' : 'metal';
-      const rb = bucket(cell, kind), rc = kind === 'metal' ? METALS[(R() * METALS.length) | 0] : kind === 'flat' ? [.62, .6, .58] : kRoof ? [.9 + R() * .1, .84 + R() * .14, .82 + R() * .14] : [.78 + R() * .12, .76 + R() * .12, .76 + R() * .12];
+      const rb = bucket(cell, kind), rc0 = kind === 'metal' ? METALS[(R() * METALS.length) | 0] : kind === 'flat' ? [.62, .6, .58] : kRoof ? [.9 + R() * .1, .84 + R() * .14, .82 + R() * .14] : [.78 + R() * .12, .76 + R() * .12, .76 + R() * .12], wv = kind === 'clay' ? .72 + R3() * .28 : 1, rc = rc0.map(v => v * wv);                                          // older roofs are duller
       const fill = A / bx.A;
       if (flat || block) fillPoly(rb, outer, holes, H, rc, 3);
       else if (!holes.length && fill > .85) {                                      // a real hipped roof on the smallest rectangle round the footprint
@@ -308,12 +336,19 @@ export async function buildLegon(P, { say = () => {} } = {}) {
         const Pt = (u, v, y) => [bx.cx + bx.ux * u + bx.vx * v, y, bx.cz + bx.uz * u + bx.vz * v], s = kind === 'metal' ? 1.5 : kind === 'clay' && kRoof ? 1.8 : 1;
         const c1 = Pt(-L, -Wd, eave), c2 = Pt(L, -Wd, eave), c3 = Pt(L, Wd, eave), c4 = Pt(-L, Wd, eave), r1 = Pt(-rh, 0, eave + rise), r2 = Pt(rh, 0, eave + rise);
         face(rb, [c1, c2, r2, r1], rc, s); face(rb, [c3, c4, r1, r2], rc, s); face(rb, [c2, c3, r2], rc, s); face(rb, [c4, c1, r1], rc, s);
+        if (!informal) {                                                          // fascia board all round the eaves, a soffit under the overhang, and capped ridge and hips
+          const fc = R3() < .65 ? [.92, .9, .85] : [.3, .2, .15], cs = [c1, c2, c3, c4], fy0 = eave - .2, fy1 = eave + .05, cap = kind === 'metal' ? [.55, .56, .58] : [rc[0] * .6, rc[1] * .52, rc[2] * .52], pbk = PB();
+          for (let i = 0; i < 4; i++) { const p = cs[i], q = cs[(i + 1) % 4]; face(pbk, [[p[0], fy0, p[2]], [q[0], fy0, q[2]], [q[0], fy1, q[2]], [p[0], fy1, p[2]]], fc, 2) }
+          face(pbk, cs.map(p => [p[0], fy0, p[2]]), [.9, .87, .82], 2);
+          const strip = (p, q, w) => { const dx = q[0] - p[0], dz = q[2] - p[2], l = Math.hypot(dx, dz) || 1, nx = -dz / l * w / 2, nz = dx / l * w / 2; face(rb, [[p[0] + nx, p[1] + .07, p[2] + nz], [q[0] + nx, q[1] + .07, q[2] + nz], [q[0] - nx, q[1] + .07, q[2] - nz], [p[0] - nx, p[1] + .07, p[2] - nz]], cap, 1) };
+          if (rh > .05) strip(r1, r2, .32); strip(c1, r1, .26); strip(c2, r2, .26); strip(c3, r2, .26); strip(c4, r1, .26);
+        }
       } else {                                                                    // odd shapes (wings, courtyards): a sloped border round every edge and a flat top
         const d = Math.min(2.2, bx.hw * .35), rise = d * .5, io = inset(outer, d, false), ih = holes.map(h => inset(h, d, true));
         const slope = (r, rr, hole) => { for (let i = 0; i < r.length; i++) { const j = (i + 1) % r.length; face(rb, [[r[i][0], H, r[i][1]], [r[j][0], H, r[j][1]], [rr[j][0], H + rise, rr[j][1]], [rr[i][0], H + rise, rr[i][1]]], rc, 1) } };
         slope(outer, io); holes.forEach((h, i) => slope(h, ih[i])); fillPoly(rb, io, ih, H + rise, rc, kind === 'clay' && kRoof ? 1.8 : 1);
       }
-      buildings.push({ el, outer, holes, H, cx, cz, A, bx, name: tags.name, campus });
+      buildings.push({ el, outer, holes, H, cx, cz, A, bx, name: tags.name, campus, informal, flat, block, floors });
       stats.buildings++;
     }
   }
@@ -439,6 +474,8 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   let interior = null;
   if (enter) { say('Building the Balme Library interior…'); try { interior = await buildInterior({ M, std, pm, toCol, bucket, tri, fillPoly, addColl, cellOf, inside, inset, boxF, group, P, ...enter, textTex, kFloor, kCeil, kWood, kPlaster, ent: { x: 0, z: 0 } }) } catch (err) { console.error('INTERIOR FAIL', err) } }
 
+  buildClutter({ buildings, group, hash, inside, cellOf, stats });
+
   // ---------- ground ----------
   const gw = bx1 - bx0 + 400, gh = bz1 - bz0 + 400, gcx = (bx0 + bx1) / 2, gcz = (bz0 + bz1) / 2, gg = new THREE.PlaneGeometry(gw, gh), guv = gg.attributes.uv;
   for (let i = 0; i < guv.count; i++) guv.setXY(i, guv.getX(i) * gw / 3, guv.getY(i) * gh / 3); gg.rotateX(-Math.PI / 2); gg.translate(gcx, 0, gcz);
@@ -449,7 +486,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   for (const b of buckets.values()) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(b.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
     if (M[b.mat].vertexColors) g.setAttribute('color', new THREE.Float32BufferAttribute(b.c, 3));
-    g.computeBoundingSphere(); const m = new THREE.Mesh(g, M[b.mat]); m.castShadow = ['wall', 'clay', 'metal', 'flat', 'plain', 'prop', 'iwall'].includes(b.mat); m.receiveShadow = true; group.add(m); stats.tris += b.p.length / 9;
+    g.computeBoundingSphere(); const m = new THREE.Mesh(g, M[b.mat]); m.castShadow = ['wall', 'wall2', 'block', 'clay', 'metal', 'flat', 'plain', 'prop', 'iwall'].includes(b.mat); m.receiveShadow = true; group.add(m); stats.tris += b.p.length / 9;
   }
   for (const k of coll.values()) world.createCollider(RAPIER.ColliderDesc.trimesh(new Float32Array(k.v), new Uint32Array(k.i)), statics);
 

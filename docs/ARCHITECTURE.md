@@ -82,6 +82,12 @@ Geometry is merged per material per 250 m cell; walls become one Rapier trimesh 
 Materials come from `pbr.js` (photo sets in `public/textures/pbr`, procedural fallback if a set fails to load) and the ground uses an anti-tiling shader patch. The sky is a dome shader that follows the camera.
 Street furniture comes from OSM nodes (bus stops, crossings, benches, bins, fountains, signals); trees and shrubs share one instancing path with four types.
 
+### Exterior detail (`legon.js`, `clutter.js`)
+
+`facadeTex` / `blockTex` draw the wall tile twice, a colour canvas and a grey-level height canvas in the same coordinates, and `heightNormal` turns the heights into a normal map, so window recesses, ledges and sills catch the light at every distance. `wall2` is the same tile with burglar bars.
+Decisions that only change looks (bars, plinth, fascia colour, roof dullness) use a second random stream (`R3 = hash(id + 77)`) so the original colours of a building do not move when a rule is added.
+`clutter.js` places tanks, stair heads, AC units and downpipes by rule per building id and draws each kind as one instanced mesh per 250 m cell. There are no colliders for these.
+
 ### Interiors (`src/game/interior.js`)
 
 `buildInterior(ctx)` is called by `buildLegon` for the Balme Library (the only building skipped by the generic wall code). It gets the legon builder's helpers (`bucket`, `tri`, `fillPoly`, `addColl`, `boxF`, materials) and returns `{ update, doors, info, dispose }`.
