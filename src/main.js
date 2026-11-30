@@ -96,7 +96,7 @@ function wardrobeUI() {
   }
 }
 $('q').onclick = () => setQuality({ low: 'med', med: 'high', high: 'low' }[QL]);
-Object.assign(window, { __view: n => setView(n, true), __col: (id, v) => selectCollection(id, v), __stop: () => { controls.autoRotate = false }, __setAnim: setAnim, __q: setQuality, __cols: COLS, __camera: camera });
+Object.assign(window, { __view: n => setView(n, true), __col: (id, v) => selectCollection(id, v), __stop: () => { controls.autoRotate = false }, __setAnim: setAnim, __q: setQuality, __cols: COLS, __camera: camera, __renderer: renderer });
 
 // ---- play mode (lazy: Rapier + the street are only fetched when Play is pressed) ----
 export let game = null; let playing = false;

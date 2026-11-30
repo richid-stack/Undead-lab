@@ -310,5 +310,77 @@
     "bytes": 107577
    }
   }
+ },
+ "floor": {
+  "asset": "Marble018",
+  "repo": "ambientcg-materials-marble",
+  "source": "ambientCG",
+  "page": "https://ambientcg.com/a/Marble018",
+  "license": "CC0-1.0",
+  "files": {
+   "color": {
+    "from": "Marble018/1K-JPG/Marble018_1K-JPG_Color.jpg",
+    "sha256": "6ed0904fd3180a82535c17707597f29e2d5aa28f359638a7d2ca2b4ae0491f8f",
+    "bytes": 141019
+   },
+   "normal": {
+    "from": "Marble018/1K-JPG/Marble018_1K-JPG_NormalGL.jpg",
+    "sha256": "7bc0e3e1e4bdb34b2e0a9be187718a20d9c561a4e6fc61edf116aa3c1760d415",
+    "bytes": 6474
+   },
+   "rough": {
+    "from": "Marble018/1K-JPG/Marble018_1K-JPG_Roughness.jpg",
+    "sha256": "25d27a9cefa1de15d511162daef25f7a9d90c7574b9009129648bff254a9a0da",
+    "bytes": 158576
+   }
+  }
+ },
+ "ceiling": {
+  "asset": "OfficeCeiling001",
+  "repo": "ambientcg-materials-more-4",
+  "source": "ambientCG",
+  "page": "https://ambientcg.com/a/OfficeCeiling001",
+  "license": "CC0-1.0",
+  "files": {
+   "color": {
+    "from": "OfficeCeiling001/1K-JPG/OfficeCeiling001_1K-JPG_Color.jpg",
+    "sha256": "1a34c9db312a12c49365875630136e421d77e729f275ef93529ad20c0b336208",
+    "bytes": 35187
+   },
+   "normal": {
+    "from": "OfficeCeiling001/1K-JPG/OfficeCeiling001_1K-JPG_NormalGL.jpg",
+    "sha256": "d9d337c9bf76b844c8e5f7839cac1dcc2b2f6eccec4cc1efe36d43f9e239b70c",
+    "bytes": 184369
+   },
+   "rough": {
+    "from": "OfficeCeiling001/1K-JPG/OfficeCeiling001_1K-JPG_Roughness.jpg",
+    "sha256": "46cdb743986c567206d45e51d87371a998462c571b54d1ba3f3f52e5a2c7f97f",
+    "bytes": 83901
+   }
+  }
+ },
+ "wood": {
+  "asset": "Planks003",
+  "repo": "ambientcg-materials-planks",
+  "source": "ambientCG",
+  "page": "https://ambientcg.com/a/Planks003",
+  "license": "CC0-1.0",
+  "files": {
+   "color": {
+    "from": "Planks003/1K-JPG/Planks003_1K-JPG_Color.jpg",
+    "sha256": "9a275d16597c93eb62bf001cd5db1a8cb60d0619dfddab2727c067053841ee97",
+    "bytes": 194322
+   },
+   "normal": {
+    "from": "Planks003/1K-JPG/Planks003_1K-JPG_NormalGL.jpg",
+    "sha256": "a7ff0786a75e9c42b739801133aeef819debcafbf1ac2a211678a9cb745bf1ac",
+    "bytes": 313973
+   },
+   "rough": {
+    "from": "Planks003/1K-JPG/Planks003_1K-JPG_Roughness.jpg",
+    "sha256": "1d5614cdb98a3df50956f872328e832660b7e502d802907c21bf3c278b93f8ae",
+    "bytes": 202476
+   }
+  }
  }
 }

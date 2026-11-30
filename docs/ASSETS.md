@@ -38,8 +38,18 @@ The AI workspace cannot reach those two sites, so the copies come from the `zuuj
 | `concrete` | [Concrete034](https://ambientcg.com/a/Concrete034) (ambientCG) | `ambientcg-materials-concrete-2` |
 | `bark` | [Bark001](https://ambientcg.com/a/Bark001) (ambientCG) | `ambientcg-materials-bark` |
 | `palm_bark` | [palm_tree_bark](https://polyhaven.com/a/palm_tree_bark) (Poly Haven) | `polyhaven-textures-wood-3` |
+| `floor` | [Marble018](https://ambientcg.com/a/Marble018) (ambientCG) | `ambientcg-materials-marble` |
+| `ceiling` | [OfficeCeiling001](https://ambientcg.com/a/OfficeCeiling001) (ambientCG) | `ambientcg-materials-more-4` |
+| `wood` | [Planks003](https://ambientcg.com/a/Planks003) (ambientCG) | `ambientcg-materials-planks` |
 
 `src/game/pbr.js` loads them; a set that fails to load falls back to the procedural stand-in, so the map still builds.
+
+## Furniture models (Balme Library interior)
+
+`public/props/<name>/` holds six **CC0** glTF models from [Poly Haven](https://polyhaven.com) at 1k texture size (about 6 MB in total), used for the enterable library: `SchoolChair_01`, `SchoolDesk_01`, `steel_frame_shelves_01`, `ceiling_fan`, `metal_office_desk`, `WoodenTable_01`.
+They come from the `zuujis-cc0` mirror repositories (`polyhaven-models-furniture`, `polyhaven-models-electronics-and-appliances`), and `tools/props-sources.json` records the page, mirror repository and SHA-256 of every file.
+They live in `public/props`, not `public/models`, because `public/models` is git-ignored. `src/game/interior.js` loads them, flattens each into one geometry and instances them; if one fails to load, a plain box stands in.
+Book rows, shelf frames, tables, light panels and the floor, ceiling and wall finishes are generated in code, so those need no files.
 
 ## Reference photos and videos (not used as game assets)
 

@@ -17,6 +17,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng, cvs, canvasTex } from '../core/engine.js';
 import * as T from './textures.js';
 import { pbr, pbrImage, antiTile } from './pbr.js';
+import { buildInterior } from './interior.js';
 import osmUrl from '../../data/osm/legon.json?url';
 
 const DEG = Math.PI / 180, CELL = 250;
@@ -192,7 +193,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   // ---------- materials ----------
   const std = o => new THREE.MeshStandardMaterial(o);
   const off = (m, f) => { m.polygonOffset = true; m.polygonOffsetFactor = f; m.polygonOffsetUnits = f; return m };
-  const [kAsph, kAsph2, kLat, kGrass, kPave, kRoof, kPlaster, kConc, kBark, kPalm, imPlaster, imConc] = await Promise.all([pbr('asphalt'), pbr('asphalt2'), pbr('laterite'), pbr('grass'), pbr('paver'), pbr('roof_clay'), pbr('plaster'), pbr('concrete'), pbr('bark'), pbr('palm_bark'), pbrImage('plaster'), pbrImage('concrete')]);
+  const [kAsph, kAsph2, kLat, kGrass, kPave, kRoof, kPlaster, kConc, kBark, kPalm, kFloor, kCeil, kWood, imPlaster, imConc] = await Promise.all([pbr('asphalt'), pbr('asphalt2'), pbr('laterite'), pbr('grass'), pbr('paver'), pbr('roof_clay'), pbr('plaster'), pbr('concrete'), pbr('bark'), pbr('palm_bark'), pbr('floor'), pbr('ceiling'), pbr('wood'), pbrImage('plaster'), pbrImage('concrete')]);
   const photo = { asphalt: !!kAsph, roof: !!kRoof, plaster: !!kPlaster };
   /** material options from a photo set (with the procedural map as the fallback); roughness comes from the photo's own map */
   const pm = (k, o, ns = .8) => k ? { ...o, map: k.map, normalMap: k.normalMap, roughnessMap: k.roughnessMap, roughness: 1, normalScale: new THREE.Vector2(ns, ns) } : o;
@@ -231,11 +232,11 @@ export async function buildLegon(P, { say = () => {} } = {}) {
     for (let i = 1; i < pts.length - 1; i++) tri(b, pts[0], pts[i], pts[i + 1], n, uv(pts[0]), uv(pts[i]), uv(pts[i + 1]), col);
   }
   const addColl = (cell, a, b, c, d) => { let k = coll.get(cell); if (!k) coll.set(cell, k = { v: [], i: [] }); const o = k.v.length / 3; k.v.push(...a, ...b, ...c, ...d); k.i.push(o, o + 1, o + 2, o, o + 2, o + 3) };
-  function fillPoly(b, outer, holes, y, col, s = 3) {
+  function fillPoly(b, outer, holes, y, col, s = 3, nrm = [0, 1, 0]) {
     const c = outer.map(p => new THREE.Vector2(p[0], p[1])), hs = holes.map(h => h.map(p => new THREE.Vector2(p[0], p[1]))); let tris;
     try { tris = THREE.ShapeUtils.triangulateShape(c, hs) } catch { return }
     const all = c.concat(...hs), V = i => [all[i].x, y, all[i].y], U = i => [all[i].x / s, all[i].y / s];
-    for (const t of tris) tri(b, V(t[0]), V(t[1]), V(t[2]), [0, 1, 0], U(t[0]), U(t[1]), U(t[2]), col);
+    for (const t of tris) tri(b, V(t[0]), V(t[1]), V(t[2]), nrm, U(t[0]), U(t[1]), U(t[2]), col);
   }
 
   // ---------- reading OSM shapes ----------
@@ -267,6 +268,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   }
 
   // ---------- buildings ----------
+  const balmeEl = els.find(e => e.type === 'relation' && e.tags && e.tags.name === 'The Balme Library'); let enter = null;
   const buildings = [], labelSrc = [], stats = { buildings: 0, roads: 0, trees: 0, poles: 0, barriers: 0, failed: 0, tris: 0 };
   const CAMPUS = new Set(['university', 'dormitory', 'college', 'school', 'hospital', 'public', 'civic', 'government', 'church', 'mosque', 'chapel', 'cathedral', 'library', 'kindergarten', 'office', 'apartments', 'hotel', 'sports_hall', 'dormitory', 'religious']);
   const INFORMAL = new Set(['shed', 'kiosk', 'container', 'hut', 'garage', 'garages', 'roof', 'cabin', 'service', 'carport', 'static_caravan', 'toilets', 'construction']);
@@ -296,7 +298,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
           if (base) { const o = .03, ox = nn[0] * o, oz = nn[2] * o, hb = 1.05; face(pb, [[a[0] + ox, 0, a[1] + oz], [b[0] + ox, 0, b[1] + oz], [b[0] + ox, hb, b[1] + oz], [a[0] + ox, hb, a[1] + oz]], PR, 2) }
         }
       };
-      ring(outer, false); for (const h of holes) ring(h, true);
+      if (el === balmeEl && !tags['building:colour']) enter = { outer, holes, H, wc }; else { ring(outer, false); for (const h of holes) ring(h, true) }
       const kind = flat || block ? 'flat' : (campus || (!informal && R() < .5) || /roof_tiles|tile/.test(tags['roof:material'] || '')) && tags['roof:material'] !== 'metal' ? 'clay' : 'metal';
       const rb = bucket(cell, kind), rc = kind === 'metal' ? METALS[(R() * METALS.length) | 0] : kind === 'flat' ? [.62, .6, .58] : kRoof ? [.9 + R() * .1, .84 + R() * .14, .82 + R() * .14] : [.78 + R() * .12, .76 + R() * .12, .76 + R() * .12];
       const fill = A / bx.A;
@@ -433,6 +435,10 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   }
   stats.furniture = furn;
 
+  // ---------- the Balme Library: real openings, an enterable ground floor ----------
+  let interior = null;
+  if (enter) { say('Building the Balme Library interior…'); try { interior = await buildInterior({ M, std, pm, toCol, bucket, tri, fillPoly, addColl, cellOf, inside, inset, boxF, group, P, ...enter, textTex, kFloor, kCeil, kWood, kPlaster, ent: { x: 0, z: 0 } }) } catch (err) { console.error('INTERIOR FAIL', err) } }
+
   // ---------- ground ----------
   const gw = bx1 - bx0 + 400, gh = bz1 - bz0 + 400, gcx = (bx0 + bx1) / 2, gcz = (bz0 + bz1) / 2, gg = new THREE.PlaneGeometry(gw, gh), guv = gg.attributes.uv;
   for (let i = 0; i < guv.count; i++) guv.setXY(i, guv.getX(i) * gw / 3, guv.getY(i) * gh / 3); gg.rotateX(-Math.PI / 2); gg.translate(gcx, 0, gcz);
@@ -443,7 +449,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   for (const b of buckets.values()) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(b.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
     if (M[b.mat].vertexColors) g.setAttribute('color', new THREE.Float32BufferAttribute(b.c, 3));
-    g.computeBoundingSphere(); const m = new THREE.Mesh(g, M[b.mat]); m.castShadow = ['wall', 'clay', 'metal', 'flat', 'plain', 'prop'].includes(b.mat); m.receiveShadow = true; group.add(m); stats.tris += b.p.length / 9;
+    g.computeBoundingSphere(); const m = new THREE.Mesh(g, M[b.mat]); m.castShadow = ['wall', 'clay', 'metal', 'flat', 'plain', 'prop', 'iwall'].includes(b.mat); m.receiveShadow = true; group.add(m); stats.tris += b.p.length / 9;
   }
   for (const k of coll.values()) world.createCollider(RAPIER.ColliderDesc.trimesh(new Float32Array(k.v), new Uint32Array(k.i)), statics);
 
@@ -486,7 +492,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
     for (const b of buildings) {
       if (!b.campus && b.A < 90) continue; const R2 = hash(b.el.id), ring = b.outer, n = ring.length;
       for (let i = 0; i < n; i++) { const a = ring[i], c = ring[(i + 1) % n], dx = c[0] - a[0], dz = c[1] - a[1], l = Math.hypot(dx, dz); if (l < 6) continue; const nx = dz / l, nz = -dx / l;
-        for (let d = 2.5; d < l - 1.5; d += 4.2) { if (R2() > .45) continue; const x = a[0] + dx / l * d + nx * 1.4, z = a[1] + dz / l * d + nz * 1.4; if (x < bx0 || x >= bx1 || z < bz0 || z >= bz1 || rocc[ci(x, z)]) continue; addTree(x, z, .8 + R2() * .7, .85 + R2() * .3, 3); nShrubs++ } }
+        for (let d = 2.5; d < l - 1.5; d += 4.2) { if (R2() > .45) continue; const x = a[0] + dx / l * d + nx * 1.4, z = a[1] + dz / l * d + nz * 1.4; if (x < bx0 || x >= bx1 || z < bz0 || z >= bz1 || rocc[ci(x, z)] || (interior && interior.doors.some(q => Math.hypot(q.x - x, q.z - z) < 3.8))) continue; addTree(x, z, .8 + R2() * .7, .85 + R2() * .3, 3); nShrubs++ } }
     }
     stats.shrubs = nShrubs;
   }
@@ -554,7 +560,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   // ---------- per-frame: labels, tree colliders, far cells ----------
   let tick = 9; const treeCols = new Set(), dome = skyDome([26, 34, -20]); group.add(dome);
   function update(dt, p) {
-    dome.material.uniforms.uTime.value += dt;
+    dome.material.uniforms.uTime.value += dt; if (interior) interior.update(dt, p);
     tick += dt; if (tick < .35) return; tick = 0;
     for (const l of labelSrc) { const d = Math.hypot(l.x - p.x, l.z - p.z); if (d < 150 && !l.sprite) { l.sprite = mkLabel(l); group.add(l.sprite) } else if (d > 190 && l.sprite) { group.remove(l.sprite); l.sprite.material.map.dispose(); l.sprite.material.dispose(); l.sprite = null } }
     const cx = Math.floor(p.x / 40), cz = Math.floor(p.z / 40);
@@ -566,9 +572,9 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   return {
     group, spawn, heading, update, stage: 'legon', sky: daySky(), sun: [26, 34, -20],
     nearestRoad(x, z) { let best = null; for (const r of roadSegs) if (r.kind === 'a1' || r.kind === 'a2') for (const p of r.pts) { const d = Math.hypot(p[0] - x, p[1] - z); if (!best || d < best.d) best = { d, x: p[0], z: p[1] } } return best },
-    places: Object.fromEntries(labelSrc.map(l => [l.text, [l.x, l.z]])), info: { ...stats, photo, labels: labelSrc.length, ms: Math.round(performance.now() - t0) },
+    places: Object.fromEntries(labelSrc.map(l => [l.text, [l.x, l.z]])), interior: interior && { info: interior.info, doors: interior.doors }, info: { ...stats, photo, labels: labelSrc.length, ms: Math.round(performance.now() - t0) },
     bounds: { x0: bx0 + 10, x1: bx1 - 10, z0: bz0 + 10, z1: bz1 - 10 }, view: { far: 900, fogNear: 110, fogFar: 760 },
     credit: '© OpenStreetMap contributors (ODbL) · look based on reference photos and videos supplied by the author',
-    dispose() { for (const l of labelSrc) if (l.sprite) { l.sprite.material.map.dispose(); l.sprite.material.dispose() } },
+    dispose() { if (interior) interior.dispose(); for (const l of labelSrc) if (l.sprite) { l.sprite.material.map.dispose(); l.sprite.material.dispose() } },
   };
 }

@@ -81,3 +81,10 @@ Everything procedural lives in shaders and JS. Nothing is baked into the GLB fil
 Geometry is merged per material per 250 m cell; walls become one Rapier trimesh per cell; trees are instanced per cell with colliders made only near the player; labels are made lazily.
 Materials come from `pbr.js` (photo sets in `public/textures/pbr`, procedural fallback if a set fails to load) and the ground uses an anti-tiling shader patch. The sky is a dome shader that follows the camera.
 Street furniture comes from OSM nodes (bus stops, crossings, benches, bins, fountains, signals); trees and shrubs share one instancing path with four types.
+
+### Interiors (`src/game/interior.js`)
+
+`buildInterior(ctx)` is called by `buildLegon` for the Balme Library (the only building skipped by the generic wall code). It gets the legon builder's helpers (`bucket`, `tri`, `fillPoly`, `addColl`, `boxF`, materials) and returns `{ update, doors, info, dispose }`.
+Steps: wall shell by bay (windows with reveals, glass and frames; doors on long edges; one door onto every courtyard) and floor and ceiling polygons; partition walls inset from the shell, with a doorway every few metres, and cross walls found by ray casting; a 1 m grid rasterises the plan, a flood fill finds the rooms, and each room is classified and furnished (the `fits`/`mark` pair stops overlaps; every placed piece also gets a Rapier box collider).
+Furniture is instanced per type per 30 m chunk inside one group that is visible only within the building radius plus 40 m of the player; ceiling fans turn in `update`; three point lights follow the nearest ceiling lamps.
+`info` holds the counts plus `sealed` (rooms not reachable from outside, expected 0), `spots` (a standing point in the biggest room of each kind) and `storey`/`mid` for tests. `tests/interior.cjs` checks the build, the door, walking in, each room kind and takes a clipped plan view.
