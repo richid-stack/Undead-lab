@@ -88,7 +88,7 @@ export function createWeapons({ P, scene, camera, cam, player, hud, range, audio
     _d.addScaledVector(_r, Math.tan(a) * Math.cos(phi)).addScaledVector(_u, Math.tan(a) * Math.sin(phi)).normalize();
     _o.copy(cam.target);
     R.origin.x = _o.x; R.origin.y = _o.y; R.origin.z = _o.z; R.dir.x = _d.x; R.dir.y = _d.y; R.dir.z = _d.z;
-    const hit = world.castRayAndGetNormal(R, W.range, true, undefined, undefined, player.col);
+    const hit = world.castRayAndGetNormal(R, W.range, true, undefined, 0x00010001, player.col);
     if (!hit) { _p.copy(_o).addScaledVector(_d, Math.min(W.range, 90)); tracer(muzzleP, _p); return null }
     _p.copy(_o).addScaledVector(_d, hit.timeOfImpact); _n.set(hit.normal.x, hit.normal.y, hit.normal.z);
     tracer(muzzleP, _p);

@@ -29,7 +29,7 @@ export const wearOf = spec => ({ hair: spec.hair, outfit: spec.outfit, shoes: sp
 /** a controllable body with the same shape makeBody returns (bones named like Mixamo, Idle / Walk / Run clips), plus body.wear(slot, id) to change what they wear */
 export async function makePerson(spec) {
   const [human, soldier, xbot] = await Promise.all([
-    makeHuman({ sex: spec.sex, macro: spec.macro, details: spec.details, skin: spec.skin, skinTint: spec.skinTint, eyes: spec.eyes, hairColor: spec.hairColor }),
+    makeHuman({ sex: spec.sex, macro: spec.macro, details: spec.details, skin: spec.skin, skinTint: spec.skinTint, eyes: spec.eyes, hairColor: spec.hairColor, texSize: spec.texSize }),
     glbOf('d_soldier'), glbOf('d_xbot')]);
   human.group.traverse(o => { if (o.isBone && BONEMAP[o.name]) { o.userData.mx = BONEMAP[o.name]; o.name = 'mixamorig' + o.userData.mx } });
   const gltf = { scene: human.group, animations: [] };

@@ -440,7 +440,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   };
   const GREY = [.5, .52, .55], WOOD = [.5, .33, .19];
   const facing = (x, z, kinds) => { const q = nearSeg(x, z, kinds); return q ? { q, yaw: Math.atan2(q.px - x, q.pz - z) } : null };
-  const furn = { stops: 0, crossings: 0, benches: 0 };
+  const furn = { stops: 0, crossings: 0, benches: 0 }, spots = { stops: [] };                            // spots: where people wait (for the students)
   const bench = (pk, x, z, yaw) => { boxF(pk, x, .45, z, 1.7, .07, .45, yaw, WOOD); boxF(pk, x - Math.cos(yaw) * 0 - Math.sin(yaw) * .2, .75, z - Math.cos(yaw) * .2, 1.7, .4, .05, yaw, WOOD); for (const sd of [-.75, .75]) boxF(pk, x + Math.cos(yaw) * sd, .22, z - Math.sin(yaw) * sd, .08, .44, .4, yaw, GREY); furn.benches++ };
   for (const e of els) {
     if (e.type !== 'node' || !e.tags) continue; const t = e.tags, [x, z] = pt(e), pk = bucket(cellOf(x, z), 'prop');
@@ -451,7 +451,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
         boxF(pk, sx, 2.45, sz, 3, .1, 1.6, yaw, [.2, .38, .55]); for (const [lx, lz] of [[-1.4, -.7], [1.4, -.7], [-1.4, .7], [1.4, .7]]) { const [px2, pz2] = at(lx, lz); boxF(pk, px2, 1.2, pz2, .08, 2.4, .08, yaw, GREY) }
         const [bx2, bz2] = at(0, -.72); boxF(pk, bx2, 1.3, bz2, 3, 1.9, .04, yaw, [.62, .78, .86]); const [qx, qz] = at(0, -.4); boxF(pk, qx, .45, qz, 2.3, .06, .42, yaw, WOOD); for (const lx of [-.9, .9]) { const [lx2, lz2] = at(lx, -.4); boxF(pk, lx2, .22, lz2, .06, .44, .3, yaw, GREY) }
         P.box(bx2, 1, bz2, 1.5, 1, .1, yaw); }
-      const [px3, pz3] = at(2, .9); boxF(pk, px3, 1.4, pz3, .06, 2.8, .06, yaw, GREY); boxF(pk, px3, 2.55, pz3, .55, .5, .05, yaw, [.95, .76, .08]); furn.stops++;
+      const [px3, pz3] = at(2, .9); boxF(pk, px3, 1.4, pz3, .06, 2.8, .06, yaw, GREY); boxF(pk, px3, 2.55, pz3, .55, .5, .05, yaw, [.95, .76, .08]); furn.stops++; spots.stops.push([sx, sz, yaw]);
     } else if (t.highway === 'crossing' || t.railway === 'crossing') {
       const q = nearSeg(x, z, ['a1', 'a2', 'a3']); if (!q || q.d > q.w / 2 + 1.5 || q.w < 5) continue; const nx = -q.tz, nz = q.tx, hw = q.w / 2 - .5, pb = bucket(cellOf(q.px, q.pz), 'paint');
       for (let k = -4; k <= 4; k++) { const cx0 = q.px + q.tx * k * .95, cz0 = q.pz + q.tz * k * .95, d = .24, y = .006; face(pb, [[cx0 + nx * hw - q.tx * d, y, cz0 + nz * hw - q.tz * d], [cx0 - nx * hw - q.tx * d, y, cz0 - nz * hw - q.tz * d], [cx0 - nx * hw + q.tx * d, y, cz0 - nz * hw + q.tz * d], [cx0 + nx * hw + q.tx * d, y, cz0 + nz * hw + q.tz * d]], WHITE, 1) } furn.crossings++;
@@ -609,6 +609,9 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   return {
     group, spawn, heading, update, stage: 'legon', sky: daySky(), sun: [26, 34, -20],
     nearestRoad(x, z) { let best = null; for (const r of roadSegs) if (r.kind === 'a1' || r.kind === 'a2') for (const p of r.pts) { const d = Math.hypot(p[0] - x, p[1] - z); if (!best || d < best.d) best = { d, x: p[0], z: p[1] } } return best },
+    /** the footpaths and road edges people walk along: polylines [x,z], the lane offset from the centre line, and how popular each is */
+    walk: roadSegs.filter(r => r.pts.length >= 2).map(r => { const foot = r.kind === 'pave' || r.kind === 'dirt'; return { pts: r.pts, lane: foot ? Math.max(.3, r.w / 2 - .4) : r.w / 2 + .7, weight: foot ? 1 : r.kind === 'a1' ? .15 : .35 } }), spots,
+    groundY: () => 0,
     places: Object.fromEntries(labelSrc.map(l => [l.text, [l.x, l.z]])), interior: interior && { info: interior.info, doors: interior.doors }, info: { ...stats, photo, labels: labelSrc.length, ms: Math.round(performance.now() - t0) },
     bounds: { x0: bx0 + 10, x1: bx1 - 10, z0: bz0 + 10, z1: bz1 - 10 }, view: { far: 900, fogNear: 110, fogFar: 760 },
     credit: '© OpenStreetMap contributors (ODbL) · look based on reference photos and videos supplied by the author',

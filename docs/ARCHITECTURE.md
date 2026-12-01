@@ -88,6 +88,13 @@ Street furniture comes from OSM nodes (bus stops, crossings, benches, bins, foun
 Decisions that only change looks (bars, plinth, fascia colour, roof dullness) use a second random stream (`R3 = hash(id + 77)`) so the original colours of a building do not move when a rule is added.
 `clutter.js` places tanks, stair heads, AC units and downpipes by rule per building id and draws each kind as one instanced mesh per 250 m cell. There are no colliders for these.
 
+### Students (`src/game/students.js`)
+
+`createStudents({ P, level, camera, scene, say, max })` builds 12 different people with `makePerson` (even numbers men, odd women; outfit, hair, skin tint and the face mix come from a seeded stream, `lookOf(i)`), each with textures cut to 1024 px (`texSize` in `mh.js`, so the full 2048 px copies never reach the GPU), and clones each into 3 pool members with `SkeletonUtils.clone` (geometry and materials shared, one `AnimationMixer` per clone). The first 4 looks are built while the level loads (`ready`), the other 8 one at a time while you play (`built`).
+Only pool members near the hero are alive. They are placed 24 to 88 m away (out of sight when closer than 46 m), walk the OSM footpaths and road edges that `legon.js` exposes as `level.walk` (a 40 m grid of edges, junctions found by vertex position, popularity per road class; 40 % come with a companion), or wait at the bus stops in `level.spots.stops`. They stop in front of the hero, are hidden when out of view, animate at a third of the rate beyond 45 m, lose their faces beyond 25 m and their shadows beyond 30 m.
+Within 22 m each has a kinematic capsule in Rapier group 2 (`NPC_GROUPS`): the hero collides with it, but the weapon and camera rays pass `0x00010001` and go straight through, so nobody can be shot. Height comes from `level.groundY`, which is 0 until elevation is added.
+Cost (headless measurement): about 40,000 triangles and 7 draw calls per student; phones get at most 10 alive, desktops 24.
+
 ### Interiors (`src/game/interior.js`)
 
 `buildInterior(ctx)` is called by `buildLegon` for the Balme Library (the only building skipped by the generic wall code). It gets the legon builder's helpers (`bucket`, `tri`, `fillPoly`, `addColl`, `boxF`, materials) and returns `{ update, doors, info, dispose }`.

@@ -23,8 +23,19 @@ let core = null;
 const targetCache = new Map(), jsonCache = new Map(), texCache = new Map();
 const json = url => { if (!jsonCache.has(url)) jsonCache.set(url, fetch(BASE() + url).then(r => { if (!r.ok) throw new Error('missing ' + url); return r.json() })); return jsonCache.get(url) };
 const loader = new THREE.TextureLoader();
-export function mhTexture(url, srgb = true) {
-  const k = url + srgb; if (!texCache.has(k)) { const t = loader.load(BASE() + url); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; texCache.set(k, t) } return texCache.get(k);
+/** `size` > 0 makes a smaller copy (longest side at most `size` px) for crowds; the full-size texture is then never sent to the GPU */
+export function mhTexture(url, srgb = true, size = 0) {
+  const k = url + srgb + size;
+  if (!texCache.has(k)) {
+    let t;
+    if (size) {
+      const c = document.createElement('canvas'); c.width = c.height = 1; t = new THREE.CanvasTexture(c); const img = new Image();
+      img.onload = () => { const r = Math.min(1, size / Math.max(img.naturalWidth, img.naturalHeight)); c.width = Math.max(1, Math.round(img.naturalWidth * r)); c.height = Math.max(1, Math.round(img.naturalHeight * r)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); t.needsUpdate = true };
+      img.src = BASE() + url; t.anisotropy = 4;
+    } else { t = loader.load(BASE() + url); t.anisotropy = 8 }
+    t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; texCache.set(k, t)
+  }
+  return texCache.get(k);
 }
 async function target(name) {
   if (!targetCache.has(name)) targetCache.set(name, fetch(BASE() + `targets/${name}.bin`).then(r => { if (!r.ok) throw new Error('missing target ' + name); return r.arrayBuffer() }).then(b => {
@@ -56,10 +67,10 @@ const LOGO_PATCHES = {
   female_casualsuit01: [[1468, 331, 303, 286, 480, 331]],
   female_casualsuit02: [[1468, 331, 303, 286, 480, 331], [1545, 815, 130, 135, 250, 950]],          // (the second patch replaces a stray pink button that lands on the shorts' fly)
 };
-function clothTexture(name) {
-  const patches = LOGO_PATCHES[name]; if (!patches) return mhTexture(`proxies/clothes/${name}.webp`);
-  const c = document.createElement('canvas'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; c.width = c.height = 2048;
-  const img = new Image(); img.onload = () => { const g = c.getContext('2d'); g.drawImage(img, 0, 0, 2048, 2048); for (const [x, y, w, h, sx, sy] of patches) g.drawImage(c, sx, sy, w, h, x, y, w, h); t.needsUpdate = true };
+function clothTexture(name, size = 0) {
+  const patches = LOGO_PATCHES[name]; if (!patches) return mhTexture(`proxies/clothes/${name}.webp`, true, size);
+  const N = size || 2048, k = N / 2048, c = document.createElement('canvas'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = size ? 4 : 8; c.width = c.height = N;
+  const img = new Image(); img.onload = () => { const g = c.getContext('2d'); g.drawImage(img, 0, 0, N, N); for (const [x, y, w, h, sx, sy] of patches) g.drawImage(c, sx * k, sy * k, w * k, h * k, x * k, y * k, w * k, h * k); t.needsUpdate = true };
   img.src = BASE() + `proxies/clothes/${name}.webp`; return t;
 }
 
@@ -157,7 +168,7 @@ export async function makeHuman(spec) {
   bgeo.setAttribute('position', new THREE.BufferAttribute(bpos, 3)); bgeo.setAttribute('uv', new THREE.BufferAttribute(C.rvUV, 2)); bgeo.setIndex(triIndex(C.quads));
   smoothNormals(bgeo, C.rvMap); skinAttrs(bgeo, C.rvMap, null);
   const skin = spec.skin || `young_african_${spec.sex === 'f' ? 'female' : 'male'}`;
-  const bodyMat = new THREE.MeshStandardMaterial({ map: mhTexture(`skins/${skin}.jpg`), roughness: .62, metalness: 0 });
+  const TS = spec.texSize || 0, bodyMat = new THREE.MeshStandardMaterial({ map: mhTexture(`skins/${skin}.jpg`, true, TS), roughness: .62, metalness: 0 });
   if (spec.skinTint != null) bodyMat.color.set(spec.skinTint);
   const body = skinned(bgeo, bodyMat, 'body');
 
@@ -174,8 +185,8 @@ export async function makeHuman(spec) {
     data.map.forEach((src, i) => { for (let k = 0; k < 3; k++) pos[i * 3 + k] = fitted[src * 3 + k] * SCALE });
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(Float32Array.from(data.uv), 2)); geo.setIndex(triIndex(data.quads));
     smoothNormals(geo, data.map); skinAttrs(geo, data.map, data.fit);
-    const url = `proxies/${kind}/${name}`, mat = new THREE.MeshStandardMaterial({ map: kind === 'clothes' ? clothTexture(name) : kind === 'eyes' ? null : mhTexture(url + '.webp'), roughness: opts.roughness ?? .8, metalness: 0, side: THREE.DoubleSide, transparent: !!opts.alpha, alphaTest: opts.alpha ? .25 : 0 });
-    if (data.normal) mat.normalMap = mhTexture(url + '_normal.webp', false);
+    const url = `proxies/${kind}/${name}`, mat = new THREE.MeshStandardMaterial({ map: kind === 'clothes' ? clothTexture(name, TS) : kind === 'eyes' ? null : mhTexture(url + '.webp', true, TS), roughness: opts.roughness ?? .8, metalness: 0, side: THREE.DoubleSide, transparent: !!opts.alpha, alphaTest: opts.alpha ? .25 : 0 });
+    if (data.normal) mat.normalMap = mhTexture(url + '_normal.webp', false, TS);
     if (opts.color != null) mat.color.set(opts.color);
     const m = skinned(geo, mat, name); m.userData.hide = data.hide || []; m.userData.kind = kind; return m;
   };

@@ -8,6 +8,7 @@ import { scene, camera, controls, floor, ring, key, rim, fill, renderer, setStag
 import { createPhysics, STEP } from './physics.js';
 import { buildStreet } from './world.js';
 import { buildLegon } from './legon.js';
+import { createStudents } from './students.js';
 import { createPlayer } from './player.js';
 import { FollowCam } from './camera.js';
 import { Input } from './input.js';
@@ -23,6 +24,8 @@ export async function createGame({ onExit, say = () => {}, hero = 'vanguard', ma
   const level = map === 'legon' ? await buildLegon(P, { say }) : buildStreet(P);
   say('Loading the hero…');
   const player = await createPlayer(P, level.spawn, level.heading, hero);
+  const crowd = map === 'legon' && level.walk ? createStudents({ P, level, camera, scene, say, max: COARSE ? 10 : 24 }) : null;              // ambient students: the first few are built here, the rest while you play
+  if (crowd) await crowd.ready;
 
   // ---- take over the shared stage (and remember what to put back) ----
   const saved = { far: camera.far, near: camera.near, fov: camera.fov };
@@ -51,7 +54,7 @@ export async function createGame({ onExit, say = () => {}, hero = 'vanguard', ma
   const wake = () => audio.resume(); addEventListener('pointerdown', wake); addEventListener('keydown', wake);
 
   const g = {
-    P, level, player, cam, input, hud, range, weapons, audio,
+    P, level, player, cam, input, hud, range, weapons, audio, crowd,
     update(dt) {
       const l = input.takeLook(); if (l.x || l.y) cam.look(l.x, l.y);
       const z = input.takeZoom(); if (z) cam.zoom(z);
@@ -59,18 +62,20 @@ export async function createGame({ onExit, say = () => {}, hero = 'vanguard', ma
       // keep the player inside the walls (belt and braces: the colliders already do this)
       const b = level.bounds; player.pos.x = THREE.MathUtils.clamp(player.pos.x, b.x0, b.x1); player.pos.z = THREE.MathUtils.clamp(player.pos.z, b.z0, b.z1);
       weapons.update(dt); range.update();
-      player.render(alpha, dt); if (level.update) level.update(dt, player.view);
+      player.render(alpha, dt); if (level.update) level.update(dt, player.view); if (crowd) crowd.update(dt, player.view);
       cam.update(dt, player.view, player.col);
       const p = player.view;
-      key.target.position.set(p.x, 0, p.z); key.position.set(p.x + sunOff.x, sunOff.y, p.z + sunOff.z); key.target.updateMatrixWorld(); sc.updateMatrixWorld();
+      const gy = level.groundY ? level.groundY(p.x, p.z) : 0; key.target.position.set(p.x, gy, p.z); key.position.set(p.x + sunOff.x, gy + sunOff.y, p.z + sunOff.z); key.target.updateMatrixWorld(); sc.updateMatrixWorld();
       sun.position.copy(camera.position).addScaledVector(sunDir, 300); sunCore.position.copy(sun.position);
     },
     /** advance the simulation by `sec` seconds without rendering (used by the tests; frame-rate independent) */
     simulate(sec) {
       for (let i = 0, n = Math.round(sec / STEP); i < n; i++) { weapons.step(STEP); range.tick(STEP); player.step(STEP, input, cam.yaw); P.world.step(); cam.update(STEP, player.pos, player.col) }
       weapons.update(0); range.update(); player.render(1, 0); if (level.update) level.update(9, player.pos);
+      if (crowd) for (let t = 0; t < sec; t += .25) crowd.update(Math.min(.25, sec - t), player.pos);
     },
     dispose() {
+      if (crowd) crowd.dispose();
       removeEventListener('pointerdown', wake); removeEventListener('keydown', wake); weapons.dispose(); audio.dispose(); range.dispose(); scene.remove(range.group);
       document.body.classList.remove('touch'); input.dispose(); hud.remove(); player.dispose(); scene.remove(level.group, player.body.root, sun, sunCore, key.target);
       level.group.traverse(o => { if (o.isMesh) { o.geometry.dispose() } }); if (level.dispose) level.dispose();

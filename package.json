@@ -18,7 +18,8 @@
     "test:shoot": "node tests/shoot.cjs",
     "test:weapons": "node tests/weapons.cjs",
     "osm": "node tools/fetch-osm.mjs",
-    "test:people": "node tests/people.cjs"
+    "test:people": "node tests/people.cjs",
+    "elevation": "node tools/fetch-elevation.mjs"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",

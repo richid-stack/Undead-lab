@@ -1,0 +1,49 @@
+# Fetch terrain heights for the game and commit them to data/elevation/.
+# Runs by itself when this file or tools/fetch-elevation.mjs changes, and on demand from the Actions tab:
+# "Fetch elevation" -> Run workflow. Optional inputs: area name, bbox (SOUTH,WEST,NORTH,EAST), grid step in metres.
+name: Fetch elevation
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: Area name (file name in data/elevation/)
+        default: legon
+      bbox:
+        description: Bounding box SOUTH,WEST,NORTH,EAST (empty = default Legon box)
+        default: ''
+      step:
+        description: Grid spacing in metres
+        default: '20'
+  push:
+    branches: [main]
+    paths:
+      - tools/fetch-elevation.mjs
+      - .github/workflows/fetch-elevation.yml
+permissions:
+  contents: write
+concurrency:
+  group: fetch-elevation
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch terrain tiles
+        env:
+          AREA: ${{ inputs.name || 'legon' }}
+          BBOX: ${{ inputs.bbox }}
+          STEP: ${{ inputs.step || '20' }}
+        run: |
+          if [ -n "$BBOX" ]; then node tools/fetch-elevation.mjs --name "$AREA" --step "$STEP" --bbox "$BBOX"; else node tools/fetch-elevation.mjs --name "$AREA" --step "$STEP"; fi
+      - name: Commit data
+        env:
+          AREA: ${{ inputs.name || 'legon' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/elevation
+          git diff --cached --quiet && echo "No changes" || (git commit -m "Update elevation data ($AREA)" && git pull --rebase && git push)

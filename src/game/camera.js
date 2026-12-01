@@ -33,7 +33,7 @@ export class FollowCam {
     this.ray ||= new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: 1, z: 0 });
     Object.assign(this.ray.origin, { x: this.target.x, y: this.target.y, z: this.target.z });
     Object.assign(this.ray.dir, { x: this.dir.x, y: this.dir.y, z: this.dir.z });
-    const hit = world.castRay(this.ray, want + .3, true, undefined, undefined, ignore);
+    const hit = world.castRay(this.ray, want + .3, true, undefined, 0x00010001, ignore);
     const free = hit ? Math.max(.55, hit.timeOfImpact - .3) : want;
     this.dist = free < this.dist ? free : this.dist + (free - this.dist) * (1 - Math.exp(-dt * 3));
     V.copy(this.target).addScaledVector(this.dir, this.dist);
