@@ -49,6 +49,7 @@ export async function createGame({ onExit, say = () => {}, hero = 'vanguard', ma
   const input = new Input(renderer.domElement, hud, { touch: COARSE || navigator.maxTouchPoints > 0 });
   if (input.touch) document.body.classList.add('touch');
   const cam = new FollowCam(camera, P, level.heading);
+  cam.groundY = level.groundY || null;
   const audio = createAudio(), weapons = createWeapons({ P, scene, camera, cam, player, hud, range, audio, input });
   if (map === 'legon') { const rbn = hud.querySelector('#rangebtn'); if (rbn) rbn.remove(); const ht = hud.querySelector('#hint'); if (ht) ht.textContent = ht.textContent.replace(' · Range button: firing range', '') }
   const wake = () => audio.resume(); addEventListener('pointerdown', wake); addEventListener('keydown', wake);

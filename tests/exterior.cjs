@@ -18,14 +18,14 @@ const OUT = path.resolve(__dirname, '..', 'docs', 'screens'), IGNORE = /GPU stal
   const info = await page.evaluate(() => window.__game.level.info); console.log('  ', JSON.stringify(info));
   check('buildings built', info.buildings > 2500 && info.failed === 0, `${info.buildings}, ${info.failed} failed`);
   const c = info.clutter || {}; check('clutter placed', c.ac > 200 && c.tank > 100 && c.pipe > 200, JSON.stringify(c));
-  check('triangle budget', info.tris < 420000, String(info.tris));
+  check('triangle budget', info.tris < 560000, String(info.tris));
   const sim = s => page.evaluate(s => window.__game.simulate(s), s), places = await page.evaluate(() => window.__game.level.places);
   const shot = async n => { await page.waitForTimeout(1800); await page.screenshot({ path: path.join(OUT, `exterior_${n}.png`) }); console.log('  saved exterior_' + n + '.png') };
   // stand 20 m from a landmark on the side the nearest road is on, and look at it
   const look = async (name, label, dist = 20, pitch = .06) => {
     const p = places[label]; if (!p) { console.log('  (no label for ' + label + ')'); return }
     const r = await page.evaluate(([x, z]) => window.__game.level.nearestRoad(x, z), p); let dx = r.x - p[0], dz = r.z - p[1]; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; const d = Math.min(l, dist), x = p[0] + dx * d, z = p[1] + dz * d, yaw = Math.atan2(p[0] - x, p[1] - z);
-    await page.evaluate(({ x, z, yaw, pitch }) => { const g = window.__game; g.player.teleport(x, 0, z); g.player.heading = yaw; g.cam.yaw = yaw; g.cam.pitch = pitch }, { x, z, yaw, pitch }); await sim(1.5); await shot(name)
+    await page.evaluate(({ x, z, yaw, pitch }) => { const g = window.__game; g.player.teleport(x, (g.level.groundY ? g.level.groundY(x, z) : 0) + .05, z); g.player.heading = yaw; g.cam.yaw = yaw; g.cam.pitch = pitch }, { x, z, yaw, pitch }); await sim(1.5); await shot(name)
   };
   for (const [n, l] of [['commonwealth', 'Commonwealth Hall Library'], ['volta', 'Volta Hall'], ['great_hall', 'Great Hall'], ['night_market', 'Night Market'], ['hospital', 'University of Ghana Hospital']]) await look(n, l);
   await look('commonwealth_close', 'Commonwealth Hall Library', 9, .12);

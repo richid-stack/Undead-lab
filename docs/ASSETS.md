@@ -78,3 +78,5 @@ The biggest quality jump is better source assets:
 
 OpenStreetMap data is ODbL: show "© OpenStreetMap contributors" in the game, and if you publish a derived map database, that database stays open under ODbL.
 Renders and gameplay built from it are fine.
+
+Terrain heights (`data/elevation/legon.json`) come from the Mapzen/Tilezen terrain tiles on AWS (a public dataset), which in Ghana are SRTM data (NASA/USGS, public domain); the tile provider asks for the credit shown in the game's footer, and the full source list is at https://github.com/tilezen/joerd/blob/master/docs/attribution.md.

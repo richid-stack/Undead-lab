@@ -19,7 +19,7 @@ function grilleTex() {                                              // the front
   return canvasTex(c, true);
 }
 
-export function buildClutter({ buildings, group, hash, inside, cellOf, stats }) {
+export function buildClutter({ buildings, group, hash, inside, cellOf, stats, ground = () => 0 }) {
   const GREY = [.8, .79, .76], BLACK = [.07, .075, .08], STEEL = [.42, .44, .46], WHITE = [.88, .88, .85];
   // an AC condenser: case + grille face (two materials, one instanced mesh)
   const acBody = tint(new THREE.BoxGeometry(.84, .58, .3).translate(0, 0, .15), WHITE), acFace = tint(new THREE.PlaneGeometry(.76, .5).translate(0, 0, .302), [1, 1, 1]);
@@ -36,11 +36,13 @@ export function buildClutter({ buildings, group, hash, inside, cellOf, stats }) 
   const pipeGeo = box(.09, 1, .09, 0, .5, 0, WHITE);
   const std = vc => new THREE.MeshStandardMaterial({ vertexColors: vc, roughness: .8 });
   const types = { ac: { geo: acGeo, mat: acMats, shadow: false }, tankLow: { geo: tank(.5), mat: std(true), shadow: true }, tankHigh: { geo: tank(2.4), mat: std(true), shadow: true }, stair: { geo: stairGeo, mat: std(true), shadow: true }, pipe: { geo: pipeGeo, mat: std(true), shadow: false } };
-  const lists = new Map(), put = (cell, type, x, y, z, yaw = 0, sy = 1) => { const k = cell + '|' + type; let a = lists.get(k); if (!a) lists.set(k, a = { cell, type, v: [] }); a.v.push(x, y, z, yaw, sy) };
+  let PAD = 0;                                                                   // height of the building's floor above the zero level (set per building)
+  const lists = new Map(), put = (cell, type, x, y, z, yaw = 0, sy = 1) => { const k = cell + '|' + type; let a = lists.get(k); if (!a) lists.set(k, a = { cell, type, v: [] }); a.v.push(x, y + PAD, z, yaw, sy) };
   const n = { ac: 0, tank: 0, stair: 0, pipe: 0 };
 
   for (const b of buildings) {
     if (b.informal || b.A < 40) continue;
+    PAD = b.pad || 0;
     const R = hash(Number(b.el.id) + 991), cell = cellOf(b.cx, b.cz), bx = b.bx, ring = b.outer, roofY = b.H, tall = b.flat || b.block;
     const free = (x, z) => inside(x, z, ring) && !b.holes.some(h => inside(x, z, h));
     // roof furniture on flat roofs
@@ -48,7 +50,7 @@ export function buildClutter({ buildings, group, hash, inside, cellOf, stats }) 
       for (let tries = 0, got = 0; tries < 12 && got < (R() < .7 ? (b.A > 500 ? 2 : 1) : 0); tries++) { const x = bx.cx + bx.ux * (R() - .5) * bx.hl * 1.3 + bx.vx * (R() - .5) * bx.hw * 1.3, z = bx.cz + bx.uz * (R() - .5) * bx.hl * 1.3 + bx.vz * (R() - .5) * bx.hw * 1.3; if (!free(x, z) || !free(x + 1.2, z) || !free(x - 1.2, z) || !free(x, z + 1.2) || !free(x, z - 1.2)) continue; put(cell, 'tankLow', x, roofY, z, R() * 6.28); n.tank++; got++ }
       if (b.A > 150 && R() < .35) for (let tries = 0; tries < 12; tries++) { const x = bx.cx + bx.ux * (R() - .5) * bx.hl + bx.vx * (R() - .5) * bx.hw, z = bx.cz + bx.uz * (R() - .5) * bx.hl + bx.vz * (R() - .5) * bx.hw; if (![[0, 0], [2, 2], [-2, 2], [2, -2], [-2, -2]].every(([dx, dz]) => free(x + dx, z + dz))) continue; put(cell, 'stair', x, roofY, z, Math.atan2(bx.ux, bx.uz)); n.stair++; break }
     } else if (!b.campus && b.A < 420 && R() < .22) {                                   // a house with a tank on a tall stand in the yard
-      const i = (R() * ring.length) | 0, a = ring[i], c = ring[(i + 1) % ring.length], dx = c[0] - a[0], dz = c[1] - a[1], l = Math.hypot(dx, dz); if (l > 4) { const t = .25 + R() * .5, nx = dz / l, nz = -dx / l, x = a[0] + dx * t + nx * 1.5, z = a[1] + dz * t + nz * 1.5; if (!inside(x, z, ring)) { put(cell, 'tankHigh', x, 0, z, R() * 6.28); n.tank++ } }
+      const i = (R() * ring.length) | 0, a = ring[i], c = ring[(i + 1) % ring.length], dx = c[0] - a[0], dz = c[1] - a[1], l = Math.hypot(dx, dz); if (l > 4) { const t = .25 + R() * .5, nx = dz / l, nz = -dx / l, x = a[0] + dx * t + nx * 1.5, z = a[1] + dz * t + nz * 1.5; if (!inside(x, z, ring)) { put(cell, 'tankHigh', x, ground(x, z) - PAD, z, R() * 6.28); n.tank++ } }
     }
     // wall-mounted AC units and downpipes on the walls of the bigger, finished buildings
     if (!(b.campus || b.block || b.flat) || b.A < 90) continue;

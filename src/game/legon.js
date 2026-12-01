@@ -19,7 +19,10 @@ import * as T from './textures.js';
 import { pbr, pbrImage, antiTile } from './pbr.js';
 import { buildInterior } from './interior.js';
 import { buildClutter } from './clutter.js';
+import { loadTerrain } from './terrain.js';
 import osmUrl from '../../data/osm/legon.json?url';
+// the terrain heights come from data/elevation/legon.json when that file exists (the "Fetch elevation" GitHub Action makes it); without it the map is flat
+const elevUrl = Object.values(import.meta.glob('../../data/elevation/legon.json', { query: '?url', import: 'default', eager: true }))[0];
 
 const DEG = Math.PI / 180, CELL = 250;
 const hash = id => rng((Number(id) * 2654435761) >>> 0 || 1);
@@ -214,6 +217,10 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   const pt = g => [(g.lon - LON0) * KX, -(g.lat - LAT0) * KZ];
   const [bs, bw, bn, be] = data.bbox, [bx0, bz1] = pt({ lat: bs, lon: bw }), [bx1, bz0] = pt({ lat: bn, lon: be });      // world box: x0..x1 (west..east), z0..z1 (north..south)
   const cellOf = (x, z) => Math.floor(x / CELL) + ',' + Math.floor(z / CELL);
+  say('Loading terrain…');
+  const terrain = await loadTerrain(elevUrl, { LAT0, LON0, KX, KZ }), gY = terrain ? terrain.gY : () => 0;
+  /** every vertex made by tri()/addColl() is raised by LIFT(x, z): the ground height (DRAPE: flat surfaces are also cut small enough to follow it), or one fixed pad height inside a building */
+  const groundLift = terrain ? gY : null; let LIFT = groundLift, DRAPE = !!terrain;
 
   // ---------- materials ----------
   const std = o => new THREE.MeshStandardMaterial(o);
@@ -243,10 +250,22 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   const buckets = new Map(), coll = new Map();
   const bucket = (cell, mat) => { const k = cell + '|' + mat; let b = buckets.get(k); if (!b) buckets.set(k, b = { cell, mat, p: [], n: [], uv: [], c: [] }); return b };
   const WHITE = [1, 1, 1];
-  function tri(b, A, B, C, n, ua, ub, uc, col = WHITE) {
+  const MAXE = 6;                                                                // draped flat surfaces are cut into triangles whose edges are no longer than this (metres)
+  function tri(b, A, B, C, n, ua, ub, uc, col = WHITE, depth = 0) {
     const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2];
-    if ((uy * vz - uz * vy) * n[0] + (uz * vx - ux * vz) * n[1] + (ux * vy - uy * vx) * n[2] < 0) { [B, C] = [C, B]; [ub, uc] = [uc, ub] }
-    b.p.push(A[0], A[1], A[2], B[0], B[1], B[2], C[0], C[1], C[2]); b.n.push(n[0], n[1], n[2], n[0], n[1], n[2], n[0], n[1], n[2]); b.uv.push(ua[0], ua[1], ub[0], ub[1], uc[0], uc[1]);
+    if (!depth && (uy * vz - uz * vy) * n[0] + (uz * vx - ux * vz) * n[1] + (ux * vy - uy * vx) * n[2] < 0) { [B, C] = [C, B]; [ub, uc] = [uc, ub] }
+    if (DRAPE && n[1] > .8 && depth < 40) {                                      // cut the longest edge in two (not all three: long thin road triangles would explode in number)
+      const eab = Math.hypot(B[0] - A[0], B[2] - A[2]), ebc = Math.hypot(C[0] - B[0], C[2] - B[2]), eca = Math.hypot(A[0] - C[0], A[2] - C[2]), e = Math.max(eab, ebc, eca);
+      if (e > MAXE) {
+        const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2], mu = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+        if (e === eab) { const m = mid(A, B), um = mu(ua, ub); tri(b, A, m, C, n, ua, um, uc, col, depth + 1); tri(b, m, B, C, n, um, ub, uc, col, depth + 1) }
+        else if (e === ebc) { const m = mid(B, C), um = mu(ub, uc); tri(b, A, B, m, n, ua, ub, um, col, depth + 1); tri(b, A, m, C, n, ua, um, uc, col, depth + 1) }
+        else { const m = mid(C, A), um = mu(uc, ua); tri(b, A, B, m, n, ua, ub, um, col, depth + 1); tri(b, B, C, m, n, ub, uc, um, col, depth + 1) }
+        return;
+      }
+    }
+    const L = LIFT, ya = L ? L(A[0], A[2]) : 0, yb = L ? L(B[0], B[2]) : 0, yc = L ? L(C[0], C[2]) : 0;
+    b.p.push(A[0], A[1] + ya, A[2], B[0], B[1] + yb, B[2], C[0], C[1] + yc, C[2]); b.n.push(n[0], n[1], n[2], n[0], n[1], n[2], n[0], n[1], n[2]); b.uv.push(ua[0], ua[1], ub[0], ub[1], uc[0], uc[1]);
     b.c.push(col[0], col[1], col[2], col[0], col[1], col[2], col[0], col[1], col[2]);
   }
   /** a planar face (3+ vertices, convex), textured with `s` metres per repeat in its own slope plane; normal pointing up/out */
@@ -257,7 +276,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
     const uv = p => [(p[0] * ex + p[2] * ez) / s, (p[0] * fx + p[1] * fy + p[2] * fz) / s], n = [nx, ny, nz];
     for (let i = 1; i < pts.length - 1; i++) tri(b, pts[0], pts[i], pts[i + 1], n, uv(pts[0]), uv(pts[i]), uv(pts[i + 1]), col);
   }
-  const addColl = (cell, a, b, c, d) => { let k = coll.get(cell); if (!k) coll.set(cell, k = { v: [], i: [] }); const o = k.v.length / 3; k.v.push(...a, ...b, ...c, ...d); k.i.push(o, o + 1, o + 2, o, o + 2, o + 3) };
+  const addColl = (cell, a, b, c, d) => { let k = coll.get(cell); if (!k) coll.set(cell, k = { v: [], i: [] }); const o = k.v.length / 3, L = LIFT; for (const p of [a, b, c, d]) k.v.push(p[0], p[1] + (L ? L(p[0], p[2]) : 0), p[2]); k.i.push(o, o + 1, o + 2, o, o + 2, o + 3) };
   function fillPoly(b, outer, holes, y, col, s = 3, nrm = [0, 1, 0]) {
     const c = outer.map(p => new THREE.Vector2(p[0], p[1])), hs = holes.map(h => h.map(p => new THREE.Vector2(p[0], p[1]))); let tris;
     try { tris = THREE.ShapeUtils.triangulateShape(c, hs) } catch { return }
@@ -295,6 +314,14 @@ export async function buildLegon(P, { say = () => {} } = {}) {
 
   // ---------- buildings ----------
   const balmeEl = els.find(e => e.type === 'relation' && e.tags && e.tags.name === 'The Balme Library'); let enter = null;
+  /** the level a building stands at on sloping ground: the average ground height round its footprint, and how deep the walls must go down on the low side */
+  const footing = (outer, cx, cz) => {
+    if (!terrain) return { pad: 0, skirt: 0 };
+    const hs = [gY(cx, cz)]; for (let i = 0; i < outer.length; i++) { const a = outer[i], b = outer[(i + 1) % outer.length]; hs.push(gY(a[0], a[1]), gY((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) }
+    const pad = hs.reduce((s, v) => s + v, 0) / hs.length; return { pad, skirt: Math.max(0, pad - Math.min(...hs)) + .35 };
+  };
+  let balmePad = 0;                                                              // the library has a floor to walk on, so the ground round it is levelled first
+  if (terrain && balmeEl) { const sh = shapes(balmeEl)[0]; if (sh) { balmePad = footing(sh.outer, ...centroid(sh.outer)).pad; terrain.flatten(sh.outer, balmePad, 29) } }
   const buildings = [], labelSrc = [], stats = { buildings: 0, roads: 0, trees: 0, poles: 0, barriers: 0, failed: 0, tris: 0 };
   const CAMPUS = new Set(['university', 'dormitory', 'college', 'school', 'hospital', 'public', 'civic', 'government', 'church', 'mosque', 'chapel', 'cathedral', 'library', 'kindergarten', 'office', 'apartments', 'hotel', 'sports_hall', 'dormitory', 'religious']);
   const INFORMAL = new Set(['shed', 'kiosk', 'container', 'hut', 'garage', 'garages', 'roof', 'cabin', 'service', 'carport', 'static_caravan', 'toilets', 'construction']);
@@ -311,18 +338,19 @@ export async function buildLegon(P, { say = () => {} } = {}) {
       const floors = informal ? 1 : Math.max(1, Math.round(H / 3.4));
       let wc = campus ? [.96 + R() * .03, .94 + R() * .03, .89 + R() * .03] : WALLS[(R() * WALLS.length) | 0];
       if (tags['building:colour']) { try { wc = toCol(tags['building:colour']) } catch { /* keep default */ } }
-      const block = !informal && lv >= 3, [cx, cz] = centroid(outer), cell = cellOf(cx, cz), bars = !block && !informal && R3() < (campus ? .22 : .55), wb = bucket(cell, block ? 'block' : bars ? 'wall2' : 'wall'), top = flat || block ? H + .45 : H, PB = () => bucket(cell, 'plain');
+      const block = !informal && lv >= 3, [cx, cz] = centroid(outer), cell = cellOf(cx, cz), { pad, skirt } = el === balmeEl ? { pad: balmePad, skirt: 0 } : footing(outer, cx, cz), bars = !block && !informal && R3() < (campus ? .22 : .55), wb = bucket(cell, block ? 'block' : bars ? 'wall2' : 'wall'), top = flat || block ? H + .45 : H, PB = () => bucket(cell, 'plain');
       if (block && !tags['building:colour']) wc = toCol(['#f3ecd8', '#efe3c8', '#f0e6dc', '#e8efe9'][(R() * 4) | 0]);
       const base = campus && !block && R() < .6, PR = [.62, .17, .13];
       const band = base ? { h: 1.05, c: PR } : !informal && R3() < .85 ? { h: .5, c: [.5 + R3() * .12, .47 + R3() * .1, .42 + R3() * .1] } : null;                        // painted base band, or a plain concrete plinth
+      LIFT = terrain ? () => pad : null; DRAPE = false;                          // the whole building is raised to its footing level
       const ring = (r, hole) => {
         const n = r.length;
         for (let i = 0; i < n; i++) {
           const a = r[i], b = r[(i + 1) % n], dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz); if (len < .05) continue;
           const nn = hole ? [-dz / len, 0, dx / len] : [dz / len, 0, -dx / len], u1 = Math.max(1, Math.round(len / 3.4)), v1 = informal ? .8 : floors * top / H;
-          const A0 = [a[0], 0, a[1]], B0 = [b[0], 0, b[1]], B1 = [b[0], top, b[1]], A1 = [a[0], top, a[1]];
-          tri(wb, A0, B0, B1, nn, [0, 0], [u1, 0], [u1, v1], wc); tri(wb, A0, B1, A1, nn, [0, 0], [u1, v1], [0, v1], wc); addColl(cell, A0, B0, B1, A1);
-          if (band) { const o = .03, ox = nn[0] * o, oz = nn[2] * o, hb = band.h; face(PB(), [[a[0] + ox, 0, a[1] + oz], [b[0] + ox, 0, b[1] + oz], [b[0] + ox, hb, b[1] + oz], [a[0] + ox, hb, a[1] + oz]], band.c, 2) }
+          const A0 = [a[0], -skirt, a[1]], B0 = [b[0], -skirt, b[1]], B1 = [b[0], top, b[1]], A1 = [a[0], top, a[1]], vs = -skirt * v1 / top;
+          tri(wb, A0, B0, B1, nn, [0, vs], [u1, vs], [u1, v1], wc); tri(wb, A0, B1, A1, nn, [0, vs], [u1, v1], [0, v1], wc); addColl(cell, A0, B0, B1, A1);
+          if (band) { const o = .03, ox = nn[0] * o, oz = nn[2] * o, hb = band.h; face(PB(), [[a[0] + ox, -skirt, a[1] + oz], [b[0] + ox, -skirt, b[1] + oz], [b[0] + ox, hb, b[1] + oz], [a[0] + ox, hb, a[1] + oz]], band.c, 2) }
           if (flat || block) { const o1 = .06, o2 = .3, y = top + .02; face(PB(), [[a[0] + nn[0] * o1, y, a[1] + nn[2] * o1], [b[0] + nn[0] * o1, y, b[1] + nn[2] * o1], [b[0] - nn[0] * o2, y, b[1] - nn[2] * o2], [a[0] - nn[0] * o2, y, a[1] - nn[2] * o2]], [.8, .78, .74], 2) }                 // parapet coping
         }
       };
@@ -348,64 +376,72 @@ export async function buildLegon(P, { say = () => {} } = {}) {
         const slope = (r, rr, hole) => { for (let i = 0; i < r.length; i++) { const j = (i + 1) % r.length; face(rb, [[r[i][0], H, r[i][1]], [r[j][0], H, r[j][1]], [rr[j][0], H + rise, rr[j][1]], [rr[i][0], H + rise, rr[i][1]]], rc, 1) } };
         slope(outer, io); holes.forEach((h, i) => slope(h, ih[i])); fillPoly(rb, io, ih, H + rise, rc, kind === 'clay' && kRoof ? 1.8 : 1);
       }
-      buildings.push({ el, outer, holes, H, cx, cz, A, bx, name: tags.name, campus, informal, flat, block, floors });
+      buildings.push({ el, outer, holes, H, cx, cz, A, bx, name: tags.name, campus, informal, flat, block, floors, pad });
       stats.buildings++;
     }
   }
-  for (const el of els) if ((el.type === 'way' || el.type === 'relation') && el.tags && el.tags.building) { try { building(el) } catch (e) { stats.failed++; if (stats.failed < 4) console.warn('building failed', el.id, e) } }
+  for (const el of els) if ((el.type === 'way' || el.type === 'relation') && el.tags && el.tags.building) { try { building(el) } catch (e) { stats.failed++; if (stats.failed < 4) console.warn('building failed', el.id, e) } finally { LIFT = groundLift; DRAPE = !!terrain } }
 
   // ---------- roads, paths, water, ground patches ----------
   const wayPts = el => el.geometry.map(pt);
+  /** cut a polyline into pieces of at most `maxLen` metres, so something laid along it can follow the slope */
+  const refine = (pts, maxLen) => {
+    if (!terrain) return pts; const out = [pts[0]];
+    for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / maxLen)); for (let k = 1; k <= n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]) }
+    return out;
+  };
   function ribbon(mat, pts, w, y, scale) {
-    const n = pts.length; if (n < 2) return; const L = [], Rr = []; let dist = 0;
+    pts = refine(pts, 8); const n = pts.length; if (n < 2) return; const L = [], Rr = []; let dist = 0;
     for (let i = 0; i < n; i++) {
       const a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[Math.min(n - 1, i + 1)]; let e1x = b[0] - a[0], e1z = b[1] - a[1], e2x = c[0] - b[0], e2z = c[1] - b[1]; const l1 = Math.hypot(e1x, e1z), l2 = Math.hypot(e2x, e2z);
       if (!l1) { e1x = e2x; e1z = e2z } else { e1x /= l1; e1z /= l1 } if (!l2) { e2x = e1x; e2z = e1z } else { e2x /= l2; e2z /= l2 }
       const n1x = -e1z, n1z = e1x, n2x = -e2z, n2z = e2x, k = Math.min(2.2, 1 / Math.max(.45, 1 + n1x * n2x + n1z * n2z)), ox = (n1x + n2x) * k * w / 2, oz = (n1z + n2z) * k * w / 2;
       L.push([b[0] + ox, y, b[1] + oz]); Rr.push([b[0] - ox, y, b[1] - oz]);
     }
+    const drape = DRAPE; DRAPE = false;                                        // the strip is cut along its length (refine) and tilts across it, so no further cutting
     for (let i = 0; i < n - 1; i++) {
       const d0 = dist / scale; dist += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); const d1 = dist / scale, v = w / scale, b = bucket(cellOf(pts[i][0], pts[i][1]), mat);
       tri(b, L[i], Rr[i], Rr[i + 1], [0, 1, 0], [d0, 0], [d0, v], [d1, v]); tri(b, L[i], Rr[i + 1], L[i + 1], [0, 1, 0], [d0, 0], [d1, v], [d1, 0]);
     }
+    DRAPE = drape;
   }
   function dashes(pts) {                                                         // a broken white centre line on the main roads
     let carry = 0; const len = 1.8, gap = 4.2;
     for (let i = 0; i < pts.length - 1; i++) {
       const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz); if (l < .1) continue; const ux = dx / l, uz = dz / l, bk = bucket(cellOf(a[0], a[1]), 'paint');
       for (let s = carry; s < l; s += len + gap) { const e = Math.min(l, s + len); if (e - s < .6) continue; const p = [a[0] + ux * s, a[1] + uz * s], q = [a[0] + ux * e, a[1] + uz * e], hw = .08;
-        const A0 = [p[0] - uz * hw, .004, p[1] + ux * hw], A1 = [p[0] + uz * hw, .004, p[1] - ux * hw], B1 = [q[0] + uz * hw, .004, q[1] - ux * hw], B0 = [q[0] - uz * hw, .004, q[1] + ux * hw]; face(bk, [A0, A1, B1, B0], WHITE, 1) }
+        const A0 = [p[0] - uz * hw, .035, p[1] + ux * hw], A1 = [p[0] + uz * hw, .035, p[1] - ux * hw], B1 = [q[0] + uz * hw, .035, q[1] - ux * hw], B0 = [q[0] - uz * hw, .035, q[1] + ux * hw]; face(bk, [A0, A1, B1, B0], WHITE, 1) }
       carry = ((carry - l) % (len + gap) + (len + gap)) % (len + gap);
     }
   }
-  const roadSegs = [], areas = [];                                                              // for the spawn point and the tree map
+  const roadSegs = [], areas = [], parkingAreas = [];                                                              // for the spawn point and the tree map
   for (const el of els) {
     if (el.type !== 'way' || !el.tags || !el.geometry) continue; const t = el.tags;
     if (t.highway && !t.area) {
       const cls = t.highway.replace('_link', ''), def = HW[cls]; if (!def) continue; let [w, kind] = def; const tw = parseFloat(t.width); if (tw > 0) w = tw;
       if (kind === 'a1' || kind === 'a2' || kind === 'a3') { if (DIRT.has(t.surface)) kind = 'dirt'; else if (PAVE.has(t.surface)) kind = 'pave' }
       const pts = wayPts(el); if (kind === 'a1' || kind === 'a2' || kind === 'a3') ribbon('dirt', pts, w + 2.8, 0, 3);       // red earth shoulders
-      ribbon(kind, pts, w, 0, kind === 'dirt' ? 3 : kind === 'pave' ? 1.5 : 2.6); stats.roads++;
+      ribbon(kind, pts, w, .02, kind === 'dirt' ? 3 : kind === 'pave' ? 1.5 : 2.6); stats.roads++;
       if (kind === 'a1' && w >= 7) dashes(pts);
-      roadSegs.push({ pts, w, kind, cls, name: t.name });
+      roadSegs.push({ pts, w, kind, cls, ck: def[1], name: t.name });
     } else if (t.waterway) { const pts = wayPts(el), w = t.waterway === 'river' ? 6 : t.waterway === 'stream' ? 2.4 : 1.6; ribbon('water', pts, w, .01, 6) }
     else if (t.natural === 'water' || t.water || t.landuse === 'reservoir') { const sh = shapes(el); for (const s of sh) { fillPoly(bucket(cellOf(...centroid(s.outer)), 'water'), s.outer, s.holes, .012, WHITE, 6); areas.push(s.outer) } }
     else if (t.leisure === 'pitch' || t.leisure === 'track') { for (const s of shapes(el)) { fillPoly(bucket(cellOf(...centroid(s.outer)), t.leisure === 'track' ? 'track' : 'pitch'), s.outer, s.holes, .02, WHITE, 6); areas.push(s.outer) } }
     else if (['commercial', 'industrial', 'construction', 'brownfield', 'retail', 'farmyard', 'quarry', 'garages'].includes(t.landuse)) { for (const s of shapes(el)) fillPoly(bucket(cellOf(...centroid(s.outer)), 'bare'), s.outer, s.holes, .006, WHITE, 3) }
-    else if (t.amenity === 'parking' || (t.highway && t.area === 'yes')) { for (const s of shapes(el)) { fillPoly(bucket(cellOf(...centroid(s.outer)), t.amenity === 'parking' ? 'a3' : 'pave'), s.outer, s.holes, .008, WHITE, t.amenity === 'parking' ? 2.6 : 1.5); areas.push(s.outer) } }
+    else if (t.amenity === 'parking' || (t.highway && t.area === 'yes')) { for (const s of shapes(el)) { fillPoly(bucket(cellOf(...centroid(s.outer)), t.amenity === 'parking' ? 'a3' : 'pave'), s.outer, s.holes, .008, WHITE, t.amenity === 'parking' ? 2.6 : 1.5); areas.push(s.outer); if (t.amenity === 'parking' && s.outer.length >= 4) parkingAreas.push({ outer: s.outer }) } }
   }
 
   // ---------- walls, fences and gates ----------
   const BAR = { wall: 2.1, retaining_wall: .9, fence: 1.7, gate: 1.6, hedge: 1.1, city_wall: 3, guard_rail: .8, chain: .8, wire_fence: 1.8 };
   for (const el of els) {
-    if (el.type !== 'way' || !el.tags || !el.tags.barrier || !el.geometry) continue; const h = BAR[el.tags.barrier]; if (!h) continue; const pts = wayPts(el), solid = el.tags.barrier === 'wall' || el.tags.barrier === 'retaining_wall' || el.tags.barrier === 'city_wall', th = solid ? .28 : .08;
+    if (el.type !== 'way' || !el.tags || !el.tags.barrier || !el.geometry) continue; const h = BAR[el.tags.barrier]; if (!h) continue; const pts = refine(wayPts(el), 6), solid = el.tags.barrier === 'wall' || el.tags.barrier === 'retaining_wall' || el.tags.barrier === 'city_wall', th = solid ? .28 : .08;
     const wb = bucket(cellOf(pts[0][0], pts[0][1]), 'plain'), col = solid ? [.9, .86, .78] : [.25, .27, .3];
     for (let i = 0; i < pts.length - 1; i++) {
       const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz); if (l < .1) continue; const nx = -dz / l * th / 2, nz = dx / l * th / 2;
       const q = (s, y) => [(s ? b : a)[0], y, (s ? b : a)[1]];
       for (const k of [1, -1]) { const o = [nx * k, 0, nz * k], f = (s, y) => { const p = q(s, y); return [p[0] + o[0], y, p[2] + o[2]] }; face(wb, [f(0, 0), f(1, 0), f(1, h), f(0, h)], col, 3) }
       const tp = (s, k) => { const p = q(s, h); return [p[0] + nx * k, h, p[2] + nz * k] }; face(wb, [tp(0, 1), tp(1, 1), tp(1, -1), tp(0, -1)], col, 3);
-      P.box((a[0] + b[0]) / 2, h / 2, (a[1] + b[1]) / 2, l / 2, h / 2, Math.max(th, .16) / 2, Math.atan2(-dz, dx)); stats.barriers++;
+      P.box((a[0] + b[0]) / 2, h / 2 + gY((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), (a[1] + b[1]) / 2, l / 2, h / 2 + Math.abs(gY(b[0], b[1]) - gY(a[0], a[1])) / 2, Math.max(th, .16) / 2, Math.atan2(-dz, dx)); stats.barriers++;
     }
   }
 
@@ -413,9 +449,9 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   const poleNodes = els.filter(e => e.type === 'node' && e.tags && (e.tags.power === 'pole' || e.tags.power === 'tower' || e.tags.power === 'portal')), poleGeo = new THREE.CylinderGeometry(.1, .15, 9, 7).translate(0, 4.5, 0);
   if (poleNodes.length) {
     const im = new THREE.InstancedMesh(poleGeo, std({ color: 0x5b5247, roughness: .95 }), poleNodes.length), m4 = new THREE.Matrix4(); im.castShadow = true;
-    poleNodes.forEach((e, i) => { const [x, z] = pt(e); im.setMatrixAt(i, m4.makeTranslation(x, 0, z)); world.createCollider(RAPIER.ColliderDesc.cylinder(4.5, .14).setTranslation(x, 4.5, z), statics) }); im.frustumCulled = false; group.add(im); stats.poles = poleNodes.length;
+    poleNodes.forEach((e, i) => { const [x, z] = pt(e), g = gY(x, z); im.setMatrixAt(i, m4.makeTranslation(x, g, z)); world.createCollider(RAPIER.ColliderDesc.cylinder(4.5, .14).setTranslation(x, 4.5 + g, z), statics) }); im.frustumCulled = false; group.add(im); stats.poles = poleNodes.length;
   }
-  const wirePts = []; for (const el of els) if (el.type === 'way' && el.tags && (el.tags.power === 'line' || el.tags.power === 'minor_line') && el.geometry) { const p = wayPts(el); for (let i = 0; i < p.length - 1; i++) wirePts.push(p[i][0], 8.6, p[i][1], p[i + 1][0], 8.6, p[i + 1][1]) }
+  const wirePts = []; for (const el of els) if (el.type === 'way' && el.tags && (el.tags.power === 'line' || el.tags.power === 'minor_line') && el.geometry) { const p = wayPts(el); for (let i = 0; i < p.length - 1; i++) wirePts.push(p[i][0], 8.6 + gY(p[i][0], p[i][1]), p[i][1], p[i + 1][0], 8.6 + gY(p[i + 1][0], p[i + 1][1]), p[i + 1][1]) }
   if (wirePts.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(wirePts, 3)); const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x15151a })); l.frustumCulled = false; group.add(l) }
 
   // ---------- street furniture (bus shelters at the mapped bus stops, benches, bins, fountains, signals), zebra crossings, road edge lines ----------
@@ -440,7 +476,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
   };
   const GREY = [.5, .52, .55], WOOD = [.5, .33, .19];
   const facing = (x, z, kinds) => { const q = nearSeg(x, z, kinds); return q ? { q, yaw: Math.atan2(q.px - x, q.pz - z) } : null };
-  const furn = { stops: 0, crossings: 0, benches: 0 }, spots = { stops: [] };                            // spots: where people wait (for the students)
+  const furn = { stops: 0, crossings: 0, benches: 0 }, spots = { stops: [], parking: parkingAreas };                            // spots: where people wait (for the students)
   const bench = (pk, x, z, yaw) => { boxF(pk, x, .45, z, 1.7, .07, .45, yaw, WOOD); boxF(pk, x - Math.cos(yaw) * 0 - Math.sin(yaw) * .2, .75, z - Math.cos(yaw) * .2, 1.7, .4, .05, yaw, WOOD); for (const sd of [-.75, .75]) boxF(pk, x + Math.cos(yaw) * sd, .22, z - Math.sin(yaw) * sd, .08, .44, .4, yaw, GREY); furn.benches++ };
   for (const e of els) {
     if (e.type !== 'node' || !e.tags) continue; const t = e.tags, [x, z] = pt(e), pk = bucket(cellOf(x, z), 'prop');
@@ -450,11 +486,11 @@ export async function buildLegon(P, { say = () => {} } = {}) {
       if (t.shelter === 'yes' || hash(e.id)() < .55) {
         boxF(pk, sx, 2.45, sz, 3, .1, 1.6, yaw, [.2, .38, .55]); for (const [lx, lz] of [[-1.4, -.7], [1.4, -.7], [-1.4, .7], [1.4, .7]]) { const [px2, pz2] = at(lx, lz); boxF(pk, px2, 1.2, pz2, .08, 2.4, .08, yaw, GREY) }
         const [bx2, bz2] = at(0, -.72); boxF(pk, bx2, 1.3, bz2, 3, 1.9, .04, yaw, [.62, .78, .86]); const [qx, qz] = at(0, -.4); boxF(pk, qx, .45, qz, 2.3, .06, .42, yaw, WOOD); for (const lx of [-.9, .9]) { const [lx2, lz2] = at(lx, -.4); boxF(pk, lx2, .22, lz2, .06, .44, .3, yaw, GREY) }
-        P.box(bx2, 1, bz2, 1.5, 1, .1, yaw); }
+        P.box(bx2, 1 + gY(bx2, bz2), bz2, 1.5, 1, .1, yaw); }
       const [px3, pz3] = at(2, .9); boxF(pk, px3, 1.4, pz3, .06, 2.8, .06, yaw, GREY); boxF(pk, px3, 2.55, pz3, .55, .5, .05, yaw, [.95, .76, .08]); furn.stops++; spots.stops.push([sx, sz, yaw]);
     } else if (t.highway === 'crossing' || t.railway === 'crossing') {
       const q = nearSeg(x, z, ['a1', 'a2', 'a3']); if (!q || q.d > q.w / 2 + 1.5 || q.w < 5) continue; const nx = -q.tz, nz = q.tx, hw = q.w / 2 - .5, pb = bucket(cellOf(q.px, q.pz), 'paint');
-      for (let k = -4; k <= 4; k++) { const cx0 = q.px + q.tx * k * .95, cz0 = q.pz + q.tz * k * .95, d = .24, y = .006; face(pb, [[cx0 + nx * hw - q.tx * d, y, cz0 + nz * hw - q.tz * d], [cx0 - nx * hw - q.tx * d, y, cz0 - nz * hw - q.tz * d], [cx0 - nx * hw + q.tx * d, y, cz0 - nz * hw + q.tz * d], [cx0 + nx * hw + q.tx * d, y, cz0 + nz * hw + q.tz * d]], WHITE, 1) } furn.crossings++;
+      for (let k = -4; k <= 4; k++) { const cx0 = q.px + q.tx * k * .95, cz0 = q.pz + q.tz * k * .95, d = .24, y = .035; face(pb, [[cx0 + nx * hw - q.tx * d, y, cz0 + nz * hw - q.tz * d], [cx0 - nx * hw - q.tx * d, y, cz0 - nz * hw - q.tz * d], [cx0 - nx * hw + q.tx * d, y, cz0 - nz * hw + q.tz * d], [cx0 + nx * hw + q.tx * d, y, cz0 + nz * hw + q.tz * d]], WHITE, 1) } furn.crossings++;
     } else if (t.amenity === 'bench') { const f = facing(x, z); bench(pk, x, z, f ? f.yaw : 0) }
     else if (t.amenity === 'waste_basket') { prism(pk, x, 0, z, .24, .8, 8, [.16, .32, .2]) }
     else if (t.amenity === 'fountain') { prism(pk, x, 0, z, 2.2, .45, 18, [.78, .76, .7]); prism(pk, x, .44, z, 1.95, .03, 18, [.2, .42, .5]); prism(pk, x, .3, z, .3, 1.4, 8, [.72, .7, .65]) }
@@ -466,34 +502,45 @@ export async function buildLegon(P, { say = () => {} } = {}) {
       for (let i = 0; i < r.pts.length - 1; i++) { const a = r.pts[i], b = r.pts[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz); if (l < .1) continue; const ux = dx / l, uz = dz / l;
         for (let d = carry; d < l; d += 85) { const sd = Math.floor(d / 85 + a[0]) % 2 ? 1 : -1, x = a[0] + ux * d - uz * sd * (r.w / 2 + 1.1), z = a[1] + uz * d + ux * sd * (r.w / 2 + 1.1); bench(bucket(cellOf(x, z), 'prop'), x, z, Math.atan2(uz * sd, -ux * sd)); }
         carry = ((carry - l) % 85 + 85) % 85 } }
-    if (r.kind === 'a1' && r.w >= 7) for (const sd of [-1, 1]) { const q = r.pts, o = q.map((p, i) => { const a = q[Math.max(0, i - 1)], c = q[Math.min(q.length - 1, i + 1)], dx = c[0] - a[0], dz = c[1] - a[1], l = Math.hypot(dx, dz) || 1; return [p[0] - dz / l * sd * (r.w / 2 - .35), p[1] + dx / l * sd * (r.w / 2 - .35)] }); ribbon('paint', o, .12, .004, 1) }
+    if (r.kind === 'a1' && r.w >= 7) for (const sd of [-1, 1]) { const q = r.pts, o = q.map((p, i) => { const a = q[Math.max(0, i - 1)], c = q[Math.min(q.length - 1, i + 1)], dx = c[0] - a[0], dz = c[1] - a[1], l = Math.hypot(dx, dz) || 1; return [p[0] - dz / l * sd * (r.w / 2 - .35), p[1] + dx / l * sd * (r.w / 2 - .35)] }); ribbon('paint', o, .12, .035, 1) }
   }
   stats.furniture = furn;
 
   // ---------- the Balme Library: real openings, an enterable ground floor ----------
   let interior = null;
-  if (enter) { say('Building the Balme Library interior…'); try { interior = await buildInterior({ M, std, pm, toCol, bucket, tri, fillPoly, addColl, cellOf, inside, inset, boxF, group, P, ...enter, textTex, kFloor, kCeil, kWood, kPlaster, ent: { x: 0, z: 0 } }) } catch (err) { console.error('INTERIOR FAIL', err) } }
+  if (enter) {
+    say('Building the Balme Library interior…');
+    const ig = new THREE.Group(); ig.position.y = balmePad; group.add(ig);                                // everything inside is made at "floor 0" and carried up to the footing level
+    const Pi = { ...P, box: (x, y, z, ...r) => P.box(x, y + balmePad, z, ...r) };
+    LIFT = terrain ? () => balmePad : null; DRAPE = false;
+    try { interior = await buildInterior({ M, std, pm, toCol, bucket, tri, fillPoly, addColl, cellOf, inside, inset, boxF, group: ig, P: Pi, ...enter, textTex, kFloor, kCeil, kWood, kPlaster, ent: { x: 0, z: 0 } }) } catch (err) { console.error('INTERIOR FAIL', err) }
+    LIFT = groundLift; DRAPE = !!terrain;
+  }
 
-  buildClutter({ buildings, group, hash, inside, cellOf, stats });
+  buildClutter({ buildings, group, hash, inside, cellOf, stats, ground: gY });
 
   // ---------- ground ----------
-  const gw = bx1 - bx0 + 400, gh = bz1 - bz0 + 400, gcx = (bx0 + bx1) / 2, gcz = (bz0 + bz1) / 2, gg = new THREE.PlaneGeometry(gw, gh), guv = gg.attributes.uv;
-  for (let i = 0; i < guv.count; i++) guv.setXY(i, guv.getX(i) * gw / 3, guv.getY(i) * gh / 3); gg.rotateX(-Math.PI / 2); gg.translate(gcx, 0, gcz);
-  const ground = new THREE.Mesh(gg, M.ground); ground.receiveShadow = true; group.add(ground);
-  P.box(gcx, -.5, gcz, gw / 2, .5, gh / 2);
+  if (terrain) terrain.build(group, M.ground, P, stats);                          // real hills: chunked mesh + Rapier heightfield
+  else {
+    const gw = bx1 - bx0 + 400, gh = bz1 - bz0 + 400, gcx = (bx0 + bx1) / 2, gcz = (bz0 + bz1) / 2, gg = new THREE.PlaneGeometry(gw, gh), guv = gg.attributes.uv;
+    for (let i = 0; i < guv.count; i++) guv.setXY(i, guv.getX(i) * gw / 3, guv.getY(i) * gh / 3); gg.rotateX(-Math.PI / 2); gg.translate(gcx, 0, gcz);
+    const ground = new THREE.Mesh(gg, M.ground); ground.receiveShadow = true; group.add(ground);
+    P.box(gcx, -.5, gcz, gw / 2, .5, gh / 2);
+  }
+  stats.terrain = terrain ? { rows: terrain.rows, cols: terrain.cols, step: +terrain.step.toFixed(1), min: +terrain.min.toFixed(1), max: +terrain.max.toFixed(1) } : 'flat';
 
   // ---------- flush buckets to meshes and wall colliders ----------
   for (const b of buckets.values()) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(b.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
     if (M[b.mat].vertexColors) g.setAttribute('color', new THREE.Float32BufferAttribute(b.c, 3));
-    g.computeBoundingSphere(); const m = new THREE.Mesh(g, M[b.mat]); m.castShadow = ['wall', 'wall2', 'block', 'clay', 'metal', 'flat', 'plain', 'prop', 'iwall'].includes(b.mat); m.receiveShadow = true; group.add(m); stats.tris += b.p.length / 9;
+    g.computeBoundingSphere(); const m = new THREE.Mesh(g, M[b.mat]); m.castShadow = ['wall', 'wall2', 'block', 'clay', 'metal', 'flat', 'plain', 'prop', 'iwall'].includes(b.mat); m.receiveShadow = true; group.add(m); stats.tris += b.p.length / 9; (stats.trisBy ||= {})[b.mat] = (stats.trisBy[b.mat] || 0) + b.p.length / 9;
   }
   for (const k of coll.values()) world.createCollider(RAPIER.ColliderDesc.trimesh(new Float32Array(k.v), new Uint32Array(k.i)), statics);
 
   // ---------- landmarks ----------
   const balme = els.find(e => e.tags && e.tags.name === 'The Balme Library'), bb = balme && buildings.find(b => b.el === balme);
   if (bb) {                                                                           // the clock tower over the main entrance hall (position approximate: the middle of the footprint)
-    const { bx } = bb, y0 = bb.H, rot = Math.atan2(-bx.uz, bx.ux), mt = std({ map: T.stucco(), roughness: .9 }), roofs = std(pm(kRoof, { map: clayT, roughness: .72 }, 1));
+    const { bx } = bb, y0 = bb.H + bb.pad, rot = Math.atan2(-bx.uz, bx.ux), mt = std({ map: T.stucco(), roughness: .9 }), roofs = std(pm(kRoof, { map: clayT, roughness: .72 }, 1));
     const tier = (w, h, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), mt); m.position.set(bb.cx, y + h / 2, bb.cz); m.rotation.y = rot; m.castShadow = true; group.add(m) };
     tier(5.2, 12, y0 - 1); tier(5.8, .5, y0 + 11); tier(4.4, 3.2, y0 + 11.5);
     [[6.4, 1.6, y0 + 14.7], [5, 1.5, y0 + 16.3], [3.4, 1.4, y0 + 17.8]].forEach(([w, h, y]) => { const g = new THREE.ConeGeometry(w * .72, h, 4, 1); g.rotateY(Math.PI / 4); const m = new THREE.Mesh(g, roofs); m.position.set(bb.cx, y + h / 2, bb.cz); m.rotation.y = rot; m.castShadow = true; group.add(m) });
@@ -501,16 +548,16 @@ export async function buildLegon(P, { say = () => {} } = {}) {
     P.box(bb.cx, y0 + 5, bb.cz, 2.6, 6, 2.6, rot);
   }
   // sign wall beside the Main Entrance road: black granite, clay-tile coping, gold lettering
-  let spawn = { x: 0, y: 0, z: 0 }, heading = 0;
+  let spawn = { x: 0, y: gY(0, 0), z: 0 }, heading = 0;
   {
     const target = bb ? [bb.cx, bb.cz] : [-500, -200]; let best = null;
     for (const r of roadSegs) if (['a1', 'a2'].includes(r.kind)) for (const p of r.pts) { const d = Math.hypot(p[0], p[1]); if (d < 90 && (!best || d < best.d) && !buildings.some(b => Math.abs(b.cx - p[0]) < 40 && Math.abs(b.cz - p[1]) < 40 && b.outer.length && inside(p[0], p[1], b.outer))) best = { d, p, r } }
-    const sp = best ? best.p : [0, 0]; spawn = { x: sp[0], y: 0, z: sp[1] }; heading = Math.atan2(target[0] - sp[0], target[1] - sp[1]);
+    const sp = best ? best.p : [0, 0]; spawn = { x: sp[0], y: gY(sp[0], sp[1]), z: sp[1] }; heading = Math.atan2(target[0] - sp[0], target[1] - sp[1]);
     const lf = [Math.cos(heading), -Math.sin(heading)], sx = sp[0] - lf[0] * 9 + Math.sin(heading) * 6, sz = sp[1] - lf[1] * 9 + Math.cos(heading) * 6, yaw = Math.atan2(lf[0], lf[1]);     // right of the road, facing across it
     const granite = std({ color: 0x14171b, roughness: .22, metalness: .25 }), gm = new THREE.Mesh(new THREE.BoxGeometry(9, 1.7, .5), granite), cap = new THREE.Mesh(new THREE.BoxGeometry(9.5, .35, 1), std({ map: clayTex(), roughness: .72 }));
     const letters = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 1.1), new THREE.MeshStandardMaterial({ map: textTex('UNIVERSITY OF GHANA', 1024, 148, '700 96px Georgia, serif', '#d9b24a', null), transparent: true, roughness: .35, metalness: .6 }));
-    const sign = new THREE.Group(); gm.position.y = .85; cap.position.y = 1.88; letters.position.set(0, .95, .26); sign.add(gm, cap, letters); sign.position.set(sx, 0, sz); sign.rotation.y = yaw; gm.castShadow = true; group.add(sign);
-    P.box(sx, .85, sz, 4.5, .85, .3, yaw);
+    const sign = new THREE.Group(); gm.position.y = .85; cap.position.y = 1.88; letters.position.set(0, .95, .26); sign.add(gm, cap, letters); const sg = gY(sx, sz); sign.position.set(sx, sg, sz); sign.rotation.y = yaw; gm.castShadow = true; group.add(sign);
+    P.box(sx, .85 + sg, sz, 4.5, .85, .3, yaw);
   }
 
   // ---------- trees: the mapped ones, plus shade trees on every bit of ground nothing else uses ----------
@@ -564,7 +611,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
     const types = [round, rain, palm, shrub], m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3(), c = new THREE.Color();
     for (const lists of trees.values()) lists.forEach((list, ty) => {
       if (!list.length) return; const im = new THREE.InstancedMesh(types[ty].geo, types[ty].mats, list.length);
-      list.forEach(([x, z, s, k], i) => { e.set(0, R() * 6.28, 0); q.setFromEuler(e); m4.compose(v.set(x, 0, z), q, sc.set(s, s * (.9 + R() * .25), s)); im.setMatrixAt(i, m4); im.setColorAt(i, c.setRGB(k, k * (.95 + R() * .1), k * .9)) });
+      list.forEach(([x, z, s, k], i) => { e.set(0, R() * 6.28, 0); q.setFromEuler(e); m4.compose(v.set(x, gY(x, z), z), q, sc.set(s, s * (.9 + R() * .25), s)); im.setMatrixAt(i, m4); im.setColorAt(i, c.setRGB(k, k * (.95 + R() * .1), k * .9)) });
       im.instanceMatrix.needsUpdate = true; im.castShadow = true; im.receiveShadow = false; if (im.computeBoundingSphere) im.computeBoundingSphere(); else im.frustumCulled = false; group.add(im);
     });
     stats.trees = nTrees;
@@ -578,16 +625,16 @@ export async function buildLegon(P, { say = () => {} } = {}) {
     if (lights.length) {
       const gc = toCol('#a5abb0'), lamp = mergeGeometries([gpart(new THREE.CylinderGeometry(.06, .1, 8.6, 6).translate(0, 4.3, 0), gc), gpart(new THREE.BoxGeometry(2.3, .09, .09).translate(1.1, 8.55, 0), gc), gpart(new THREE.BoxGeometry(.7, .12, .3).translate(2.2, 8.45, 0), toCol('#d8dcdf'))]);
       const im = new THREE.InstancedMesh(lamp, std({ vertexColors: true, roughness: .5, metalness: .4 }), lights.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
-      lights.forEach(([x, z, yaw], i) => { e.set(0, yaw, 0); q.setFromEuler(e); im.setMatrixAt(i, m4.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(1, 1, 1))) }); im.castShadow = true; im.frustumCulled = false; group.add(im); stats.lights = lights.length;
+      lights.forEach(([x, z, yaw], i) => { e.set(0, yaw, 0); q.setFromEuler(e); im.setMatrixAt(i, m4.compose(new THREE.Vector3(x, gY(x, z), z), q, new THREE.Vector3(1, 1, 1))) }); im.castShadow = true; im.frustumCulled = false; group.add(im); stats.lights = lights.length;
     }
   }
 
   // ---------- name labels (made only when you are near them) ----------
   const KEY_AMEN = new Set(['library', 'marketplace', 'hospital', 'university', 'college', 'theatre', 'restaurant', 'fast_food', 'cafe', 'bank', 'place_of_worship', 'food_court', 'bus_station']);
   const seen = new Set();
-  for (const b of buildings) if (b.name && (b.A > 300 || b.el.tags.amenity || b.el.tags.tourism) && !seen.has(b.name)) { seen.add(b.name); labelSrc.push({ x: b.cx, z: b.cz, y: b.H + (b === bb ? 22 : 3.5), text: b.name, sprite: null }) }
-  for (const e of els) if (e.type === 'way' && e.tags && e.tags.name && e.geometry && !e.tags.building && (['hospital', 'university', 'college', 'marketplace', 'food_court'].includes(e.tags.amenity) || ['stadium', 'sports_centre'].includes(e.tags.leisure) || e.tags.landuse === 'university') && !seen.has(e.tags.name)) { seen.add(e.tags.name); const [x, z] = centroid(wayPts(e)); labelSrc.push({ x, z, y: 8, text: e.tags.name, sprite: null }) }
-  for (const e of els) if (e.type === 'node' && e.tags && e.tags.name && KEY_AMEN.has(e.tags.amenity) && !seen.has(e.tags.name)) { seen.add(e.tags.name); const [x, z] = pt(e); labelSrc.push({ x, z, y: 5, text: e.tags.name, sprite: null }) }
+  for (const b of buildings) if (b.name && (b.A > 300 || b.el.tags.amenity || b.el.tags.tourism) && !seen.has(b.name)) { seen.add(b.name); labelSrc.push({ x: b.cx, z: b.cz, y: b.pad + b.H + (b === bb ? 22 : 3.5), text: b.name, sprite: null }) }
+  for (const e of els) if (e.type === 'way' && e.tags && e.tags.name && e.geometry && !e.tags.building && (['hospital', 'university', 'college', 'marketplace', 'food_court'].includes(e.tags.amenity) || ['stadium', 'sports_centre'].includes(e.tags.leisure) || e.tags.landuse === 'university') && !seen.has(e.tags.name)) { seen.add(e.tags.name); const [x, z] = centroid(wayPts(e)); labelSrc.push({ x, z, y: 8 + gY(x, z), text: e.tags.name, sprite: null }) }
+  for (const e of els) if (e.type === 'node' && e.tags && e.tags.name && KEY_AMEN.has(e.tags.amenity) && !seen.has(e.tags.name)) { seen.add(e.tags.name); const [x, z] = pt(e); labelSrc.push({ x, z, y: 5 + gY(x, z), text: e.tags.name, sprite: null }) }
   const mkLabel = l => {
     const [, g] = cvs(8, 8); g.font = '600 34px system-ui, sans-serif'; const w = Math.min(900, Math.ceil(g.measureText(l.text).width) + 36), [c2, g2] = cvs(w, 56);
     g2.fillStyle = 'rgba(18,14,12,.62)'; g2.beginPath(); g2.roundRect(0, 0, w, 56, 14); g2.fill(); g2.font = '600 34px system-ui, sans-serif'; g2.fillStyle = '#f7ead2'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(l.text.slice(0, 48), w / 2, 30);
@@ -601,7 +648,7 @@ export async function buildLegon(P, { say = () => {} } = {}) {
     tick += dt; if (tick < .35) return; tick = 0;
     for (const l of labelSrc) { const d = Math.hypot(l.x - p.x, l.z - p.z); if (d < 150 && !l.sprite) { l.sprite = mkLabel(l); group.add(l.sprite) } else if (d > 190 && l.sprite) { group.remove(l.sprite); l.sprite.material.map.dispose(); l.sprite.material.dispose(); l.sprite = null } }
     const cx = Math.floor(p.x / 40), cz = Math.floor(p.z / 40);
-    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const t of hashT.get((cx + i) + ',' + (cz + j)) || []) if (!t.col) { t.col = world.createCollider(RAPIER.ColliderDesc.cylinder(2.5, Math.max(.25, t.r)).setTranslation(t.x, 2.5, t.z), statics); treeCols.add(t) }
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const t of hashT.get((cx + i) + ',' + (cz + j)) || []) if (!t.col) { t.col = world.createCollider(RAPIER.ColliderDesc.cylinder(2.5, Math.max(.25, t.r)).setTranslation(t.x, 2.5 + gY(t.x, t.z), t.z), statics); treeCols.add(t) }
     for (const t of treeCols) if (Math.abs(t.x - p.x) > 90 || Math.abs(t.z - p.z) > 90) { world.removeCollider(t.col, true); t.col = null; treeCols.delete(t) }
   }
   say('Legon ready');
@@ -611,10 +658,13 @@ export async function buildLegon(P, { say = () => {} } = {}) {
     nearestRoad(x, z) { let best = null; for (const r of roadSegs) if (r.kind === 'a1' || r.kind === 'a2') for (const p of r.pts) { const d = Math.hypot(p[0] - x, p[1] - z); if (!best || d < best.d) best = { d, x: p[0], z: p[1] } } return best },
     /** the footpaths and road edges people walk along: polylines [x,z], the lane offset from the centre line, and how popular each is */
     walk: roadSegs.filter(r => r.pts.length >= 2).map(r => { const foot = r.kind === 'pave' || r.kind === 'dirt'; return { pts: r.pts, lane: foot ? Math.max(.3, r.w / 2 - .4) : r.w / 2 + .7, weight: foot ? 1 : r.kind === 'a1' ? .15 : .35 } }), spots,
-    groundY: () => 0,
+    /** the roads a vehicle can drive on: polylines [x,z] with width and size class (a1 main, a2 minor, a3 service) */
+    drive: roadSegs.filter(r => r.pts.length >= 2 && ['a1', 'a2', 'a3'].includes(r.ck)).map(r => ({ pts: r.pts, w: r.w, kind: r.ck })),
+    footings: buildings.map(b => [b.cx, b.cz, b.pad]), balme: bb ? { x: bb.cx, z: bb.cz, pad: bb.pad } : null,                    // for the tests
+    groundY: gY, terrain: terrain && { min: terrain.min, max: terrain.max, step: terrain.step, rows: terrain.rows, cols: terrain.cols, box: terrain.box },
     places: Object.fromEntries(labelSrc.map(l => [l.text, [l.x, l.z]])), interior: interior && { info: interior.info, doors: interior.doors }, info: { ...stats, photo, labels: labelSrc.length, ms: Math.round(performance.now() - t0) },
     bounds: { x0: bx0 + 10, x1: bx1 - 10, z0: bz0 + 10, z1: bz1 - 10 }, view: { far: 900, fogNear: 110, fogFar: 760 },
-    credit: '© OpenStreetMap contributors (ODbL) · look based on reference photos and videos supplied by the author',
+    credit: '© OpenStreetMap contributors (ODbL)' + (terrain ? ' · terrain: SRTM (NASA/USGS) via Mapzen/Tilezen' : '') + ' · look based on reference photos and videos supplied by the author',
     dispose() { if (interior) interior.dispose(); for (const l of labelSrc) if (l.sprite) { l.sprite.material.map.dispose(); l.sprite.material.dispose() } },
   };
 }

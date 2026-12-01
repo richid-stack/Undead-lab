@@ -37,7 +37,7 @@ export class FollowCam {
     const free = hit ? Math.max(.55, hit.timeOfImpact - .3) : want;
     this.dist = free < this.dist ? free : this.dist + (free - this.dist) * (1 - Math.exp(-dt * 3));
     V.copy(this.target).addScaledVector(this.dir, this.dist);
-    V.y = Math.max(V.y, .25);
+    V.y = Math.max(V.y, (this.groundY ? this.groundY(V.x, V.z) : 0) + .25);                 // never under the ground (a level on hills gives groundY)
     this.camera.position.copy(V); this.camera.lookAt(this.target);
   }
 }
