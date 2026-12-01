@@ -1,0 +1,138 @@
+# Credits and licence notices
+
+Items under CC-BY / MIT / Apache / BSD must be credited in the shipped game. CC0 / public-domain items need nothing (credit lines are listed anyway where the source asks).
+
+- FreeMotionPack1 by J-Beardmore (github.com/J-Beardmore/FreeMotionPack1), CC0 1.0.
+- Kenney (kenney.nl), CC0 1.0. Fetched from the community mirror github.com/ETdoFresh/kenney.nl; each pack carries Kenney's own License.txt.
+- MakeHuman community assets (static.makehumancommunity.org); CC-BY packs credit their authors inside the pack.
+- Microsoft Rocketbox Avatar Library (github.com/microsoft/Microsoft-Rocketbox), MIT licence.
+- Microsoft Rocketbox animations (github.com/microsoft/Microsoft-Rocketbox), MIT licence.
+- Powered by Poly Haven (polyhaven.com), CC0.
+- Textures from ambientCG.com, CC0.
+- Universal Animation Library 1 & 2 by Quaternius (quaternius.com), CC0 1.0. Fetched from the community mirror github.com/tilakpatell/tilakverse-assets; each pack carries Quaternius's own License.txt.
+
+## rocketbox-animations
+
+- Assets/Animations/all_animations_max_motextr_static — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_static
+- Assets/Animations/all_animations_max_motextr_xy — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_xy
+- Assets/Animations/all_animations_max_motextr_xyz — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_xyz
+
+## rocketbox-avatars
+
+- Assets/Avatars/Adults/Female_Adult_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_01
+- Assets/Avatars/Adults/Female_Adult_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_02
+- Assets/Avatars/Adults/Female_Adult_03 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_03
+- Assets/Avatars/Adults/Female_Adult_04 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_04
+- Assets/Avatars/Adults/Female_Adult_05 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_05
+- Assets/Avatars/Adults/Female_Adult_06 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_06
+- Assets/Avatars/Adults/Female_Adult_07 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_07
+- Assets/Avatars/Adults/Female_Adult_08 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_08
+- Assets/Avatars/Adults/Female_Adult_09 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_09
+- Assets/Avatars/Adults/Female_Adult_10 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_10
+- Assets/Avatars/Adults/Female_Adult_11 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_11
+- Assets/Avatars/Adults/Female_Adult_12 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_12
+- Assets/Avatars/Adults/Female_Adult_13 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_13
+- Assets/Avatars/Adults/Female_Adult_14 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_14
+- Assets/Avatars/Adults/Female_Adult_15 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_15
+- Assets/Avatars/Adults/Female_Adult_16 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_16
+- Assets/Avatars/Adults/Female_Adult_17 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_17
+- Assets/Avatars/Adults/Female_Party_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Party_01
+- Assets/Avatars/Adults/Female_Party_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Party_02
+- Assets/Avatars/Adults/Male_Adult_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_01
+- Assets/Avatars/Adults/Male_Adult_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_02
+- Assets/Avatars/Adults/Male_Adult_03 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_03
+- Assets/Avatars/Adults/Male_Adult_04 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_04
+- Assets/Avatars/Adults/Male_Adult_05 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_05
+- Assets/Avatars/Adults/Male_Adult_06 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_06
+- Assets/Avatars/Adults/Male_Adult_07 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_07
+- Assets/Avatars/Adults/Male_Adult_08 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_08
+- Assets/Avatars/Adults/Male_Adult_09 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_09
+- Assets/Avatars/Adults/Male_Adult_10 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_10
+- Assets/Avatars/Adults/Male_Adult_11 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_11
+- Assets/Avatars/Adults/Male_Adult_12 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_12
+- Assets/Avatars/Adults/Male_Adult_13 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_13
+- Assets/Avatars/Adults/Male_Adult_14 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_14
+- Assets/Avatars/Adults/Male_Adult_15 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_15
+- Assets/Avatars/Adults/Male_Adult_16 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_16
+- Assets/Avatars/Adults/Male_Adult_17 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_17
+- Assets/Avatars/Adults/Male_Adult_18 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_18
+- Assets/Avatars/Adults/Male_Adult_19 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_19
+- Assets/Avatars/Adults/Male_Adult_20 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_20
+- Assets/Avatars/Adults/Male_Adult_21 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_21
+- Assets/Avatars/Children/Female_Child_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Female_Child_01
+- Assets/Avatars/Children/Female_Child_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Female_Child_02
+- Assets/Avatars/Children/Male_Child_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Male_Child_01
+- Assets/Avatars/Children/Male_Child_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Male_Child_02
+- Assets/Avatars/Professions/Business_Female_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_01
+- Assets/Avatars/Professions/Business_Female_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_02
+- Assets/Avatars/Professions/Business_Female_03 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_03
+- Assets/Avatars/Professions/Business_Female_04 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_04
+- Assets/Avatars/Professions/Business_Male_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_01
+- Assets/Avatars/Professions/Business_Male_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_02
+- Assets/Avatars/Professions/Business_Male_03 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_03
+- Assets/Avatars/Professions/Business_Male_04 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_04
+- Assets/Avatars/Professions/Business_Male_05 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_05
+- Assets/Avatars/Professions/Business_Male_06 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_06
+- Assets/Avatars/Professions/Business_Male_07 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_07
+- Assets/Avatars/Professions/Chef_Female_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Chef_Female_01
+- Assets/Avatars/Professions/Construction_Female_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Female_01
+- Assets/Avatars/Professions/Construction_Male_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_01
+- Assets/Avatars/Professions/Construction_Male_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_02
+- Assets/Avatars/Professions/Construction_Male_03 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_03
+- Assets/Avatars/Professions/Construction_Male_04 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_04
+- Assets/Avatars/Professions/Construction_Male_05 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_05
+- Assets/Avatars/Professions/Construction_Male_06 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_06
+- Assets/Avatars/Professions/Construction_Male_07 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_07
+- Assets/Avatars/Professions/Construction_Male_08 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_08
+- Assets/Avatars/Professions/Delivery_Male_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Delivery_Male_01
+- Assets/Avatars/Professions/Female_Party_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Female_Party_01
+- Assets/Avatars/Professions/Female_Party_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Female_Party_02
+- Assets/Avatars/Professions/Fire_Female_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Female_01
+- Assets/Avatars/Professions/Fire_Female_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Female_02
+- Assets/Avatars/Professions/Fire_Female_03 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Female_03
+- Assets/Avatars/Professions/Fire_Male_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_01
+- Assets/Avatars/Professions/Fire_Male_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_02
+- Assets/Avatars/Professions/Fire_Male_03 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_03
+- Assets/Avatars/Professions/Fire_Male_04 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_04
+- Assets/Avatars/Professions/Fire_Male_05 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_05
+- Assets/Avatars/Professions/Fire_Male_06 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_06
+- Assets/Avatars/Professions/Fire_Male_07 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_07
+- Assets/Avatars/Professions/Gardener_Male_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Gardener_Male_01
+- Assets/Avatars/Professions/Medical_Female_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Female_01
+- Assets/Avatars/Professions/Medical_Female_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Female_02
+- Assets/Avatars/Professions/Medical_Female_03 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Female_03
+- Assets/Avatars/Professions/Medical_Male_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_01
+- Assets/Avatars/Professions/Medical_Male_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_02
+- Assets/Avatars/Professions/Medical_Male_03 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_03
+- Assets/Avatars/Professions/Medical_Male_04 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_04
+- Assets/Avatars/Professions/Medical_Male_05 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_05
+- Assets/Avatars/Professions/Military_Female_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Female_01
+- Assets/Avatars/Professions/Military_Female_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Female_02
+- Assets/Avatars/Professions/Military_Male_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_01
+- Assets/Avatars/Professions/Military_Male_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_02
+- Assets/Avatars/Professions/Military_Male_03 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_03
+- Assets/Avatars/Professions/Military_Male_04 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_04
+- Assets/Avatars/Professions/Military_Male_05 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_05
+- Assets/Avatars/Professions/Military_Male_06 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_06
+- Assets/Avatars/Professions/Pilot_Female_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Female_01
+- Assets/Avatars/Professions/Pilot_Female_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Female_02
+- Assets/Avatars/Professions/Pilot_Male_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Male_01
+- Assets/Avatars/Professions/Pilot_Male_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Male_02
+- Assets/Avatars/Professions/Pilot_Male_03 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Male_03
+- Assets/Avatars/Professions/Police_Female_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01
+- Assets/Avatars/Professions/Police_Male_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_01
+- Assets/Avatars/Professions/Police_Male_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02
+- Assets/Avatars/Professions/Police_Male_03 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_03
+- Assets/Avatars/Professions/Police_Male_04 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_04
+- Assets/Avatars/Professions/Police_Male_05 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_05
+- Assets/Avatars/Professions/Police_Male_06 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_06
+- Assets/Avatars/Professions/Police_Male_07 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_07
+- Assets/Avatars/Professions/Security_Female_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Female_01
+- Assets/Avatars/Professions/Security_Male_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Male_01
+- Assets/Avatars/Professions/Sports_Female_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Female_01
+- Assets/Avatars/Professions/Sports_Female_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Female_02
+- Assets/Avatars/Professions/Sports_Male_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01
+- Assets/Avatars/Professions/Sports_Male_02 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_02
+- Assets/Avatars/Professions/Sports_Male_03 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_03
+- Assets/Avatars/Professions/Sports_Male_04 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_04
+- Assets/Avatars/Professions/Wood_Male_01 — Microsoft Rocketbox — mit — https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Wood_Male_01

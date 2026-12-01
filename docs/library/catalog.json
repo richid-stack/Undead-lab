@@ -1,0 +1,4904 @@
+{
+ "generated": "2026-12-01 21:04 UTC",
+ "sources": [
+  {
+   "category": "animation",
+   "credit": "FreeMotionPack1 by J-Beardmore (github.com/J-Beardmore/FreeMotionPack1), CC0 1.0.",
+   "items": {
+    "FreeMotionPack1/MotionPack1": {
+     "author": "J-Beardmore",
+     "bytes": 20710328,
+     "commit": "ea8b5c2c9eecd72f6e5ead5a0218e59044a4e846",
+     "files": 23,
+     "license": "cc0",
+     "part": "freemotionpack1.part-001.zip",
+     "title": "MotionPack1",
+     "url": "https://github.com/J-Beardmore/FreeMotionPack1/tree/ea8b5c2c9eecd72f6e5ead5a0218e59044a4e846/MotionPack1"
+    }
+   },
+   "license": "cc0",
+   "note": "21 gesture/communication mocap clips (celebrate, come here, thumbs up/down, stop, nod...), FBX, no mesh. NOT combat animation.",
+   "parts": [
+    {
+     "items": 1,
+     "name": "freemotionpack1.part-001.zip",
+     "size": 14249523
+    }
+   ],
+   "placeholder": false,
+   "source": "freemotionpack1",
+   "type": "git_repo",
+   "updated": "2026-12-01T20:57:59Z"
+  },
+  {
+   "category": "animation",
+   "credit": "Universal Animation Library 1 & 2 by Quaternius (quaternius.com), CC0 1.0. Fetched from the community mirror github.com/tilakpatell/tilakverse-assets; each pack carries Quaternius's own License.txt.",
+   "items": {
+    "tilakverse-assets/quaternius/universal-animation-library": {
+     "author": "Quaternius",
+     "bytes": 216451230,
+     "commit": "85064399bbdacc0e8cc50807179490314bc4ff1c",
+     "files": 12,
+     "license": "cc0",
+     "part": "quaternius-ual.part-001.zip",
+     "title": "quaternius/universal-animation-library",
+     "url": "https://github.com/tilakpatell/tilakverse-assets/tree/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/universal-animation-library"
+    },
+    "tilakverse-assets/quaternius/universal-animation-library-2": {
+     "author": "Quaternius",
+     "bytes": 257617359,
+     "commit": "85064399bbdacc0e8cc50807179490314bc4ff1c",
+     "files": 16,
+     "license": "cc0",
+     "part": "quaternius-ual.part-001.zip",
+     "title": "quaternius/universal-animation-library-2",
+     "url": "https://github.com/tilakpatell/tilakverse-assets/tree/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/universal-animation-library-2"
+    }
+   },
+   "license": "cc0",
+   "note": "Quaternius Universal Animation Library 1 (120 clips) and 2 (134 clips): punches, kick, dodges, hit reactions, death, sword light/regular/heavy combos, block, shield, bow, pistol, spells, zombie set. One shared skeleton; GLB/FBX/Blend.",
+   "parts": [
+    {
+     "items": 2,
+     "name": "quaternius-ual.part-001.zip",
+     "size": 156253584
+    }
+   ],
+   "placeholder": false,
+   "source": "quaternius-ual",
+   "type": "git_repo",
+   "updated": "2026-12-01T21:03:55Z"
+  },
+  {
+   "category": "animation",
+   "credit": "Microsoft Rocketbox animations (github.com/microsoft/Microsoft-Rocketbox), MIT licence.",
+   "items": {
+    "Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 1154663194,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 327,
+     "license": "mit",
+     "part": "rocketbox-animations.part-001.zip",
+     "title": "Assets/Animations/all_animations_max_motextr_static",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_static"
+    },
+    "Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 74151946,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 72,
+     "license": "mit",
+     "part": "rocketbox-animations.part-001.zip",
+     "title": "Assets/Animations/all_animations_max_motextr_xy",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_xy"
+    },
+    "Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xyz": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 233900010,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 75,
+     "license": "mit",
+     "part": "rocketbox-animations.part-001.zip",
+     "title": "Assets/Animations/all_animations_max_motextr_xyz",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animations/all_animations_max_motextr_xyz"
+    }
+   },
+   "license": "mit",
+   "parts": [
+    {
+     "items": 3,
+     "name": "rocketbox-animations.part-001.zip",
+     "size": 289266752
+    }
+   ],
+   "placeholder": false,
+   "source": "rocketbox-animations",
+   "type": "git_repo",
+   "updated": "2026-12-01T20:18:42Z"
+  },
+  {
+   "category": "audio",
+   "credit": "Kenney (kenney.nl), CC0 1.0. Fetched from the community mirror github.com/ETdoFresh/kenney.nl; each pack carries Kenney's own License.txt.",
+   "items": {
+    "kenney.nl/kenney_digitalaudio": {
+     "author": "Kenney (kenney.nl)",
+     "bytes": 1064604,
+     "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+     "files": 67,
+     "license": "cc0",
+     "part": "kenney-audio.part-001.zip",
+     "title": "kenney_digitalaudio",
+     "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_digitalaudio"
+    },
+    "kenney.nl/kenney_impactsounds": {
+     "author": "Kenney (kenney.nl)",
+     "bytes": 1035002,
+     "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+     "files": 133,
+     "license": "cc0",
+     "part": "kenney-audio.part-001.zip",
+     "title": "kenney_impactsounds",
+     "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_impactsounds"
+    },
+    "kenney.nl/kenney_interfacesounds": {
+     "author": "Kenney (kenney.nl)",
+     "bytes": 961271,
+     "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+     "files": 103,
+     "license": "cc0",
+     "part": "kenney-audio.part-001.zip",
+     "title": "kenney_interfacesounds",
+     "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_interfacesounds"
+    },
+    "kenney.nl/kenney_musicjingles": {
+     "author": "Kenney (kenney.nl)",
+     "bytes": 1433200,
+     "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+     "files": 89,
+     "license": "cc0",
+     "part": "kenney-audio.part-001.zip",
+     "title": "kenney_musicjingles",
+     "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_musicjingles"
+    },
+    "kenney.nl/kenney_rpgaudio": {
+     "author": "Kenney (kenney.nl)",
+     "bytes": 1049195,
+     "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+     "files": 55,
+     "license": "cc0",
+     "part": "kenney-audio.part-001.zip",
+     "title": "kenney_rpgaudio",
+     "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_rpgaudio"
+    }
+   },
+   "license": "cc0",
+   "note": "Short stylised game SFX packs; good filler, not cinematic. Sci-fi sounds are not in the mirror.",
+   "parts": [
+    {
+     "items": 5,
+     "name": "kenney-audio.part-001.zip",
+     "size": 5643668
+    }
+   ],
+   "placeholder": true,
+   "source": "kenney-audio",
+   "type": "git_repo",
+   "updated": "2026-12-01T20:43:41Z"
+  },
+  {
+   "category": "buildings",
+   "items": {
+    "fps-buildings-env-kit/buildings/kenney-city-kit-suburban": {
+     "author": "Kenney (via petroulacl/fps-buildings-env-kit)",
+     "bytes": 8069616,
+     "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+     "files": 216,
+     "license": "cc0",
+     "part": "fps-kit-buildings.part-001.zip",
+     "title": "buildings/kenney-city-kit-suburban",
+     "url": "https://github.com/petroulacl/fps-buildings-env-kit/tree/1dd8e932402deb82422920df2e7fd079391e55d3/buildings/kenney-city-kit-suburban"
+    },
+    "fps-buildings-env-kit/buildings/kenney-modular-buildings": {
+     "author": "Kenney (via petroulacl/fps-buildings-env-kit)",
+     "bytes": 4924582,
+     "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+     "files": 554,
+     "license": "cc0",
+     "part": "fps-kit-buildings.part-001.zip",
+     "title": "buildings/kenney-modular-buildings",
+     "url": "https://github.com/petroulacl/fps-buildings-env-kit/tree/1dd8e932402deb82422920df2e7fd079391e55d3/buildings/kenney-modular-buildings"
+    },
+    "fps-buildings-env-kit/buildings/kenney-tiny-town": {
+     "author": "Kenney (via petroulacl/fps-buildings-env-kit)",
+     "bytes": 163379,
+     "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+     "files": 141,
+     "license": "cc0",
+     "part": "fps-kit-buildings.part-001.zip",
+     "title": "buildings/kenney-tiny-town",
+     "url": "https://github.com/petroulacl/fps-buildings-env-kit/tree/1dd8e932402deb82422920df2e7fd079391e55d3/buildings/kenney-tiny-town"
+    },
+    "fps-buildings-env-kit/military/kenney-desert-shooter-pack": {
+     "author": "Kenney (via petroulacl/fps-buildings-env-kit)",
+     "bytes": 506350,
+     "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+     "files": 565,
+     "license": "cc0",
+     "part": "fps-kit-buildings.part-001.zip",
+     "title": "military/kenney-desert-shooter-pack",
+     "url": "https://github.com/petroulacl/fps-buildings-env-kit/tree/1dd8e932402deb82422920df2e7fd079391e55d3/military/kenney-desert-shooter-pack"
+    },
+    "fps-buildings-env-kit/props/kenney-city-kit-roads": {
+     "author": "Kenney (via petroulacl/fps-buildings-env-kit)",
+     "bytes": 4734883,
+     "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+     "files": 372,
+     "license": "cc0",
+     "part": "fps-kit-buildings.part-001.zip",
+     "title": "props/kenney-city-kit-roads",
+     "url": "https://github.com/petroulacl/fps-buildings-env-kit/tree/1dd8e932402deb82422920df2e7fd079391e55d3/props/kenney-city-kit-roads"
+    }
+   },
+   "license": "cc0",
+   "note": "Third-party compilation of Kenney (CC0) packs. Verify against the upstream Kenney licence.",
+   "parts": [
+    {
+     "items": 5,
+     "name": "fps-kit-buildings.part-001.zip",
+     "size": 11127248
+    }
+   ],
+   "placeholder": true,
+   "source": "fps-kit-buildings",
+   "type": "git_repo",
+   "updated": "2026-12-01T20:19:18Z"
+  },
+  {
+   "category": "buildings",
+   "credit": "Kenney (kenney.nl), CC0 1.0. Fetched from the community mirror github.com/ETdoFresh/kenney.nl; each pack carries Kenney's own License.txt.",
+   "items": {
+    "kenney.nl/furniturekit_updated": {
+     "author": "Kenney (kenney.nl)",
+     "bytes": 17588325,
+     "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+     "files": 1546,
+     "license": "cc0",
+     "part": "kenney-city.part-001.zip",
+     "title": "furniturekit_updated",
+     "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/furniturekit_updated"
+    },
+    "kenney.nl/kenney_3droadpack_updated": {
+     "author": "Kenney (kenney.nl)",
+     "bytes": 6797918,
+     "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+     "files": 915,
+     "license": "cc0",
+     "part": "kenney-city.part-001.zip",
+     "title": "kenney_3droadpack_updated",
+     "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_3droadpack_updated"
+    },
+    "kenney.nl/kenney_modularbuildings_updated": {
+     "author": "Kenney (kenney.nl)",
+     "bytes": 2775985,
+     "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+     "files": 314,
+     "license": "cc0",
+     "part": "kenney-city.part-001.zip",
+     "title": "kenney_modularbuildings_updated",
+     "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_modularbuildings_updated"
+    }
+   },
+   "license": "cc0",
+   "note": "Stylised modular buildings, furniture and 3D roads; fine for blockout. The suburban/commercial/industrial city kits are not in the mirror.",
+   "parts": [
+    {
+     "items": 3,
+     "name": "kenney-city.part-001.zip",
+     "size": 11969198
+    }
+   ],
+   "placeholder": true,
+   "source": "kenney-city",
+   "type": "git_repo",
+   "updated": "2026-12-01T20:43:20Z"
+  },
+  {
+   "category": "characters",
+   "credit": "MakeHuman community assets (static.makehumancommunity.org); CC-BY packs credit their authors inside the pack.",
+   "items": {
+    "arms01": {
+     "author": "MakeHuman community",
+     "bytes": 210241,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack arms01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/arms01.html"
+    },
+    "bodyparts04": {
+     "author": "MakeHuman community",
+     "bytes": 4560444,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack bodyparts04",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/bodyparts04.html"
+    },
+    "bodyparts05": {
+     "author": "MakeHuman community",
+     "bytes": 6616507,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack bodyparts05",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/bodyparts05.html"
+    },
+    "cheek01": {
+     "author": "MakeHuman community",
+     "bytes": 354207,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack cheek01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/cheek01.html"
+    },
+    "ears01": {
+     "author": "MakeHuman community",
+     "bytes": 568297,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack ears01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/ears01.html"
+    },
+    "eyebrows01": {
+     "author": "MakeHuman community",
+     "bytes": 11477790,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack eyebrows01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/eyebrows01.html"
+    },
+    "eyelashes01": {
+     "author": "MakeHuman community",
+     "bytes": 3493692,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack eyelashes01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/eyelashes01.html"
+    },
+    "hands01": {
+     "author": "MakeHuman community",
+     "bytes": 176073,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack hands01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/hands01.html"
+    },
+    "makehuman_system_assets": {
+     "author": "MakeHuman community",
+     "bytes": 280737770,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack makehuman_system_assets",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+    },
+    "makehuman_system_poses": {
+     "author": "MakeHuman community",
+     "bytes": 820410,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack makehuman_system_poses",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_poses.html"
+    },
+    "nose01": {
+     "author": "MakeHuman community",
+     "bytes": 1322139,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack nose01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/nose01.html"
+    },
+    "skins01": {
+     "author": "MakeHuman community",
+     "bytes": 104227958,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack skins01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+    },
+    "skins02": {
+     "author": "MakeHuman community",
+     "bytes": 76112708,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack skins02",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+    },
+    "skins03": {
+     "author": "MakeHuman community",
+     "bytes": 136827522,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack skins03",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/skins03.html"
+    },
+    "system_clothes_materials01": {
+     "author": "MakeHuman community",
+     "bytes": 48153166,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack system_clothes_materials01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/system_clothes_materials01.html"
+    },
+    "system_eye_materials01": {
+     "author": "MakeHuman community",
+     "bytes": 14310685,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack system_eye_materials01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/system_eye_materials01.html"
+    },
+    "system_eye_materials02": {
+     "author": "MakeHuman community",
+     "bytes": 28464602,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack system_eye_materials02",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/system_eye_materials02.html"
+    },
+    "system_hair_materials01": {
+     "author": "MakeHuman community",
+     "bytes": 86848462,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack system_hair_materials01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/system_hair_materials01.html"
+    },
+    "system_hair_materials02": {
+     "author": "MakeHuman community",
+     "bytes": 76607699,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-characters.part-001.zip",
+     "title": "MakeHuman asset pack system_hair_materials02",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/system_hair_materials02.html"
+    }
+   },
+   "license": "per-item",
+   "parts": [
+    {
+     "items": 19,
+     "name": "makehuman-characters.part-001.zip",
+     "size": 881894798
+    }
+   ],
+   "placeholder": false,
+   "source": "makehuman-characters",
+   "type": "makehuman",
+   "updated": "2026-12-01T20:17:55Z"
+  },
+  {
+   "category": "characters",
+   "credit": "Microsoft Rocketbox Avatar Library (github.com/microsoft/Microsoft-Rocketbox), MIT licence.",
+   "items": {
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 108132570,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 14,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 82740297,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_03": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95865397,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_03",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_03"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_04": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95690832,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_04",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_04"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_05": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95449091,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_05",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_05"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_06": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 82552627,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_06",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_06"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_07": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95425974,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_07",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_07"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_08": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95425489,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_08",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_08"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_09": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95452726,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_09",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_09"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_10": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78939872,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_10",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_10"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_11": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95455588,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_11",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_11"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_12": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95498663,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_12",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_12"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_13": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95512337,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_13",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_13"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_14": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95479503,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_14",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_14"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_15": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95572303,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_15",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_15"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_16": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 39810701,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 7,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_16",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_16"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_17": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 82810202,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-001.zip",
+     "title": "Assets/Avatars/Adults/Female_Adult_17",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_17"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Party_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 96025092,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Female_Party_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Party_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Party_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95936800,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Female_Party_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Party_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95210679,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 107858661,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 12,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_03": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 86823936,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_03",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_03"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_04": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95533108,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_04",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_04"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_05": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95280084,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_05",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_05"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_06": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95392770,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_06",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_06"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_07": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95156356,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_07",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_07"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_08": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95146380,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_08",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_08"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_09": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 86812590,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_09",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_09"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_10": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 82569094,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_10",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_10"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_11": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78185492,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_11",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_11"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_12": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78265460,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_12",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_12"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_13": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78243672,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_13",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_13"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_14": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78215762,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_14",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_14"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_15": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78274797,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-002.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_15",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_15"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_16": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78346902,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_16",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_16"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_17": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78299136,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_17",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_17"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_18": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78090119,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_18",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_18"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_19": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 116027221,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_19",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_19"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_20": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78322569,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_20",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_20"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_21": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 115898635,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Adults/Male_Adult_21",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_21"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Children/Female_Child_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78249764,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Children/Female_Child_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Female_Child_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Children/Female_Child_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78239720,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Children/Female_Child_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Female_Child_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Children/Male_Child_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78273969,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Children/Male_Child_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Male_Child_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Children/Male_Child_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78327300,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Children/Male_Child_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Male_Child_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Female_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95502825,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Professions/Business_Female_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Female_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 96876185,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 14,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Professions/Business_Female_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Female_03": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95355013,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Professions/Business_Female_03",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_03"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Female_04": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 80683159,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Professions/Business_Female_04",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_04"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 82586470,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Professions/Business_Male_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95170280,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Professions/Business_Male_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_03": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95260272,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-003.zip",
+     "title": "Assets/Avatars/Professions/Business_Male_03",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_03"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_04": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78281387,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Business_Male_04",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_04"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_05": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78231037,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Business_Male_05",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_05"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_06": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78121589,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Business_Male_06",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_06"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_07": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78154942,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Business_Male_07",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_07"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Chef_Female_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78201540,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Chef_Female_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Chef_Female_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Female_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 97490541,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Construction_Female_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Female_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 108638363,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 19,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Construction_Male_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 97390884,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Construction_Male_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_03": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 107016389,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 16,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Construction_Male_03",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_03"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_04": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 107048550,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 16,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Construction_Male_04",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_04"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_05": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 97336515,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Construction_Male_05",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_05"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_06": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 107016765,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 16,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Construction_Male_06",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_06"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_07": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 97390946,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Construction_Male_07",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_07"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Construction_Male_08": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 97447563,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Construction_Male_08",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_08"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Delivery_Male_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78317214,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Delivery_Male_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Delivery_Male_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Female_Party_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 684714,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 2,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Female_Party_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Female_Party_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Female_Party_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 658298,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 2,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Female_Party_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Female_Party_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Female_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 112689631,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 22,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-004.zip",
+     "title": "Assets/Avatars/Professions/Fire_Female_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Female_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Female_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 112729893,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 22,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Fire_Female_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Female_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Female_03": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 115340791,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 22,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Fire_Female_03",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Female_03"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 88216783,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Fire_Male_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 89396110,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 16,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Fire_Male_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_03": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 88204947,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Fire_Male_03",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_03"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_04": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 112980860,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 22,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Fire_Male_04",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_04"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_05": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 90649280,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 16,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Fire_Male_05",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_05"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_06": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 88009245,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Fire_Male_06",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_06"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Fire_Male_07": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 112999023,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 22,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Fire_Male_07",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Fire_Male_07"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Gardener_Male_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95223973,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Gardener_Male_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Gardener_Male_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Female_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95289779,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Medical_Female_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Female_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Female_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 83123240,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 14,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Medical_Female_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Female_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Female_03": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95320793,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Medical_Female_03",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Female_03"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Male_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 82606390,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Medical_Male_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Male_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95386356,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Medical_Male_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Male_03": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 79971348,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 12,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-005.zip",
+     "title": "Assets/Avatars/Professions/Medical_Male_03",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_03"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Male_04": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 116416817,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Medical_Male_04",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_04"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Male_05": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 116470209,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Medical_Male_05",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_05"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Female_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 135937307,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 16,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Military_Female_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Female_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Female_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 135898055,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 16,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Military_Female_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Female_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Male_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 145918222,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 19,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Military_Male_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Male_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78598497,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Military_Male_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Male_03": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 145770986,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 19,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Military_Male_03",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_03"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Male_04": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 136258492,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 16,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Military_Male_04",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_04"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Male_05": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78475992,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Military_Male_05",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_05"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Military_Male_06": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78452653,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Military_Male_06",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Military_Male_06"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Pilot_Female_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 97284573,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Pilot_Female_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Female_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Pilot_Female_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 97316318,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Pilot_Female_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Female_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Pilot_Male_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78437452,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Pilot_Male_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Male_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Pilot_Male_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78461254,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-006.zip",
+     "title": "Assets/Avatars/Professions/Pilot_Male_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Male_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Pilot_Male_03": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78351941,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-007.zip",
+     "title": "Assets/Avatars/Professions/Pilot_Male_03",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Pilot_Male_03"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Female_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 242093110,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 28,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-007.zip",
+     "title": "Assets/Avatars/Professions/Police_Female_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 92708297,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 16,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-007.zip",
+     "title": "Assets/Avatars/Professions/Police_Male_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 137836121,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 22,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-007.zip",
+     "title": "Assets/Avatars/Professions/Police_Male_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_03": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 220457248,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 28,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-007.zip",
+     "title": "Assets/Avatars/Professions/Police_Male_03",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_03"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_04": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 126165739,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 16,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-007.zip",
+     "title": "Assets/Avatars/Professions/Police_Male_04",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_04"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_05": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78281346,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-007.zip",
+     "title": "Assets/Avatars/Professions/Police_Male_05",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_05"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_06": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78281744,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-007.zip",
+     "title": "Assets/Avatars/Professions/Police_Male_06",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_06"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Police_Male_07": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78242264,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-007.zip",
+     "title": "Assets/Avatars/Professions/Police_Male_07",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_07"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Security_Female_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 106979307,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 16,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-007.zip",
+     "title": "Assets/Avatars/Professions/Security_Female_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Female_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Security_Male_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 97409726,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 13,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-007.zip",
+     "title": "Assets/Avatars/Professions/Security_Male_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Male_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Female_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78453365,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-007.zip",
+     "title": "Assets/Avatars/Professions/Sports_Female_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Female_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Female_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 95411481,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-007.zip",
+     "title": "Assets/Avatars/Professions/Sports_Female_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Female_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78216236,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-008.zip",
+     "title": "Assets/Avatars/Professions/Sports_Male_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_02": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78281080,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-008.zip",
+     "title": "Assets/Avatars/Professions/Sports_Male_02",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_02"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_03": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 83017692,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 11,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-008.zip",
+     "title": "Assets/Avatars/Professions/Sports_Male_03",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_03"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_04": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78267209,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-008.zip",
+     "title": "Assets/Avatars/Professions/Sports_Male_04",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_04"
+    },
+    "Microsoft-Rocketbox/Assets/Avatars/Professions/Wood_Male_01": {
+     "author": "Microsoft Rocketbox",
+     "bytes": 78299636,
+     "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+     "files": 10,
+     "license": "mit",
+     "part": "rocketbox-avatars.part-008.zip",
+     "title": "Assets/Avatars/Professions/Wood_Male_01",
+     "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Wood_Male_01"
+    }
+   },
+   "license": "mit",
+   "parts": [
+    {
+     "items": 17,
+     "name": "rocketbox-avatars.part-001.zip",
+     "size": 575152956
+    },
+    {
+     "items": 17,
+     "name": "rocketbox-avatars.part-002.zip",
+     "size": 559923518
+    },
+    {
+     "items": 17,
+     "name": "rocketbox-avatars.part-003.zip",
+     "size": 508247118
+    },
+    {
+     "items": 18,
+     "name": "rocketbox-avatars.part-004.zip",
+     "size": 506821278
+    },
+    {
+     "items": 16,
+     "name": "rocketbox-avatars.part-005.zip",
+     "size": 550589147
+    },
+    {
+     "items": 14,
+     "name": "rocketbox-avatars.part-006.zip",
+     "size": 548232783
+    },
+    {
+     "items": 13,
+     "name": "rocketbox-avatars.part-007.zip",
+     "size": 503991199
+    },
+    {
+     "items": 5,
+     "name": "rocketbox-avatars.part-008.zip",
+     "size": 150291959
+    }
+   ],
+   "placeholder": false,
+   "source": "rocketbox-avatars",
+   "type": "git_repo",
+   "updated": "2026-12-01T20:32:01Z"
+  },
+  {
+   "category": "clothing",
+   "credit": "MakeHuman community assets (static.makehumancommunity.org); CC-BY packs credit their authors inside the pack.",
+   "items": {
+    "clothes_materials01": {
+     "author": "MakeHuman community",
+     "bytes": 98124273,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack clothes_materials01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/clothes_materials01.html"
+    },
+    "dress01": {
+     "author": "MakeHuman community",
+     "bytes": 46598791,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack dress01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/dress01.html"
+    },
+    "glasses01": {
+     "author": "MakeHuman community",
+     "bytes": 5782729,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack glasses01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
+    },
+    "gloves01": {
+     "author": "MakeHuman community",
+     "bytes": 3192691,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack gloves01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/gloves01.html"
+    },
+    "hair01": {
+     "author": "MakeHuman community",
+     "bytes": 227775853,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack hair01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/hair01.html"
+    },
+    "hats01": {
+     "author": "MakeHuman community",
+     "bytes": 6636192,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack hats01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/hats01.html"
+    },
+    "hats02": {
+     "author": "MakeHuman community",
+     "bytes": 24018546,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack hats02",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/hats02.html"
+    },
+    "jewelry01": {
+     "author": "MakeHuman community",
+     "bytes": 10748516,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack jewelry01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/jewelry01.html"
+    },
+    "masks01": {
+     "author": "MakeHuman community",
+     "bytes": 4296547,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack masks01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/masks01.html"
+    },
+    "pants01": {
+     "author": "MakeHuman community",
+     "bytes": 21908723,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack pants01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/pants01.html"
+    },
+    "shirts01": {
+     "author": "MakeHuman community",
+     "bytes": 24479483,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack shirts01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
+    },
+    "shoes01": {
+     "author": "MakeHuman community",
+     "bytes": 82953569,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack shoes01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes01.html"
+    },
+    "skirts01": {
+     "author": "MakeHuman community",
+     "bytes": 29554534,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack skirts01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/skirts01.html"
+    },
+    "suits01": {
+     "author": "MakeHuman community",
+     "bytes": 42624017,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack suits01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/suits01.html"
+    },
+    "suits05": {
+     "author": "MakeHuman community",
+     "bytes": 1309332,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack suits05",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/suits05.html"
+    },
+    "underwear04": {
+     "author": "MakeHuman community",
+     "bytes": 5619580,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-clothing.part-001.zip",
+     "title": "MakeHuman asset pack underwear04",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/underwear04.html"
+    }
+   },
+   "license": "per-item",
+   "parts": [
+    {
+     "items": 16,
+     "name": "makehuman-clothing.part-001.zip",
+     "size": 635626688
+    }
+   ],
+   "placeholder": false,
+   "source": "makehuman-clothing",
+   "type": "makehuman",
+   "updated": "2026-12-01T20:17:34Z"
+  },
+  {
+   "category": "effects",
+   "credit": "Kenney (kenney.nl), CC0 1.0. Fetched from the community mirror github.com/ETdoFresh/kenney.nl; each pack carries Kenney's own License.txt.",
+   "items": {
+    "kenney.nl/particlePack_1.1": {
+     "author": "Kenney (kenney.nl)",
+     "bytes": 15222294,
+     "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+     "files": 195,
+     "license": "cc0",
+     "part": "kenney-effects.part-001.zip",
+     "title": "particlePack_1.1",
+     "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/particlePack_1.1"
+    }
+   },
+   "license": "cc0",
+   "note": "2D particle sprites (smoke, sparks, flames); use as a starting point for Godot particles.",
+   "parts": [
+    {
+     "items": 1,
+     "name": "kenney-effects.part-001.zip",
+     "size": 15266383
+    }
+   ],
+   "placeholder": true,
+   "source": "kenney-effects",
+   "type": "git_repo",
+   "updated": "2026-12-01T20:43:41Z"
+  },
+  {
+   "category": "environments",
+   "items": {
+    "fps-buildings-env-kit/environment/vegetation": {
+     "author": "Quaternius",
+     "bytes": 89247076,
+     "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+     "files": 68,
+     "license": "cc0",
+     "part": "fps-kit-vegetation.part-001.zip",
+     "title": "environment/vegetation",
+     "url": "https://github.com/petroulacl/fps-buildings-env-kit/tree/1dd8e932402deb82422920df2e7fd079391e55d3/environment/vegetation"
+    }
+   },
+   "license": "cc0",
+   "note": "Quaternius Stylized Nature MegaKit (stylised).",
+   "parts": [
+    {
+     "items": 1,
+     "name": "fps-kit-vegetation.part-001.zip",
+     "size": 89270296
+    }
+   ],
+   "placeholder": true,
+   "source": "fps-kit-vegetation",
+   "type": "git_repo",
+   "updated": "2026-12-01T20:20:23Z"
+  },
+  {
+   "category": "environments",
+   "credit": "Kenney (kenney.nl), CC0 1.0. Fetched from the community mirror github.com/ETdoFresh/kenney.nl; each pack carries Kenney's own License.txt.",
+   "items": {
+    "kenney.nl/kenney_natureKit_2.1": {
+     "author": "Kenney (kenney.nl)",
+     "bytes": 29161846,
+     "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+     "files": 3618,
+     "license": "cc0",
+     "part": "kenney-nature.part-001.zip",
+     "title": "kenney_natureKit_2.1",
+     "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_natureKit_2.1"
+    }
+   },
+   "license": "cc0",
+   "note": "Kenney Nature Kit 2.1 (stylised).",
+   "parts": [
+    {
+     "items": 1,
+     "name": "kenney-nature.part-001.zip",
+     "size": 12863973
+    }
+   ],
+   "placeholder": true,
+   "source": "kenney-nature",
+   "type": "git_repo",
+   "updated": "2026-12-01T20:43:49Z"
+  },
+  {
+   "category": "environments",
+   "credit": "Powered by Poly Haven (polyhaven.com), CC0.",
+   "items": {
+    "alps_field": {
+     "author": "Andreas Mischok",
+     "bytes": 6531494,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Alps Field",
+     "url": "https://polyhaven.com/a/alps_field"
+    },
+    "autumn_field_puresky": {
+     "author": "Jarod Guest, Sergej Majboroda",
+     "bytes": 4374736,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Autumn Field (Pure Sky)",
+     "url": "https://polyhaven.com/a/autumn_field_puresky"
+    },
+    "autumn_park": {
+     "author": "Sergej Majboroda",
+     "bytes": 6198039,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Autumn Park",
+     "url": "https://polyhaven.com/a/autumn_park"
+    },
+    "belfast_sunset_puresky": {
+     "author": "Greg Zaal, Dimitrios Savva, Jarod Guest",
+     "bytes": 4563204,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Belfast Sunset (Pure Sky)",
+     "url": "https://polyhaven.com/a/belfast_sunset_puresky"
+    },
+    "brown_photostudio_02": {
+     "author": "Sergej Majboroda",
+     "bytes": 6492863,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Brown Photostudio 02",
+     "url": "https://polyhaven.com/a/brown_photostudio_02"
+    },
+    "buikslotermeerplein": {
+     "author": "Greg Zaal",
+     "bytes": 6460786,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Buikslotermeerplein",
+     "url": "https://polyhaven.com/a/buikslotermeerplein"
+    },
+    "canary_wharf": {
+     "author": "Andreas Mischok",
+     "bytes": 6595538,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Canary Wharf",
+     "url": "https://polyhaven.com/a/canary_wharf"
+    },
+    "cannon": {
+     "author": "Greg Zaal",
+     "bytes": 5682084,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Cannon",
+     "url": "https://polyhaven.com/a/cannon"
+    },
+    "citrus_orchard_road_puresky": {
+     "author": "Dimitrios Savva, Jarod Guest",
+     "bytes": 4978718,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Citrus Orchard Road (Pure Sky)",
+     "url": "https://polyhaven.com/a/citrus_orchard_road_puresky"
+    },
+    "dikhololo_night": {
+     "author": "Greg Zaal",
+     "bytes": 7050455,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Dikhololo Night",
+     "url": "https://polyhaven.com/a/dikhololo_night"
+    },
+    "industrial_sunset_puresky": {
+     "author": "Jarod Guest, Sergej Majboroda",
+     "bytes": 4344656,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Industrial Sunset (Pure Sky)",
+     "url": "https://polyhaven.com/a/industrial_sunset_puresky"
+    },
+    "je_gray_02": {
+     "author": "Greg Zaal",
+     "bytes": 7367180,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "J&E Gray 02",
+     "url": "https://polyhaven.com/a/je_gray_02"
+    },
+    "kiara_1_dawn": {
+     "author": "Greg Zaal",
+     "bytes": 6149550,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Kiara 1 Dawn",
+     "url": "https://polyhaven.com/a/kiara_1_dawn"
+    },
+    "kloppenheim_02": {
+     "author": "Greg Zaal",
+     "bytes": 6936669,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Kloppenheim 02",
+     "url": "https://polyhaven.com/a/kloppenheim_02"
+    },
+    "kloppenheim_06": {
+     "author": "Greg Zaal",
+     "bytes": 5830386,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Kloppenheim 06",
+     "url": "https://polyhaven.com/a/kloppenheim_06"
+    },
+    "kloppenheim_06_puresky": {
+     "author": "Greg Zaal, Jarod Guest",
+     "bytes": 4434394,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Kloppenheim 06 (Pure Sky)",
+     "url": "https://polyhaven.com/a/kloppenheim_06_puresky"
+    },
+    "lilienstein": {
+     "author": "Andreas Mischok",
+     "bytes": 6953927,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Lilienstein",
+     "url": "https://polyhaven.com/a/lilienstein"
+    },
+    "meadow_2": {
+     "author": "Sergej Majboroda",
+     "bytes": 6280107,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Meadow 2",
+     "url": "https://polyhaven.com/a/meadow_2"
+    },
+    "moonless_golf": {
+     "author": "Greg Zaal",
+     "bytes": 6688317,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Moonless Golf",
+     "url": "https://polyhaven.com/a/moonless_golf"
+    },
+    "moonlit_golf": {
+     "author": "Greg Zaal",
+     "bytes": 6981963,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Moonlit Golf",
+     "url": "https://polyhaven.com/a/moonlit_golf"
+    },
+    "noon_grass": {
+     "author": "Greg Zaal",
+     "bytes": 6367923,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Noon Grass",
+     "url": "https://polyhaven.com/a/noon_grass"
+    },
+    "overcast_soil_puresky": {
+     "author": "Jarod Guest, Sergej Majboroda",
+     "bytes": 4568000,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Overcast Soil (Pure Sky)",
+     "url": "https://polyhaven.com/a/overcast_soil_puresky"
+    },
+    "photo_studio_01": {
+     "author": "Sergej Majboroda",
+     "bytes": 6375901,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Photo Studio 01",
+     "url": "https://polyhaven.com/a/photo_studio_01"
+    },
+    "preller_drive": {
+     "author": "Greg Zaal",
+     "bytes": 7405684,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Preller Drive",
+     "url": "https://polyhaven.com/a/preller_drive"
+    },
+    "rogland_clear_night": {
+     "author": "Greg Zaal",
+     "bytes": 6838156,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Rogland Clear Night",
+     "url": "https://polyhaven.com/a/rogland_clear_night"
+    },
+    "rooitou_park": {
+     "author": "Greg Zaal",
+     "bytes": 6555692,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Rooitou Park",
+     "url": "https://polyhaven.com/a/rooitou_park"
+    },
+    "satara_night": {
+     "author": "Greg Zaal",
+     "bytes": 7546667,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Satara Night",
+     "url": "https://polyhaven.com/a/satara_night"
+    },
+    "satara_night_no_lamps": {
+     "author": "Greg Zaal",
+     "bytes": 7492509,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Satara Night (No Lamps)",
+     "url": "https://polyhaven.com/a/satara_night_no_lamps"
+    },
+    "scythian_tombs_2": {
+     "author": "Sergej Majboroda",
+     "bytes": 6645042,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Scythian Tombs 2",
+     "url": "https://polyhaven.com/a/scythian_tombs_2"
+    },
+    "shanghai_bund": {
+     "author": "Greg Zaal",
+     "bytes": 6467753,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Shanghai Bund",
+     "url": "https://polyhaven.com/a/shanghai_bund"
+    },
+    "spiaggia_di_mondello": {
+     "author": "Andreas Mischok",
+     "bytes": 6230981,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Spiaggia di Mondello",
+     "url": "https://polyhaven.com/a/spiaggia_di_mondello"
+    },
+    "spruit_sunrise": {
+     "author": "Greg Zaal",
+     "bytes": 5934209,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Spruit Sunrise",
+     "url": "https://polyhaven.com/a/spruit_sunrise"
+    },
+    "studio_small_03": {
+     "author": "Greg Zaal",
+     "bytes": 6673807,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Studio Small 03",
+     "url": "https://polyhaven.com/a/studio_small_03"
+    },
+    "studio_small_08": {
+     "author": "Sergej Majboroda",
+     "bytes": 5930381,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Studio Small 08",
+     "url": "https://polyhaven.com/a/studio_small_08"
+    },
+    "studio_small_09": {
+     "author": "Sergej Majboroda",
+     "bytes": 6312947,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Studio Small 09",
+     "url": "https://polyhaven.com/a/studio_small_09"
+    },
+    "sunset_jhbcentral": {
+     "author": "Greg Zaal, Dimitrios Savva",
+     "bytes": 6099369,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Joburg Central Sunset",
+     "url": "https://polyhaven.com/a/sunset_jhbcentral"
+    },
+    "the_sky_is_on_fire": {
+     "author": "Greg Zaal, Rico Cilliers",
+     "bytes": 5996454,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "The Sky Is On Fire",
+     "url": "https://polyhaven.com/a/the_sky_is_on_fire"
+    },
+    "umhlanga_sunrise": {
+     "author": "Greg Zaal",
+     "bytes": 6186336,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Umhlanga Sunrise",
+     "url": "https://polyhaven.com/a/umhlanga_sunrise"
+    },
+    "venice_sunset": {
+     "author": "Greg Zaal",
+     "bytes": 5723224,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Venice Sunset",
+     "url": "https://polyhaven.com/a/venice_sunset"
+    },
+    "wide_street_01": {
+     "author": "Sergej Majboroda",
+     "bytes": 5834052,
+     "files": 1,
+     "kind": "hdris",
+     "license": "cc0",
+     "part": "polyhaven-hdris.part-001.zip",
+     "title": "Wide Street 01",
+     "url": "https://polyhaven.com/a/wide_street_01"
+    }
+   },
+   "license": "cc0",
+   "parts": [
+    {
+     "items": 40,
+     "name": "polyhaven-hdris.part-001.zip",
+     "size": 195901289
+    }
+   ],
+   "placeholder": false,
+   "source": "polyhaven-hdris",
+   "type": "polyhaven",
+   "updated": "2026-12-01T20:19:56Z"
+  },
+  {
+   "category": "environments",
+   "credit": "Powered by Poly Haven (polyhaven.com), CC0.",
+   "items": {
+    "Barrel_01": {
+     "author": "Jorge Camacho",
+     "bytes": 2387211,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Barrel_01",
+     "url": "https://polyhaven.com/a/Barrel_01"
+    },
+    "Camera_01": {
+     "author": "Rajil Jose Macatangay",
+     "bytes": 6187969,
+     "files": 11,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Camera 01",
+     "url": "https://polyhaven.com/a/Camera_01"
+    },
+    "Chandelier_03": {
+     "author": "Kirill Sannikov",
+     "bytes": 2674489,
+     "files": 6,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-002.zip",
+     "title": "Chandelier 03",
+     "url": "https://polyhaven.com/a/Chandelier_03"
+    },
+    "ClassicConsole_01": {
+     "author": "Kirill Sannikov",
+     "bytes": 2042270,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-002.zip",
+     "title": "Classic Console 01",
+     "url": "https://polyhaven.com/a/ClassicConsole_01"
+    },
+    "CoffeeCart_01": {
+     "author": "Joe Seabuhr",
+     "bytes": 3833755,
+     "files": 8,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Coffee Cart 01",
+     "url": "https://polyhaven.com/a/CoffeeCart_01"
+    },
+    "GothicBed_01": {
+     "author": "Kirill Sannikov",
+     "bytes": 2204915,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-002.zip",
+     "title": "Gothic Bed 01",
+     "url": "https://polyhaven.com/a/GothicBed_01"
+    },
+    "GothicCabinet_01": {
+     "author": "Kirill Sannikov",
+     "bytes": 2119665,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Gothic Cabinet 01",
+     "url": "https://polyhaven.com/a/GothicCabinet_01"
+    },
+    "GothicCommode_01": {
+     "author": "Kirill Sannikov",
+     "bytes": 1665699,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-002.zip",
+     "title": "Gothic Commode 01",
+     "url": "https://polyhaven.com/a/GothicCommode_01"
+    },
+    "GreenChair_01": {
+     "author": "Kirill Sannikov",
+     "bytes": 1984916,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-002.zip",
+     "title": "Green Chair 01",
+     "url": "https://polyhaven.com/a/GreenChair_01"
+    },
+    "Lantern_01": {
+     "author": "Rajil Jose Macatangay",
+     "bytes": 3043330,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Lantern 01",
+     "url": "https://polyhaven.com/a/Lantern_01"
+    },
+    "Sofa_01": {
+     "author": "Kirill Sannikov",
+     "bytes": 2218745,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Sofa 01",
+     "url": "https://polyhaven.com/a/Sofa_01"
+    },
+    "Television_01": {
+     "author": "Gabriel Radi\u0107",
+     "bytes": 1552832,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Television 01",
+     "url": "https://polyhaven.com/a/Television_01"
+    },
+    "Ukulele_01": {
+     "author": "Joseph Burgan",
+     "bytes": 2062651,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-002.zip",
+     "title": "Ukulele 01",
+     "url": "https://polyhaven.com/a/Ukulele_01"
+    },
+    "alarm_clock_01": {
+     "author": "Yann Kervran, James Ray Cock",
+     "bytes": 4688271,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Alarm Clock 01",
+     "url": "https://polyhaven.com/a/alarm_clock_01"
+    },
+    "anthurium_botany_01": {
+     "author": "Rob Tuytel, Rico Cilliers",
+     "bytes": 7054480,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Anthurium Botany 01",
+     "url": "https://polyhaven.com/a/anthurium_botany_01"
+    },
+    "book_encyclopedia_set_01": {
+     "author": "John Malcolm",
+     "bytes": 4682980,
+     "files": 8,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Book Encyclopedia Set 01",
+     "url": "https://polyhaven.com/a/book_encyclopedia_set_01"
+    },
+    "boulder_01": {
+     "author": "Rico Cilliers",
+     "bytes": 13536339,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Boulder 01",
+     "url": "https://polyhaven.com/a/boulder_01"
+    },
+    "cardboard_box_01": {
+     "author": "Rahul Chaudhary",
+     "bytes": 6687800,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-002.zip",
+     "title": "Cardboard Box 01",
+     "url": "https://polyhaven.com/a/cardboard_box_01"
+    },
+    "celandine_01": {
+     "author": "Rob Tuytel, Rico Cilliers",
+     "bytes": 4149353,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Celandine 01",
+     "url": "https://polyhaven.com/a/celandine_01"
+    },
+    "chess_set": {
+     "author": "Riley Queen",
+     "bytes": 19654140,
+     "files": 11,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Chess Set",
+     "url": "https://polyhaven.com/a/chess_set"
+    },
+    "concrete_cat_statue": {
+     "author": "Rico Cilliers, Riley Queen",
+     "bytes": 10952995,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Concrete Cat Statue",
+     "url": "https://polyhaven.com/a/concrete_cat_statue"
+    },
+    "covered_car": {
+     "author": "MP",
+     "bytes": 8056448,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-002.zip",
+     "title": "Covered Car",
+     "url": "https://polyhaven.com/a/covered_car"
+    },
+    "dandelion_01": {
+     "author": "Rob Tuytel, Rico Cilliers",
+     "bytes": 6335863,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Dandelion 01",
+     "url": "https://polyhaven.com/a/dandelion_01"
+    },
+    "dead_tree_trunk_02": {
+     "author": "Jenelle van Heerden, Rico Cilliers",
+     "bytes": 13351323,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-002.zip",
+     "title": "Dead Tree Trunk 02",
+     "url": "https://polyhaven.com/a/dead_tree_trunk_02"
+    },
+    "dry_branches_medium_01": {
+     "author": "Rico Cilliers",
+     "bytes": 10805523,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Dry Branches Medium 01",
+     "url": "https://polyhaven.com/a/dry_branches_medium_01"
+    },
+    "fancy_picture_frame_01": {
+     "author": "Rob Tuytel, Rico Cilliers",
+     "bytes": 2698429,
+     "files": 8,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Fancy Picture Frame 01",
+     "url": "https://polyhaven.com/a/fancy_picture_frame_01"
+    },
+    "fern_02": {
+     "author": "Rob Tuytel, Rico Cilliers",
+     "bytes": 3393249,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Fern 02",
+     "url": "https://polyhaven.com/a/fern_02"
+    },
+    "fir_sapling_medium": {
+     "author": "Rob Tuytel, Rico Cilliers",
+     "bytes": 87511667,
+     "files": 8,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Fir Sapling Medium",
+     "url": "https://polyhaven.com/a/fir_sapling_medium"
+    },
+    "fir_tree_01": {
+     "author": "Rob Tuytel, Rico Cilliers",
+     "bytes": 510242724,
+     "files": 14,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Fir Tree 01",
+     "url": "https://polyhaven.com/a/fir_tree_01"
+    },
+    "grass_bermuda_01": {
+     "author": "Rico Cilliers",
+     "bytes": 4772987,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Grass Bermuda 01",
+     "url": "https://polyhaven.com/a/grass_bermuda_01"
+    },
+    "grass_medium_01": {
+     "author": "Rob Tuytel, Rico Cilliers",
+     "bytes": 7987018,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Grass Medium 01",
+     "url": "https://polyhaven.com/a/grass_medium_01"
+    },
+    "grass_medium_02": {
+     "author": "Rico Cilliers",
+     "bytes": 1789378,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Grass Medium 02",
+     "url": "https://polyhaven.com/a/grass_medium_02"
+    },
+    "horse_statue_01": {
+     "author": "Rico Cilliers",
+     "bytes": 2367790,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Horse Statue 01",
+     "url": "https://polyhaven.com/a/horse_statue_01"
+    },
+    "island_tree_01": {
+     "author": "Rob Tuytel, Rico Cilliers",
+     "bytes": 79783969,
+     "files": 11,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Island Tree 01",
+     "url": "https://polyhaven.com/a/island_tree_01"
+    },
+    "island_tree_02": {
+     "author": "Rob Tuytel, Rico Cilliers",
+     "bytes": 59188881,
+     "files": 11,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Island Tree 02",
+     "url": "https://polyhaven.com/a/island_tree_02"
+    },
+    "jacaranda_tree": {
+     "author": "Rob Tuytel, Rico Cilliers",
+     "bytes": 229608704,
+     "files": 11,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Jacaranda Tree",
+     "url": "https://polyhaven.com/a/jacaranda_tree"
+    },
+    "marble_bust_01": {
+     "author": "Rico Cilliers",
+     "bytes": 2023356,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Marble Bust 01",
+     "url": "https://polyhaven.com/a/marble_bust_01"
+    },
+    "modern_arm_chair_01": {
+     "author": "Vibrant Nordic",
+     "bytes": 9221649,
+     "files": 8,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Modern Arm Chair 01",
+     "url": "https://polyhaven.com/a/modern_arm_chair_01"
+    },
+    "moss_01": {
+     "author": "Rob Tuytel",
+     "bytes": 3265970,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-002.zip",
+     "title": "Moss 01",
+     "url": "https://polyhaven.com/a/moss_01"
+    },
+    "namaqualand_boulder_02": {
+     "author": "Greg Zaal, Rico Cilliers",
+     "bytes": 13002615,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Namaqualand Boulder 02",
+     "url": "https://polyhaven.com/a/namaqualand_boulder_02"
+    },
+    "outdoor_table_chair_set_01": {
+     "author": "James Ray Cock",
+     "bytes": 3201451,
+     "files": 8,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Outdoor Table Chair Set 01",
+     "url": "https://polyhaven.com/a/outdoor_table_chair_set_01"
+    },
+    "pine_tree_01": {
+     "author": "Rob Tuytel, Rico Cilliers",
+     "bytes": 982149009,
+     "files": 14,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-002.zip",
+     "title": "Pine Tree 01",
+     "url": "https://polyhaven.com/a/pine_tree_01"
+    },
+    "potted_plant_01": {
+     "author": "Rico Cilliers",
+     "bytes": 9049704,
+     "files": 8,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Potted Plant 01",
+     "url": "https://polyhaven.com/a/potted_plant_01"
+    },
+    "potted_plant_02": {
+     "author": "Rico Cilliers",
+     "bytes": 4876997,
+     "files": 8,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Potted Plant 02",
+     "url": "https://polyhaven.com/a/potted_plant_02"
+    },
+    "potted_plant_04": {
+     "author": "James Ray Cock",
+     "bytes": 6257478,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Potted Plant 04",
+     "url": "https://polyhaven.com/a/potted_plant_04"
+    },
+    "power_box_01": {
+     "author": "Rico Cilliers, Yann Kervran",
+     "bytes": 8415922,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-002.zip",
+     "title": "Power Box 01",
+     "url": "https://polyhaven.com/a/power_box_01"
+    },
+    "rock_moss_set_01": {
+     "author": "Kless Gyzen",
+     "bytes": 3260566,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Rock Moss Set 01",
+     "url": "https://polyhaven.com/a/rock_moss_set_01"
+    },
+    "rock_moss_set_02": {
+     "author": "Kless Gyzen",
+     "bytes": 3581402,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Rock Moss Set 02",
+     "url": "https://polyhaven.com/a/rock_moss_set_02"
+    },
+    "round_wooden_table_01": {
+     "author": "Ulan Cabanilla",
+     "bytes": 1318211,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Round Wooden Table 01",
+     "url": "https://polyhaven.com/a/round_wooden_table_01"
+    },
+    "rubber_duck_toy": {
+     "author": "Plat251",
+     "bytes": 2167622,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Rubber Duck Toy",
+     "url": "https://polyhaven.com/a/rubber_duck_toy"
+    },
+    "shrub_sorrel_01": {
+     "author": "Rico Cilliers",
+     "bytes": 3702135,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Shrub Sorrel 01",
+     "url": "https://polyhaven.com/a/shrub_sorrel_01"
+    },
+    "sofa_02": {
+     "author": "Kirill Sannikov",
+     "bytes": 1267388,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Sofa 02",
+     "url": "https://polyhaven.com/a/sofa_02"
+    },
+    "sofa_03": {
+     "author": "Fran Calvente",
+     "bytes": 1730061,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Sofa 03",
+     "url": "https://polyhaven.com/a/sofa_03"
+    },
+    "street_rat": {
+     "author": "Sean Buckley",
+     "bytes": 9685007,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Street Rat",
+     "url": "https://polyhaven.com/a/street_rat"
+    },
+    "tea_set_01": {
+     "author": "James Ray Cock, Rico Cilliers, Jurita Burger",
+     "bytes": 5181241,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Tea Set 01",
+     "url": "https://polyhaven.com/a/tea_set_01"
+    },
+    "treasure_chest": {
+     "author": "Rico Cilliers",
+     "bytes": 13009715,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-002.zip",
+     "title": "Treasure Chest",
+     "url": "https://polyhaven.com/a/treasure_chest"
+    },
+    "tree_small_02": {
+     "author": "Rico Cilliers",
+     "bytes": 115328490,
+     "files": 11,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Tree Small 02",
+     "url": "https://polyhaven.com/a/tree_small_02"
+    },
+    "wine_bottles_01": {
+     "author": "Rico Cilliers, Jurita Burger",
+     "bytes": 12287464,
+     "files": 14,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Wine Bottles 01",
+     "url": "https://polyhaven.com/a/wine_bottles_01"
+    },
+    "wooden_table_02": {
+     "author": "Serhii Khromov",
+     "bytes": 1947931,
+     "files": 5,
+     "kind": "models",
+     "license": "cc0",
+     "part": "polyhaven-models.part-001.zip",
+     "title": "Wooden Table 02",
+     "url": "https://polyhaven.com/a/wooden_table_02"
+    }
+   },
+   "license": "cc0",
+   "parts": [
+    {
+     "items": 46,
+     "name": "polyhaven-models.part-001.zip",
+     "size": 749518639
+    },
+    {
+     "items": 13,
+     "name": "polyhaven-models.part-002.zip",
+     "size": 536183493
+    }
+   ],
+   "placeholder": false,
+   "source": "polyhaven-models",
+   "type": "polyhaven",
+   "updated": "2026-12-01T20:24:19Z"
+  },
+  {
+   "category": "materials",
+   "credit": "Textures from ambientCG.com, CC0.",
+   "items": {
+    "Asphalt025C": {
+     "author": "ambientCG",
+     "bytes": 32227619,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Asphalt025C",
+     "url": "https://ambientcg.com/view?id=Asphalt025C"
+    },
+    "Asphalt031": {
+     "author": "ambientCG",
+     "bytes": 30860071,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Asphalt031",
+     "url": "https://ambientcg.com/view?id=Asphalt031"
+    },
+    "Asphalt033": {
+     "author": "ambientCG",
+     "bytes": 35884100,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Asphalt033",
+     "url": "https://ambientcg.com/view?id=Asphalt033"
+    },
+    "Bricks042": {
+     "author": "ambientCG",
+     "bytes": 32610787,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Bricks042",
+     "url": "https://ambientcg.com/view?id=Bricks042"
+    },
+    "Bricks051": {
+     "author": "ambientCG",
+     "bytes": 27437337,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Bricks051",
+     "url": "https://ambientcg.com/view?id=Bricks051"
+    },
+    "Bricks053": {
+     "author": "ambientCG",
+     "bytes": 29289108,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Bricks053",
+     "url": "https://ambientcg.com/view?id=Bricks053"
+    },
+    "Bricks060": {
+     "author": "ambientCG",
+     "bytes": 26796847,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Bricks060",
+     "url": "https://ambientcg.com/view?id=Bricks060"
+    },
+    "Bricks061": {
+     "author": "ambientCG",
+     "bytes": 25389917,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Bricks061",
+     "url": "https://ambientcg.com/view?id=Bricks061"
+    },
+    "Bricks071": {
+     "author": "ambientCG",
+     "bytes": 23649057,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Bricks071",
+     "url": "https://ambientcg.com/view?id=Bricks071"
+    },
+    "Bricks072": {
+     "author": "ambientCG",
+     "bytes": 12473249,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Bricks072",
+     "url": "https://ambientcg.com/view?id=Bricks072"
+    },
+    "Bricks089": {
+     "author": "ambientCG",
+     "bytes": 16443365,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Bricks089",
+     "url": "https://ambientcg.com/view?id=Bricks089"
+    },
+    "Bricks097": {
+     "author": "ambientCG",
+     "bytes": 15927996,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Bricks097",
+     "url": "https://ambientcg.com/view?id=Bricks097"
+    },
+    "Bricks100": {
+     "author": "ambientCG",
+     "bytes": 14460318,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Bricks100",
+     "url": "https://ambientcg.com/view?id=Bricks100"
+    },
+    "Carpet016": {
+     "author": "ambientCG",
+     "bytes": 31203319,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Carpet016",
+     "url": "https://ambientcg.com/view?id=Carpet016"
+    },
+    "Concrete030": {
+     "author": "ambientCG",
+     "bytes": 28684655,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete030",
+     "url": "https://ambientcg.com/view?id=Concrete030"
+    },
+    "Concrete031": {
+     "author": "ambientCG",
+     "bytes": 29326830,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete031",
+     "url": "https://ambientcg.com/view?id=Concrete031"
+    },
+    "Concrete032": {
+     "author": "ambientCG",
+     "bytes": 31968116,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete032",
+     "url": "https://ambientcg.com/view?id=Concrete032"
+    },
+    "Concrete034": {
+     "author": "ambientCG",
+     "bytes": 10596878,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete034",
+     "url": "https://ambientcg.com/view?id=Concrete034"
+    },
+    "Concrete036": {
+     "author": "ambientCG",
+     "bytes": 24705001,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete036",
+     "url": "https://ambientcg.com/view?id=Concrete036"
+    },
+    "Concrete040": {
+     "author": "ambientCG",
+     "bytes": 33889422,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete040",
+     "url": "https://ambientcg.com/view?id=Concrete040"
+    },
+    "Concrete042A": {
+     "author": "ambientCG",
+     "bytes": 26556593,
+     "files": 12,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete042A",
+     "url": "https://ambientcg.com/view?id=Concrete042A"
+    },
+    "Concrete044C": {
+     "author": "ambientCG",
+     "bytes": 27239568,
+     "files": 12,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete044C",
+     "url": "https://ambientcg.com/view?id=Concrete044C"
+    },
+    "Concrete044D": {
+     "author": "ambientCG",
+     "bytes": 27096565,
+     "files": 12,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete044D",
+     "url": "https://ambientcg.com/view?id=Concrete044D"
+    },
+    "Concrete045": {
+     "author": "ambientCG",
+     "bytes": 20266129,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete045",
+     "url": "https://ambientcg.com/view?id=Concrete045"
+    },
+    "Concrete046": {
+     "author": "ambientCG",
+     "bytes": 23192510,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete046",
+     "url": "https://ambientcg.com/view?id=Concrete046"
+    },
+    "Concrete047A": {
+     "author": "ambientCG",
+     "bytes": 32916334,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete047A",
+     "url": "https://ambientcg.com/view?id=Concrete047A"
+    },
+    "Concrete047B": {
+     "author": "ambientCG",
+     "bytes": 33057814,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete047B",
+     "url": "https://ambientcg.com/view?id=Concrete047B"
+    },
+    "Concrete048": {
+     "author": "ambientCG",
+     "bytes": 28988219,
+     "files": 12,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete048",
+     "url": "https://ambientcg.com/view?id=Concrete048"
+    },
+    "Concrete049": {
+     "author": "ambientCG",
+     "bytes": 36430591,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Concrete049",
+     "url": "https://ambientcg.com/view?id=Concrete049"
+    },
+    "CorrugatedSteel007A": {
+     "author": "ambientCG",
+     "bytes": 17088757,
+     "files": 12,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "CorrugatedSteel007A",
+     "url": "https://ambientcg.com/view?id=CorrugatedSteel007A"
+    },
+    "CorrugatedSteel009": {
+     "author": "ambientCG",
+     "bytes": 10434210,
+     "files": 12,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "CorrugatedSteel009",
+     "url": "https://ambientcg.com/view?id=CorrugatedSteel009"
+    },
+    "DiamondPlate009": {
+     "author": "ambientCG",
+     "bytes": 32056865,
+     "files": 12,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "DiamondPlate009",
+     "url": "https://ambientcg.com/view?id=DiamondPlate009"
+    },
+    "Fabric030": {
+     "author": "ambientCG",
+     "bytes": 38030506,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Fabric030",
+     "url": "https://ambientcg.com/view?id=Fabric030"
+    },
+    "Fabric061": {
+     "author": "ambientCG",
+     "bytes": 33403239,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Fabric061",
+     "url": "https://ambientcg.com/view?id=Fabric061"
+    },
+    "Fabric066": {
+     "author": "ambientCG",
+     "bytes": 35767198,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Fabric066",
+     "url": "https://ambientcg.com/view?id=Fabric066"
+    },
+    "Fabric081C": {
+     "author": "ambientCG",
+     "bytes": 21427374,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Fabric081C",
+     "url": "https://ambientcg.com/view?id=Fabric081C"
+    },
+    "Fabric083": {
+     "author": "ambientCG",
+     "bytes": 22662681,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Fabric083",
+     "url": "https://ambientcg.com/view?id=Fabric083"
+    },
+    "Fabric084": {
+     "author": "ambientCG",
+     "bytes": 31658886,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Fabric084",
+     "url": "https://ambientcg.com/view?id=Fabric084"
+    },
+    "Fabric085": {
+     "author": "ambientCG",
+     "bytes": 32432545,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Fabric085",
+     "url": "https://ambientcg.com/view?id=Fabric085"
+    },
+    "Fabric086": {
+     "author": "ambientCG",
+     "bytes": 23891474,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Fabric086",
+     "url": "https://ambientcg.com/view?id=Fabric086"
+    },
+    "Fabric087": {
+     "author": "ambientCG",
+     "bytes": 33472384,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Fabric087",
+     "url": "https://ambientcg.com/view?id=Fabric087"
+    },
+    "Grass001": {
+     "author": "ambientCG",
+     "bytes": 38928098,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Grass001",
+     "url": "https://ambientcg.com/view?id=Grass001"
+    },
+    "Grass004": {
+     "author": "ambientCG",
+     "bytes": 39898002,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Grass004",
+     "url": "https://ambientcg.com/view?id=Grass004"
+    },
+    "Gravel043": {
+     "author": "ambientCG",
+     "bytes": 35910982,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Gravel043",
+     "url": "https://ambientcg.com/view?id=Gravel043"
+    },
+    "Ground103": {
+     "author": "ambientCG",
+     "bytes": 33793882,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Ground103",
+     "url": "https://ambientcg.com/view?id=Ground103"
+    },
+    "Ground106": {
+     "author": "ambientCG",
+     "bytes": 34245005,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Ground106",
+     "url": "https://ambientcg.com/view?id=Ground106"
+    },
+    "Ground107": {
+     "author": "ambientCG",
+     "bytes": 34713172,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Ground107",
+     "url": "https://ambientcg.com/view?id=Ground107"
+    },
+    "Ground108": {
+     "author": "ambientCG",
+     "bytes": 32546195,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Ground108",
+     "url": "https://ambientcg.com/view?id=Ground108"
+    },
+    "Ground109": {
+     "author": "ambientCG",
+     "bytes": 31759920,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Ground109",
+     "url": "https://ambientcg.com/view?id=Ground109"
+    },
+    "Ground110": {
+     "author": "ambientCG",
+     "bytes": 35156588,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Ground110",
+     "url": "https://ambientcg.com/view?id=Ground110"
+    },
+    "Ground111": {
+     "author": "ambientCG",
+     "bytes": 34399346,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Ground111",
+     "url": "https://ambientcg.com/view?id=Ground111"
+    },
+    "Ground112": {
+     "author": "ambientCG",
+     "bytes": 32966666,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Ground112",
+     "url": "https://ambientcg.com/view?id=Ground112"
+    },
+    "Leather008": {
+     "author": "ambientCG",
+     "bytes": 27972018,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Leather008",
+     "url": "https://ambientcg.com/view?id=Leather008"
+    },
+    "Leather026": {
+     "author": "ambientCG",
+     "bytes": 24015335,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Leather026",
+     "url": "https://ambientcg.com/view?id=Leather026"
+    },
+    "Leather030": {
+     "author": "ambientCG",
+     "bytes": 29529571,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Leather030",
+     "url": "https://ambientcg.com/view?id=Leather030"
+    },
+    "Leather034C": {
+     "author": "ambientCG",
+     "bytes": 27302606,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Leather034C",
+     "url": "https://ambientcg.com/view?id=Leather034C"
+    },
+    "Leather037": {
+     "author": "ambientCG",
+     "bytes": 21180778,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Leather037",
+     "url": "https://ambientcg.com/view?id=Leather037"
+    },
+    "Leather038": {
+     "author": "ambientCG",
+     "bytes": 25844498,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Leather038",
+     "url": "https://ambientcg.com/view?id=Leather038"
+    },
+    "Leather039": {
+     "author": "ambientCG",
+     "bytes": 29490319,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Leather039",
+     "url": "https://ambientcg.com/view?id=Leather039"
+    },
+    "Metal032": {
+     "author": "ambientCG",
+     "bytes": 13034006,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Metal032",
+     "url": "https://ambientcg.com/view?id=Metal032"
+    },
+    "Metal041A": {
+     "author": "ambientCG",
+     "bytes": 13363555,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Metal041A",
+     "url": "https://ambientcg.com/view?id=Metal041A"
+    },
+    "Metal041B": {
+     "author": "ambientCG",
+     "bytes": 24011290,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Metal041B",
+     "url": "https://ambientcg.com/view?id=Metal041B"
+    },
+    "Metal046A": {
+     "author": "ambientCG",
+     "bytes": 17396885,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Metal046A",
+     "url": "https://ambientcg.com/view?id=Metal046A"
+    },
+    "Metal046B": {
+     "author": "ambientCG",
+     "bytes": 22223704,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Metal046B",
+     "url": "https://ambientcg.com/view?id=Metal046B"
+    },
+    "Metal048A": {
+     "author": "ambientCG",
+     "bytes": 6438699,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Metal048A",
+     "url": "https://ambientcg.com/view?id=Metal048A"
+    },
+    "Metal048C": {
+     "author": "ambientCG",
+     "bytes": 12966716,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Metal048C",
+     "url": "https://ambientcg.com/view?id=Metal048C"
+    },
+    "Metal049A": {
+     "author": "ambientCG",
+     "bytes": 7186768,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Metal049A",
+     "url": "https://ambientcg.com/view?id=Metal049A"
+    },
+    "Metal050A": {
+     "author": "ambientCG",
+     "bytes": 6838172,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Metal050A",
+     "url": "https://ambientcg.com/view?id=Metal050A"
+    },
+    "Metal053C": {
+     "author": "ambientCG",
+     "bytes": 17866979,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Metal053C",
+     "url": "https://ambientcg.com/view?id=Metal053C"
+    },
+    "Metal055A": {
+     "author": "ambientCG",
+     "bytes": 13991365,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Metal055A",
+     "url": "https://ambientcg.com/view?id=Metal055A"
+    },
+    "Metal061B": {
+     "author": "ambientCG",
+     "bytes": 13092645,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Metal061B",
+     "url": "https://ambientcg.com/view?id=Metal061B"
+    },
+    "Metal063": {
+     "author": "ambientCG",
+     "bytes": 18355640,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Metal063",
+     "url": "https://ambientcg.com/view?id=Metal063"
+    },
+    "Metal064": {
+     "author": "ambientCG",
+     "bytes": 24032786,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Metal064",
+     "url": "https://ambientcg.com/view?id=Metal064"
+    },
+    "MetalWalkway014": {
+     "author": "ambientCG",
+     "bytes": 28418690,
+     "files": 13,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "MetalWalkway014",
+     "url": "https://ambientcg.com/view?id=MetalWalkway014"
+    },
+    "PaintedPlaster017": {
+     "author": "ambientCG",
+     "bytes": 14869613,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "PaintedPlaster017",
+     "url": "https://ambientcg.com/view?id=PaintedPlaster017"
+    },
+    "PavingStones128": {
+     "author": "ambientCG",
+     "bytes": 31874694,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "PavingStones128",
+     "url": "https://ambientcg.com/view?id=PavingStones128"
+    },
+    "PavingStones138": {
+     "author": "ambientCG",
+     "bytes": 15250069,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "PavingStones138",
+     "url": "https://ambientcg.com/view?id=PavingStones138"
+    },
+    "PavingStones142": {
+     "author": "ambientCG",
+     "bytes": 28951911,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "PavingStones142",
+     "url": "https://ambientcg.com/view?id=PavingStones142"
+    },
+    "PavingStones149": {
+     "author": "ambientCG",
+     "bytes": 16901682,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "PavingStones149",
+     "url": "https://ambientcg.com/view?id=PavingStones149"
+    },
+    "PavingStones150": {
+     "author": "ambientCG",
+     "bytes": 16080625,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "PavingStones150",
+     "url": "https://ambientcg.com/view?id=PavingStones150"
+    },
+    "PavingStones151": {
+     "author": "ambientCG",
+     "bytes": 28845161,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "PavingStones151",
+     "url": "https://ambientcg.com/view?id=PavingStones151"
+    },
+    "PavingStones152": {
+     "author": "ambientCG",
+     "bytes": 28436322,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "PavingStones152",
+     "url": "https://ambientcg.com/view?id=PavingStones152"
+    },
+    "PavingStones153": {
+     "author": "ambientCG",
+     "bytes": 14240564,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "PavingStones153",
+     "url": "https://ambientcg.com/view?id=PavingStones153"
+    },
+    "Plaster001": {
+     "author": "ambientCG",
+     "bytes": 26138599,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Plaster001",
+     "url": "https://ambientcg.com/view?id=Plaster001"
+    },
+    "Plaster002": {
+     "author": "ambientCG",
+     "bytes": 25961992,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Plaster002",
+     "url": "https://ambientcg.com/view?id=Plaster002"
+    },
+    "Plaster003": {
+     "author": "ambientCG",
+     "bytes": 28186055,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Plaster003",
+     "url": "https://ambientcg.com/view?id=Plaster003"
+    },
+    "Plaster004": {
+     "author": "ambientCG",
+     "bytes": 28889449,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Plaster004",
+     "url": "https://ambientcg.com/view?id=Plaster004"
+    },
+    "Plaster007": {
+     "author": "ambientCG",
+     "bytes": 27849689,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Plaster007",
+     "url": "https://ambientcg.com/view?id=Plaster007"
+    },
+    "Road007": {
+     "author": "ambientCG",
+     "bytes": 26832664,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Road007",
+     "url": "https://ambientcg.com/view?id=Road007"
+    },
+    "Road008A": {
+     "author": "ambientCG",
+     "bytes": 32749630,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Road008A",
+     "url": "https://ambientcg.com/view?id=Road008A"
+    },
+    "Road008B": {
+     "author": "ambientCG",
+     "bytes": 31493039,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Road008B",
+     "url": "https://ambientcg.com/view?id=Road008B"
+    },
+    "Road009C": {
+     "author": "ambientCG",
+     "bytes": 29284460,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Road009C",
+     "url": "https://ambientcg.com/view?id=Road009C"
+    },
+    "Road012A": {
+     "author": "ambientCG",
+     "bytes": 33772922,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Road012A",
+     "url": "https://ambientcg.com/view?id=Road012A"
+    },
+    "Road012B": {
+     "author": "ambientCG",
+     "bytes": 33028373,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Road012B",
+     "url": "https://ambientcg.com/view?id=Road012B"
+    },
+    "Road013A": {
+     "author": "ambientCG",
+     "bytes": 33002425,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Road013A",
+     "url": "https://ambientcg.com/view?id=Road013A"
+    },
+    "Road015C": {
+     "author": "ambientCG",
+     "bytes": 31207511,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Road015C",
+     "url": "https://ambientcg.com/view?id=Road015C"
+    },
+    "Rust009": {
+     "author": "ambientCG",
+     "bytes": 27815685,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Rust009",
+     "url": "https://ambientcg.com/view?id=Rust009"
+    },
+    "ScatteredLeaves009": {
+     "author": "ambientCG",
+     "bytes": 37988580,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "ScatteredLeaves009",
+     "url": "https://ambientcg.com/view?id=ScatteredLeaves009"
+    },
+    "Tiles107": {
+     "author": "ambientCG",
+     "bytes": 6703198,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Tiles107",
+     "url": "https://ambientcg.com/view?id=Tiles107"
+    },
+    "Tiles138": {
+     "author": "ambientCG",
+     "bytes": 22974876,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Tiles138",
+     "url": "https://ambientcg.com/view?id=Tiles138"
+    },
+    "Tiles139": {
+     "author": "ambientCG",
+     "bytes": 16288860,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Tiles139",
+     "url": "https://ambientcg.com/view?id=Tiles139"
+    },
+    "Tiles140": {
+     "author": "ambientCG",
+     "bytes": 16326835,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Tiles140",
+     "url": "https://ambientcg.com/view?id=Tiles140"
+    },
+    "Tiles141": {
+     "author": "ambientCG",
+     "bytes": 16857887,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Tiles141",
+     "url": "https://ambientcg.com/view?id=Tiles141"
+    },
+    "Tiles142": {
+     "author": "ambientCG",
+     "bytes": 16906311,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Tiles142",
+     "url": "https://ambientcg.com/view?id=Tiles142"
+    },
+    "Tiles143": {
+     "author": "ambientCG",
+     "bytes": 16964826,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Tiles143",
+     "url": "https://ambientcg.com/view?id=Tiles143"
+    },
+    "Tiles144": {
+     "author": "ambientCG",
+     "bytes": 17240354,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-002.zip",
+     "title": "Tiles144",
+     "url": "https://ambientcg.com/view?id=Tiles144"
+    },
+    "Wood049": {
+     "author": "ambientCG",
+     "bytes": 23168626,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Wood049",
+     "url": "https://ambientcg.com/view?id=Wood049"
+    },
+    "Wood051": {
+     "author": "ambientCG",
+     "bytes": 23150788,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Wood051",
+     "url": "https://ambientcg.com/view?id=Wood051"
+    },
+    "Wood066": {
+     "author": "ambientCG",
+     "bytes": 23167477,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Wood066",
+     "url": "https://ambientcg.com/view?id=Wood066"
+    },
+    "Wood092": {
+     "author": "ambientCG",
+     "bytes": 18186872,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Wood092",
+     "url": "https://ambientcg.com/view?id=Wood092"
+    },
+    "Wood094": {
+     "author": "ambientCG",
+     "bytes": 14805034,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Wood094",
+     "url": "https://ambientcg.com/view?id=Wood094"
+    },
+    "Wood095": {
+     "author": "ambientCG",
+     "bytes": 12930095,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Wood095",
+     "url": "https://ambientcg.com/view?id=Wood095"
+    },
+    "Wood096": {
+     "author": "ambientCG",
+     "bytes": 19618723,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Wood096",
+     "url": "https://ambientcg.com/view?id=Wood096"
+    },
+    "Wood097": {
+     "author": "ambientCG",
+     "bytes": 15600935,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Wood097",
+     "url": "https://ambientcg.com/view?id=Wood097"
+    },
+    "Wood098": {
+     "author": "ambientCG",
+     "bytes": 16842143,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Wood098",
+     "url": "https://ambientcg.com/view?id=Wood098"
+    },
+    "Wood099": {
+     "author": "ambientCG",
+     "bytes": 7560537,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "Wood099",
+     "url": "https://ambientcg.com/view?id=Wood099"
+    },
+    "WoodFloor051": {
+     "author": "ambientCG",
+     "bytes": 16425294,
+     "files": 11,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "WoodFloor051",
+     "url": "https://ambientcg.com/view?id=WoodFloor051"
+    },
+    "WoodFloor064": {
+     "author": "ambientCG",
+     "bytes": 12440077,
+     "files": 10,
+     "kind": "Material",
+     "license": "cc0",
+     "part": "ambientcg-materials.part-001.zip",
+     "title": "WoodFloor064",
+     "url": "https://ambientcg.com/view?id=WoodFloor064"
+    }
+   },
+   "license": "cc0",
+   "parts": [
+    {
+     "items": 67,
+     "name": "ambientcg-materials.part-001.zip",
+     "size": 1496479654
+    },
+    {
+     "items": 52,
+     "name": "ambientcg-materials.part-002.zip",
+     "size": 1316648798
+    }
+   ],
+   "placeholder": false,
+   "source": "ambientcg-materials",
+   "type": "ambientcg",
+   "updated": "2026-12-01T20:25:14Z"
+  },
+  {
+   "category": "materials",
+   "credit": "Powered by Poly Haven (polyhaven.com), CC0.",
+   "items": {
+    "aerial_asphalt_01": {
+     "author": "Rob Tuytel",
+     "bytes": 10225164,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Aerial Asphalt 01",
+     "url": "https://polyhaven.com/a/aerial_asphalt_01"
+    },
+    "aerial_grass_rock": {
+     "author": "Rob Tuytel",
+     "bytes": 11557542,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Aerial Grass Rock",
+     "url": "https://polyhaven.com/a/aerial_grass_rock"
+    },
+    "aerial_rocks_02": {
+     "author": "Rob Tuytel",
+     "bytes": 11172892,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Aerial Rocks 02",
+     "url": "https://polyhaven.com/a/aerial_rocks_02"
+    },
+    "aerial_rocks_04": {
+     "author": "Rob Tuytel",
+     "bytes": 11556238,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Aerial Rocks 04",
+     "url": "https://polyhaven.com/a/aerial_rocks_04"
+    },
+    "asphalt_02": {
+     "author": "Rob Tuytel",
+     "bytes": 14720351,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Asphalt 02",
+     "url": "https://polyhaven.com/a/asphalt_02"
+    },
+    "bark_brown_02": {
+     "author": "Rob Tuytel",
+     "bytes": 10605663,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Bark Brown 02",
+     "url": "https://polyhaven.com/a/bark_brown_02"
+    },
+    "beige_wall_001": {
+     "author": "Dimitrios Savva, Rico Cilliers",
+     "bytes": 3229895,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Beige Wall 001",
+     "url": "https://polyhaven.com/a/beige_wall_001"
+    },
+    "book_pattern": {
+     "author": "Rob Tuytel",
+     "bytes": 7352838,
+     "files": 5,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Book Pattern",
+     "url": "https://polyhaven.com/a/book_pattern"
+    },
+    "brick_4": {
+     "author": "Rob Tuytel",
+     "bytes": 6758611,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Brick 4",
+     "url": "https://polyhaven.com/a/brick_4"
+    },
+    "brown_leather": {
+     "author": "Rob Tuytel",
+     "bytes": 12410348,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Brown Leather",
+     "url": "https://polyhaven.com/a/brown_leather"
+    },
+    "brown_planks_03": {
+     "author": "Rob Tuytel",
+     "bytes": 8374621,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Brown Planks 03",
+     "url": "https://polyhaven.com/a/brown_planks_03"
+    },
+    "coast_sand_rocks_02": {
+     "author": "Rob Tuytel",
+     "bytes": 17428456,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Coast Sand Rocks 02",
+     "url": "https://polyhaven.com/a/coast_sand_rocks_02"
+    },
+    "concrete_floor_02": {
+     "author": "Rob Tuytel",
+     "bytes": 8498182,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Concrete Floor 02",
+     "url": "https://polyhaven.com/a/concrete_floor_02"
+    },
+    "concrete_floor_worn_001": {
+     "author": "Dimitrios Savva, Rico Cilliers",
+     "bytes": 4094383,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Concrete Floor Worn 001",
+     "url": "https://polyhaven.com/a/concrete_floor_worn_001"
+    },
+    "concrete_layers_02": {
+     "author": "Rob Tuytel",
+     "bytes": 12907645,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Concrete Layers 02",
+     "url": "https://polyhaven.com/a/concrete_layers_02"
+    },
+    "cracked_concrete_wall": {
+     "author": "Dimitrios Savva, Rico Cilliers",
+     "bytes": 16923740,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Cracked Concrete Wall",
+     "url": "https://polyhaven.com/a/cracked_concrete_wall"
+    },
+    "dark_wood": {
+     "author": "Dario Barresi, Dimitrios Savva, Rico Cilliers",
+     "bytes": 13797876,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Dark Wood",
+     "url": "https://polyhaven.com/a/dark_wood"
+    },
+    "denmin_fabric_02": {
+     "author": "Rob Tuytel",
+     "bytes": 22048977,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Denim Fabric 02",
+     "url": "https://polyhaven.com/a/denmin_fabric_02"
+    },
+    "fabric_pattern_05": {
+     "author": "Rob Tuytel",
+     "bytes": 7312019,
+     "files": 4,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Fabric Pattern 05",
+     "url": "https://polyhaven.com/a/fabric_pattern_05"
+    },
+    "fabric_pattern_07": {
+     "author": "Rob Tuytel",
+     "bytes": 6439665,
+     "files": 4,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Fabric Pattern 07",
+     "url": "https://polyhaven.com/a/fabric_pattern_07"
+    },
+    "fine_grained_wood": {
+     "author": "Rob Tuytel",
+     "bytes": 6488873,
+     "files": 5,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Fine Grained Wood",
+     "url": "https://polyhaven.com/a/fine_grained_wood"
+    },
+    "floor_tiles_06": {
+     "author": "Rob Tuytel",
+     "bytes": 4624409,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Floor Tiles 06",
+     "url": "https://polyhaven.com/a/floor_tiles_06"
+    },
+    "forest_ground_04": {
+     "author": "Rob Tuytel, Rico Cilliers",
+     "bytes": 19393003,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Forest Ground 04",
+     "url": "https://polyhaven.com/a/forest_ground_04"
+    },
+    "forest_leaves_02": {
+     "author": "Rob Tuytel",
+     "bytes": 7492293,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Forest Leaves 02",
+     "url": "https://polyhaven.com/a/forest_leaves_02"
+    },
+    "forrest_ground_01": {
+     "author": "Rob Tuytel",
+     "bytes": 14239963,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Forest Ground 01",
+     "url": "https://polyhaven.com/a/forrest_ground_01"
+    },
+    "granite_tile": {
+     "author": "Charlotte Baglioni",
+     "bytes": 14257916,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Granite Tile",
+     "url": "https://polyhaven.com/a/granite_tile"
+    },
+    "green_metal_rust": {
+     "author": "Rob Tuytel",
+     "bytes": 4814965,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Green Metal Rust",
+     "url": "https://polyhaven.com/a/green_metal_rust"
+    },
+    "kitchen_wood": {
+     "author": "Rob Tuytel",
+     "bytes": 20080764,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Kitchen Wood",
+     "url": "https://polyhaven.com/a/kitchen_wood"
+    },
+    "laminate_floor_02": {
+     "author": "Dario Barresi, Charlotte Baglioni",
+     "bytes": 14881642,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Laminate Floor 02",
+     "url": "https://polyhaven.com/a/laminate_floor_02"
+    },
+    "laminate_floor_03": {
+     "author": "Dario Barresi, Charlotte Baglioni",
+     "bytes": 12076301,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Laminate Floor 03",
+     "url": "https://polyhaven.com/a/laminate_floor_03"
+    },
+    "leather_red_02": {
+     "author": "Rob Tuytel",
+     "bytes": 18061165,
+     "files": 5,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Leather Red 02",
+     "url": "https://polyhaven.com/a/leather_red_02"
+    },
+    "leather_white": {
+     "author": "Rob Tuytel",
+     "bytes": 20469569,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Leather White",
+     "url": "https://polyhaven.com/a/leather_white"
+    },
+    "marble_01": {
+     "author": "Rob Tuytel",
+     "bytes": 3405692,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Marble 01",
+     "url": "https://polyhaven.com/a/marble_01"
+    },
+    "medieval_blocks_03": {
+     "author": "Rob Tuytel",
+     "bytes": 14958456,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Medieval Blocks 03",
+     "url": "https://polyhaven.com/a/medieval_blocks_03"
+    },
+    "metal_plate": {
+     "author": "Rob Tuytel",
+     "bytes": 19018720,
+     "files": 7,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Metal Plate",
+     "url": "https://polyhaven.com/a/metal_plate"
+    },
+    "oak_veneer_01": {
+     "author": "Jenelle van Heerden",
+     "bytes": 15706939,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Oak Veneer 01",
+     "url": "https://polyhaven.com/a/oak_veneer_01"
+    },
+    "painted_plaster_wall": {
+     "author": "Amal Kumar",
+     "bytes": 14678091,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Painted Plaster Wall",
+     "url": "https://polyhaven.com/a/painted_plaster_wall"
+    },
+    "planks_brown_10": {
+     "author": "Rob Tuytel",
+     "bytes": 5598951,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Planks Brown 10",
+     "url": "https://polyhaven.com/a/planks_brown_10"
+    },
+    "plywood": {
+     "author": "Rob Tuytel",
+     "bytes": 19466861,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Plywood",
+     "url": "https://polyhaven.com/a/plywood"
+    },
+    "red_brick": {
+     "author": "Rob Tuytel",
+     "bytes": 14844395,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Red Brick",
+     "url": "https://polyhaven.com/a/red_brick"
+    },
+    "red_brick_03": {
+     "author": "Rob Tuytel",
+     "bytes": 10943570,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Red Brick 03",
+     "url": "https://polyhaven.com/a/red_brick_03"
+    },
+    "rock_boulder_dry": {
+     "author": "Dimitrios Savva, Rico Cilliers",
+     "bytes": 15585336,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Rock Boulder Dry",
+     "url": "https://polyhaven.com/a/rock_boulder_dry"
+    },
+    "rock_face_03": {
+     "author": "Dario Barresi, Rico Cilliers",
+     "bytes": 17547826,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Rock Face 03",
+     "url": "https://polyhaven.com/a/rock_face_03"
+    },
+    "rocks_ground_02": {
+     "author": "Rob Tuytel",
+     "bytes": 14142984,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Rocks Ground 02",
+     "url": "https://polyhaven.com/a/rocks_ground_02"
+    },
+    "rocky_terrain_02": {
+     "author": "Amal Kumar",
+     "bytes": 13458939,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Rocky Terrain 02",
+     "url": "https://polyhaven.com/a/rocky_terrain_02"
+    },
+    "rough_wood": {
+     "author": "Rob Tuytel",
+     "bytes": 8089602,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Rough Wood",
+     "url": "https://polyhaven.com/a/rough_wood"
+    },
+    "rust_coarse_01": {
+     "author": "Dimitrios Savva, Rico Cilliers",
+     "bytes": 17872829,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Rust Coarse 01",
+     "url": "https://polyhaven.com/a/rust_coarse_01"
+    },
+    "rusty_metal_02": {
+     "author": "Rob Tuytel",
+     "bytes": 7184975,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Rusty Metal 02",
+     "url": "https://polyhaven.com/a/rusty_metal_02"
+    },
+    "stone_tiles_02": {
+     "author": "Charlotte Baglioni",
+     "bytes": 15182546,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Stone Tiles 02",
+     "url": "https://polyhaven.com/a/stone_tiles_02"
+    },
+    "synthetic_wood": {
+     "author": "Dario Barresi, Charlotte Baglioni",
+     "bytes": 12700692,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Synthetic Wood",
+     "url": "https://polyhaven.com/a/synthetic_wood"
+    },
+    "weathered_brown_planks": {
+     "author": "Dimitrios Savva, Rico Cilliers",
+     "bytes": 4684896,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Weathered Brown Planks",
+     "url": "https://polyhaven.com/a/weathered_brown_planks"
+    },
+    "weathered_planks": {
+     "author": "Dario Barresi, Dimitrios Savva",
+     "bytes": 12076468,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Weathered Planks",
+     "url": "https://polyhaven.com/a/weathered_planks"
+    },
+    "white_plaster_02": {
+     "author": "Rob Tuytel",
+     "bytes": 11595212,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "White Plaster 02",
+     "url": "https://polyhaven.com/a/white_plaster_02"
+    },
+    "wood_cabinet_worn_long": {
+     "author": "Dimitrios Savva, Rico Cilliers",
+     "bytes": 7786084,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Wood Cabinet Worn Long",
+     "url": "https://polyhaven.com/a/wood_cabinet_worn_long"
+    },
+    "wood_floor": {
+     "author": "Dimitrios Savva",
+     "bytes": 14295831,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Wood Floor",
+     "url": "https://polyhaven.com/a/wood_floor"
+    },
+    "wood_floor_deck": {
+     "author": "Dimitrios Savva",
+     "bytes": 16584600,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Wood Floor Deck",
+     "url": "https://polyhaven.com/a/wood_floor_deck"
+    },
+    "wood_planks": {
+     "author": "Amal Kumar",
+     "bytes": 9997511,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Wood Planks",
+     "url": "https://polyhaven.com/a/wood_planks"
+    },
+    "wood_planks_dirt": {
+     "author": "Rob Tuytel",
+     "bytes": 12746831,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Wood Planks Dirt",
+     "url": "https://polyhaven.com/a/wood_planks_dirt"
+    },
+    "wood_table_001": {
+     "author": "Dimitrios Savva, Rico Cilliers",
+     "bytes": 5270876,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Wood Table 001",
+     "url": "https://polyhaven.com/a/wood_table_001"
+    },
+    "wood_table_worn": {
+     "author": "Dimitrios Savva, Rico Cilliers",
+     "bytes": 16504076,
+     "files": 6,
+     "kind": "textures",
+     "license": "cc0",
+     "part": "polyhaven-textures.part-001.zip",
+     "title": "Wood Table Worn",
+     "url": "https://polyhaven.com/a/wood_table_worn"
+    }
+   },
+   "license": "cc0",
+   "parts": [
+    {
+     "items": 60,
+     "name": "polyhaven-textures.part-001.zip",
+     "size": 726304798
+    }
+   ],
+   "placeholder": false,
+   "source": "polyhaven-textures",
+   "type": "polyhaven",
+   "updated": "2026-12-01T20:27:43Z"
+  },
+  {
+   "category": "vehicles",
+   "credit": "Kenney (kenney.nl), CC0 1.0. Fetched from the community mirror github.com/ETdoFresh/kenney.nl; each pack carries Kenney's own License.txt.",
+   "items": {
+    "kenney.nl/carkit_v1.4": {
+     "author": "Kenney (kenney.nl)",
+     "bytes": 22174668,
+     "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+     "files": 393,
+     "license": "cc0",
+     "part": "kenney-vehicles.part-001.zip",
+     "title": "carkit_v1.4",
+     "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/carkit_v1.4"
+    }
+   },
+   "license": "cc0",
+   "note": "Stylised low-poly cars (Kenney Car Kit 1.4: GLB/FBX/OBJ).",
+   "parts": [
+    {
+     "items": 1,
+     "name": "kenney-vehicles.part-001.zip",
+     "size": 7887469
+    }
+   ],
+   "placeholder": true,
+   "source": "kenney-vehicles",
+   "type": "git_repo",
+   "updated": "2026-12-01T20:43:20Z"
+  },
+  {
+   "category": "weapons",
+   "credit": "Kenney (kenney.nl), CC0 1.0. Fetched from the community mirror github.com/ETdoFresh/kenney.nl; each pack carries Kenney's own License.txt.",
+   "items": {
+    "kenney.nl/weaponpack_assets": {
+     "author": "Kenney (kenney.nl)",
+     "bytes": 3395847,
+     "commit": "45df48c4d45f8716216b1a9e22df0b69cd9f5932",
+     "files": 147,
+     "license": "cc0",
+     "part": "kenney-blasters.part-001.zip",
+     "title": "weaponpack_assets",
+     "url": "https://github.com/ETdoFresh/kenney.nl/tree/45df48c4d45f8716216b1a9e22df0b69cd9f5932/weaponpack_assets"
+    }
+   },
+   "license": "cc0",
+   "note": "Kenney Weapon Pack (38 stylised 3D weapons, OBJ). Stands in for the blaster-kit, which the mirror does not have.",
+   "parts": [
+    {
+     "items": 1,
+     "name": "kenney-blasters.part-001.zip",
+     "size": 2121713
+    }
+   ],
+   "placeholder": true,
+   "source": "kenney-blasters",
+   "type": "git_repo",
+   "updated": "2026-12-01T20:43:22Z"
+  },
+  {
+   "category": "weapons",
+   "items": {
+    "equipment01": {
+     "author": "MakeHuman community",
+     "bytes": 18111388,
+     "files": 1,
+     "license": "cc0",
+     "part": "makehuman-equipment.part-001.zip",
+     "title": "MakeHuman asset pack equipment01",
+     "url": "https://static.makehumancommunity.org/assets/assetpacks/equipment01.html"
+    }
+   },
+   "license": "per-item",
+   "note": "Low-poly MakeHuman-rigged equipment, not realistic hero weapons.",
+   "parts": [
+    {
+     "items": 1,
+     "name": "makehuman-equipment.part-001.zip",
+     "size": 18111967
+    }
+   ],
+   "placeholder": true,
+   "source": "makehuman-equipment",
+   "type": "makehuman",
+   "updated": "2026-12-01T20:18:58Z"
+  }
+ ]
+}
