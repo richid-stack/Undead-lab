@@ -1,0 +1,43 @@
+# Builds the Godot game for Windows and Linux (the high-end renderer needs a desktop build; the browser cannot run it) and publishes the
+# zips as the "godot-latest" GitHub Release, so you can download and play. Run from the Actions tab: "Godot build" -> Run workflow.
+name: Godot build
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  GODOT_VERSION: 4.7-stable
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and its export templates
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip libfontconfig1 libdbus-1-3
+          curl -sL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip && sudo mv Godot_v${GODOT_VERSION}_linux.x86_64 /usr/local/bin/godot
+          curl -sL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          T="$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}"; mkdir -p "$T"; unzip -q templates.tpz -d tpl && mv tpl/templates/* "$T/"; ls "$T" | head
+      - name: Cache the library assets
+        uses: actions/cache@v4
+        with:
+          path: godot/assets
+          key: assets-${{ hashFiles('godot/assets.json') }}
+      - run: python3 tools/fetch_assets.py
+      - name: Import and export
+        run: |
+          godot --headless --path godot --import || true
+          mkdir -p build/windows build/linux
+          godot --headless --path godot --export-release "Windows Desktop" ../build/windows/SankofaLine.exe
+          godot --headless --path godot --export-release "Linux" ../build/linux/SankofaLine.x86_64
+          (cd build/windows && zip -qr ../SankofaLine-windows.zip .) && (cd build/linux && zip -qr ../SankofaLine-linux.zip .)
+          ls -la build
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete godot-latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create godot-latest build/SankofaLine-windows.zip build/SankofaLine-linux.zip --title "Sankofa Line (Godot) latest build" --notes "Built by the Godot build workflow from commit ${GITHUB_SHA::7}. Windows: unzip and run SankofaLine.exe (needs a graphics card with Vulkan or Direct3D 12). Linux: SankofaLine.x86_64."

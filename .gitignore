@@ -5,3 +5,8 @@ dist/
 .vite/
 docs/screens/
 public/models/
+godot/assets/
+godot/.godot/
+godot/*.import
+build/
+tools/__pycache__/

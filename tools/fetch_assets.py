@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""
+fetch_assets.py - download the assets listed in godot/assets.json from the asset library's releases into godot/assets/ (git-ignored).
+
+  python3 tools/fetch_assets.py                 fetch everything listed (skips files already there)
+  python3 tools/fetch_assets.py ambientcg-materials Asphalt031     fetch one item
+
+godot/assets.json:  { "<pack>": ["<item>", ...], ... }      item names are the keys of the pack's manifest (see docs/library/CATALOG.md)
+Only the files of the wanted items are read from the big zips (byte ranges), and files the game never uses are skipped (SKIP).
+"""
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import library
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKIP = re.compile(r'(\.blend1?$|\.usdc?$|\.mtlx$|NormalDX|_PREVIEW|\.url$|\.txt$|4K|8K|16K)', re.I)   # only what Godot needs; 2K maps are the working size
+
+def fetch(pack, item, dest_root):
+    m = library.manifest(pack); key = next((k for k in m['items'] if k == item or k.endswith('/' + item)), None)
+    if not key: print(f'  !! {pack}/{item} is not in the manifest'); return 0
+    part = m['items'][key]['part']; z = library.open_zip(library.PACK_RELEASE[pack], part); n = 0
+    marker = f'{pack}/{key}/'
+    for i in z.infolist():
+        if i.is_dir() or marker not in i.filename or (SKIP.search(i.filename) and 'KEEP' not in os.environ): continue
+        rel = i.filename.split(marker, 1)[1]; dst = os.path.join(dest_root, pack, item, rel)
+        if os.path.exists(dst) and os.path.getsize(dst) == i.file_size: continue
+        os.makedirs(os.path.dirname(dst), exist_ok=True); open(dst, 'wb').write(z.read(i)); n += 1
+    print(f'  {pack}/{item}: {n} files from {part}'); return n
+
+if __name__ == '__main__':
+    dest = os.path.join(ROOT, 'godot', 'assets')
+    if len(sys.argv) == 3: fetch(sys.argv[1], sys.argv[2], dest)
+    else:
+        want = json.load(open(os.path.join(ROOT, 'godot', 'assets.json')))
+        for pack, items in want.items():
+            for item in items: fetch(pack, item, dest)
