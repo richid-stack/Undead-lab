@@ -21,12 +21,17 @@ jobs:
           unzip -q godot.zip && sudo mv Godot_v${GODOT_VERSION}_linux.x86_64 /usr/local/bin/godot
           curl -sL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
           T="$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}"; mkdir -p "$T"; unzip -q templates.tpz -d tpl && mv tpl/templates/* "$T/"; ls "$T" | head
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install bpy shapely numpy pillow scipy
       - name: Cache the library assets
         uses: actions/cache@v4
         with:
           path: godot/assets
           key: assets-${{ hashFiles('godot/assets.json') }}
-      - run: python3 tools/fetch_assets.py
+      - name: Build the content (assets, Legon world, trees)
+        run: tools/build_content.sh
       - name: Import and export
         run: |
           godot --headless --path godot --import || true

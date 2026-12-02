@@ -1,6 +1,40 @@
 {
-  "ambientcg-materials": ["Asphalt031", "Ground107", "Plaster002", "PavingStones138", "CorrugatedSteel009", "Concrete034"],
-  "polyhaven-hdris": ["noon_grass", "kloppenheim_06_puresky"],
-  "polyhaven-models": ["grass_bermuda_01", "power_box_01", "covered_car", "potted_plant_02"],
-  "rocketbox-avatars": ["Male_Adult_01"]
+ "ambientcg-materials": [
+  "Asphalt025C",
+  "Asphalt031",
+  "Bricks060",
+  "Concrete034",
+  "CorrugatedSteel009",
+  "Grass001",
+  "Ground107",
+  "Metal032",
+  "PavingStones138",
+  "Plaster002",
+  "Wood049"
+ ],
+ "polyhaven-hdris": [
+  "noon_grass",
+  "kloppenheim_06_puresky"
+ ],
+ "polyhaven-models": [
+  "covered_car",
+  "fern_02",
+  "grass_bermuda_01",
+  "island_tree_01",
+  "island_tree_02",
+  "jacaranda_tree",
+  "potted_plant_02",
+  "power_box_01",
+  "shrub_sorrel_01",
+  "tree_small_02"
+ ],
+ "rocketbox-avatars": [
+  "Male_Adult_01"
+ ],
+ "_raw": [
+  "polyhaven-models/jacaranda_tree",
+  "polyhaven-models/island_tree_01",
+  "polyhaven-models/island_tree_02",
+  "polyhaven-models/tree_small_02"
+ ]
 }

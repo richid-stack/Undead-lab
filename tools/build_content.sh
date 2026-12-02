@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Make everything the Godot game needs that is not stored in git: library assets (CC0/MIT), the Legon world (Blender from OpenStreetMap + SRTM), decimated tree props.
+# Needs: python 3.11 with  pip install bpy shapely numpy pillow scipy
+set -euo pipefail
+cd "$(dirname "$0")/.."
+python3 tools/fetch_assets.py
+python3 tools/blender/build_world.py --out godot/world --radius "${RADIUS:-600}"
+python3 tools/blender/prep_trees.py island_tree_01 island_tree_02 jacaranda_tree

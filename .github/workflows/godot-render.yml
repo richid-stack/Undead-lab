@@ -7,17 +7,19 @@ on:
     inputs:
       shots:
         description: Camera views to render (comma separated)
-        default: street,close,facade,aerial
+        default: all
   push:
     branches: [main]
     paths:
       - godot/**
+      - tools/blender/**
+      - tools/build_content.sh
       - tools/godot_render.sh
       - tools/fetch_assets.py
       - tools/library.py
       - .github/workflows/godot-render.yml
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: godot-render
   cancel-in-progress: true
@@ -35,17 +37,30 @@ jobs:
           sudo apt-get install -y -qq mesa-vulkan-drivers libvulkan1 xvfb libasound2t64 libpulse0 libxcursor1 libxinerama1 libxi6 libxrandr2 libfontconfig1 libdbus-1-3 unzip
           curl -sL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
           unzip -q godot.zip && sudo mv Godot_v${GODOT_VERSION}_linux.x86_64 /usr/local/bin/godot && godot --headless --version
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Blender (bpy) and the map tools
+        run: pip install bpy shapely numpy pillow scipy
       - name: Cache the library assets
         uses: actions/cache@v4
         with:
           path: godot/assets
           key: assets-${{ hashFiles('godot/assets.json') }}
-      - name: Fetch assets from the library releases
-        run: python3 tools/fetch_assets.py
-      - name: Render
-        run: tools/godot_render.sh "$PWD/shots" "${{ inputs.shots || 'street,close,facade,aerial' }}"
+      - name: Build the content (assets, Legon world, trees)
+        run: tools/build_content.sh
+      - name: Render the Legon world
+        env:
+          SCENE: res://scenes/world.tscn
+        run: tools/godot_render.sh "$PWD/shots" "${{ inputs.shots || 'all' }}"
       - uses: actions/upload-artifact@v4
         with:
           name: godot-shots
           path: shots/*.png
           if-no-files-found: error
+      - name: Publish the pictures as a release so they can be opened from a link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete godot-shots --yes --cleanup-tag 2>/dev/null || true
+          gh release create godot-shots shots/*.png --title "Godot renders (latest)" --notes "Pictures from the Godot render workflow, commit ${GITHUB_SHA::7}."

@@ -10,3 +10,4 @@ godot/.godot/
 godot/*.import
 build/
 tools/__pycache__/
+godot/world/

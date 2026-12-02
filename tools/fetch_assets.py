@@ -32,5 +32,9 @@ if __name__ == '__main__':
     if len(sys.argv) == 3: fetch(sys.argv[1], sys.argv[2], dest)
     else:
         want = json.load(open(os.path.join(ROOT, 'godot', 'assets.json')))
+        raw = want.pop('_raw', [])        # scans far too heavy for the game as they are: Godot must not import them; Blender decimates them into godot/world/props
         for pack, items in want.items():
             for item in items: fetch(pack, item, dest)
+        for r in raw:
+            d = os.path.join(dest, r)
+            if os.path.isdir(d): open(os.path.join(d, '.gdignore'), 'w').write('')
