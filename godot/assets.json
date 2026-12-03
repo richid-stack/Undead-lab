@@ -1,49 +1,84 @@
 {
- "ambientcg-materials": [
-  "Asphalt025C",
-  "Asphalt031",
-  "Bricks060",
-  "Concrete034",
-  "CorrugatedSteel009",
-  "Grass001",
-  "Ground107",
-  "Metal032",
-  "PavingStones138",
-  "Plaster002",
-  "Wood049"
- ],
- "polyhaven-hdris": [
-  "noon_grass",
-  "kloppenheim_06_puresky"
- ],
- "polyhaven-models": [
-  "covered_car",
-  "fern_02",
-  "grass_bermuda_01",
-  "island_tree_01",
-  "island_tree_02",
-  "jacaranda_tree",
-  "potted_plant_02",
-  "power_box_01",
-  "shrub_sorrel_01",
-  "tree_small_02"
- ],
- "rocketbox-avatars": [
-  "Male_Adult_01",
-  "Male_Adult_02",
-  "Male_Adult_05",
-  "Female_Adult_01",
-  "Female_Adult_02",
-  "Female_Adult_05"
- ],
- "_raw": [
-  "polyhaven-models/jacaranda_tree",
-  "polyhaven-models/island_tree_01",
-  "polyhaven-models/island_tree_02",
-  "polyhaven-models/tree_small_02"
- ],
- "rocketbox-animations": [
-  "all_animations_max_motextr_xy::m_walk_neutral_01,f_walk_neutral_01,m_walk_stroll_01,f_walk_stroll_01,m_run_neutral_01,f_run_neutral_01",
-  "all_animations_max_motextr_xyz::m_idle,f_idle,m_cell_phone_talk_01,f_cell_phone_talk_01"
- ]
+  "ambientcg-materials": [
+    "Asphalt025C",
+    "Asphalt031",
+    "Bricks060",
+    "Concrete034",
+    "CorrugatedSteel009",
+    "Grass001",
+    "Ground107",
+    "Metal032",
+    "PavingStones138",
+    "Plaster002",
+    "Wood049"
+  ],
+  "polyhaven-hdris": [
+    "noon_grass",
+    "kloppenheim_06_puresky"
+  ],
+  "polyhaven-models": [
+    "covered_car",
+    "fern_02",
+    "grass_bermuda_01",
+    "island_tree_01",
+    "island_tree_02",
+    "jacaranda_tree",
+    "potted_plant_02",
+    "power_box_01",
+    "shrub_sorrel_01",
+    "tree_small_02"
+  ],
+  "rocketbox-avatars": [
+    "Male_Adult_01",
+    "Male_Adult_02",
+    "Male_Adult_04",
+    "Male_Adult_12",
+    "Male_Adult_15",
+    "Male_Adult_17",
+    "Male_Adult_18",
+    "Male_Adult_19",
+    "Female_Adult_02",
+    "Female_Adult_03",
+    "Female_Adult_05",
+    "Female_Adult_08",
+    "Female_Adult_09",
+    "Female_Adult_11",
+    "Female_Adult_12"
+  ],
+  "_raw": [
+    "polyhaven-models/jacaranda_tree",
+    "polyhaven-models/island_tree_01",
+    "polyhaven-models/island_tree_02",
+    "polyhaven-models/tree_small_02"
+  ],
+  "rocketbox-animations": [
+    "all_animations_max_motextr_xy::m_walk_neutral_01,f_walk_neutral_01,m_walk_stroll_01,f_walk_stroll_01,m_run_neutral_01,f_run_neutral_01",
+    "all_animations_max_motextr_xyz::m_idle,f_idle,m_cell_phone_talk_01,f_cell_phone_talk_01"
+  ],
+  "_urls": [
+    [
+      "https://raw.githubusercontent.com/zuujis-cc0/ambientcg-materials-roofing-tiles/main/RoofingTiles014A/2K-JPG/RoofingTiles014A_2K-JPG_Color.jpg",
+      "ambientcg-roofing-tiles/RoofingTiles014A_Color.jpg"
+    ],
+    [
+      "https://raw.githubusercontent.com/zuujis-cc0/ambientcg-materials-roofing-tiles/main/RoofingTiles014A/2K-JPG/RoofingTiles014A_2K-JPG_NormalGL.jpg",
+      "ambientcg-roofing-tiles/RoofingTiles014A_NormalGL.jpg"
+    ],
+    [
+      "https://raw.githubusercontent.com/zuujis-cc0/ambientcg-materials-roofing-tiles/main/RoofingTiles014A/2K-JPG/RoofingTiles014A_2K-JPG_Roughness.jpg",
+      "ambientcg-roofing-tiles/RoofingTiles014A_Roughness.jpg"
+    ],
+    [
+      "https://raw.githubusercontent.com/zuujis-cc0/ambientcg-materials-roofing-tiles/main/RoofingTiles007/2K-JPG/RoofingTiles007_2K-JPG_Color.jpg",
+      "ambientcg-roofing-tiles/RoofingTiles007_Color.jpg"
+    ],
+    [
+      "https://raw.githubusercontent.com/zuujis-cc0/ambientcg-materials-roofing-tiles/main/RoofingTiles007/2K-JPG/RoofingTiles007_2K-JPG_NormalGL.jpg",
+      "ambientcg-roofing-tiles/RoofingTiles007_NormalGL.jpg"
+    ],
+    [
+      "https://raw.githubusercontent.com/zuujis-cc0/ambientcg-materials-roofing-tiles/main/RoofingTiles007/2K-JPG/RoofingTiles007_2K-JPG_Roughness.jpg",
+      "ambientcg-roofing-tiles/RoofingTiles007_Roughness.jpg"
+    ]
+  ]
 }

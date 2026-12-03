@@ -11,6 +11,9 @@ var sun: DirectionalLight3D
 var cam: Camera3D
 var mats := {}
 var people: Node3D
+var max_avatars := 99
+var no_cover := false
+var no_shadow := false     # debugging: sun without shadows
 var use_gi := false        # SDFGI global illumination: nice on a real GPU, but it needs many frames to settle, so it is off for test pictures (--gi turns it on)
 var play_shots := false    # true: take the pictures and quit; false: let a person walk around
 var walk_secs := 0.0       # test mode: walk forward for this long, save a picture, quit
@@ -34,17 +37,25 @@ func make_materials() -> void:
 		g.set_shader_parameter(p[0] + "_col", tex("", p[1], "Color")); g.set_shader_parameter(p[0] + "_nrm", tex("", p[1], "NormalGL")); g.set_shader_parameter(p[0] + "_rgh", tex("", p[1], "Roughness"))
 	g.set_shader_parameter("s_tint", Vector3(.74, .52, .40)); g.set_shader_parameter("g_tint", Vector3(.82, .95, .62))
 	mats["ground"] = g
-	mats["plaster"] = std("Plaster002", .3, Color.WHITE, true)
+	var fac := ShaderMaterial.new(); fac.shader = load("res://shaders/facade.gdshader")
+	fac.set_shader_parameter("albedo_tex", tex("", "Plaster002", "Color")); fac.set_shader_parameter("normal_tex", tex("", "Plaster002", "NormalGL")); fac.set_shader_parameter("rough_tex", tex("", "Plaster002", "Roughness"))
+	fac.set_shader_parameter("tex_scale", 0.3)
+	mats["plaster"] = fac
 	mats["concrete"] = std("Concrete034", .3, Color(.92, .92, .9))
 	mats["roof_flat"] = std("Asphalt025C", .25, Color(.75, .75, .75))
 	mats["roof_metal"] = std("CorrugatedSteel009", .4, Color(.8, .45, .35))
+	var tile := ShaderMaterial.new(); tile.shader = load("res://shaders/roof_tile.gdshader"); mats["roof_tile"] = tile
+	for pr in [["tile", "RoofingTiles014A"], ["old", "RoofingTiles007"]]:
+		for kind in [["col", "Color"], ["nrm", "NormalGL"], ["rgh", "Roughness"]]:
+			tile.set_shader_parameter("%s_%s" % [pr[0], kind[0]], load(A + "ambientcg-roofing-tiles/%s_%s.jpg" % [pr[1], kind[1]]))
 	mats["asphalt"] = std("Asphalt031", .2)
 	mats["shoulder"] = std("Ground107", .3, Color(1.0, .85, .72))
 	mats["dirt"] = std("Ground107", .3, Color(.95, .8, .66))
 	mats["pave"] = std("PavingStones138", .4)
 	mats["wall_block"] = std("Concrete034", .3, Color(.95, .93, .88))
 	mats["mark"] = plain(Color(.93, .93, .88), .7)
-	var glass := plain(Color(.30, .32, .34), .05, .92); mats["glass"] = glass
+	var glass := ShaderMaterial.new(); glass.shader = load("res://shaders/glass.gdshader"); mats["glass"] = glass
+	var room := ShaderMaterial.new(); room.shader = load("res://shaders/room.gdshader"); mats["room"] = room
 	mats["frame"] = plain(Color(.17, .18, .2), .35, .85)
 	mats["door"] = plain(Color(.22, .13, .08), .6)
 	var water := plain(Color(.07, .16, .2), .05); water.metallic_specular = .8; mats["water"] = water
@@ -121,10 +132,46 @@ func place_trees() -> void:
 		count += list.size()
 	print("trees placed: ", count)
 
+## Undergrowth: grass clumps, ferns and shrubs (Poly Haven scans, CC0) scattered round the feet of the trees, each with a short visibility range so the far field stays cheap.
+func place_cover() -> void:
+	var kinds := [["grass_bermuda_01", 5.0, .55, 45.0], ["fern_02", 1.3, .9, 90.0], ["shrub_sorrel_01", .9, 1.2, 150.0]]     # name, clumps per tree, width in metres, visible out to
+	var rng := RandomNumberGenerator.new(); rng.seed = 5
+	var made := 0
+	for kd in kinds:
+		var name: String = kd[0]; var path := A + "polyhaven-models/%s/gltf/%s_2k.gltf" % [name, name]
+		if not ResourceLoader.exists(path): continue
+		var root: Node3D = (load(path) as PackedScene).instantiate(); add_child(root)
+		var arr: Array = []; var box := AABB(); var first := true
+		for mi in root.find_children("*", "MeshInstance3D", true, false):
+			var xf: Transform3D = root.global_transform.affine_inverse() * (mi as MeshInstance3D).global_transform
+			arr.append({"mesh": (mi as MeshInstance3D).mesh, "xf": xf})
+			var bb: AABB = xf * (mi as MeshInstance3D).mesh.get_aabb(); box = bb if first else box.merge(bb); first = false
+		root.queue_free()
+		if arr.is_empty(): continue
+		var base: float = maxf(maxf(box.size.x, box.size.z), .01)
+		var cells := {}
+		for t in info.trees:
+			var n: float = kd[1]; var c := int(n) + (1 if rng.randf() < n - floorf(n) else 0)
+			for i in c:
+				var a := rng.randf() * TAU; var r := rng.randf_range(1.8, 8.0)
+				var pos := Vector3(t[1] + cos(a) * r, t[2] - .03, t[3] + sin(a) * r)
+				var key := "%d|%d" % [floori(pos.x / 150.0), floori(pos.z / 150.0)]
+				if not cells.has(key): cells[key] = []
+				cells[key].append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * (float(kd[2]) * rng.randf_range(.7, 1.35) / base)), pos))
+		for key in cells:
+			var list: Array = cells[key]
+			for part in arr:
+				var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = part.mesh; mm.instance_count = list.size()
+				for i in list.size(): mm.set_instance_transform(i, (list[i] as Transform3D) * part.xf)
+				var inst := MultiMeshInstance3D.new(); inst.multimesh = mm; inst.name = "cover_" + name; inst.visibility_range_end = float(kd[3]); inst.visibility_range_end_margin = 6.0
+				inst.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED; inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				add_child(inst); made += list.size()
+	print("cover placed: ", made)
+
 func place_people() -> void:
 	if not info.has("paths"): return
 	var pp := Node3D.new(); pp.set_script(load("res://scripts/people.gd")); pp.name = "People"; add_child(pp)
-	pp.spawn(info.paths, 28, 11); people = pp
+	pp.max_kinds = max_avatars; pp.spawn(info.paths, 28, 11); people = pp
 
 func sky_and_light() -> void:
 	var hdr: Texture2D = load(A + "polyhaven-hdris/noon_grass/noon_grass_2k.hdr")
@@ -137,13 +184,19 @@ func sky_and_light() -> void:
 	env.ssao_enabled = true; env.ssao_radius = 1.6; env.ssao_intensity = 2.0; env.ssao_power = 1.6
 	env.ssil_enabled = true; env.ssil_intensity = 1.0
 	env.ssr_enabled = true; env.ssr_max_steps = 96; env.ssr_fade_in = .15; env.ssr_fade_out = 2.0
-	env.ambient_light_energy = 0.85
+	env.ambient_light_energy = 1.05
 	if use_gi: env.sdfgi_enabled = true; env.sdfgi_use_occlusion = true; env.sdfgi_cascades = 5; env.sdfgi_min_cell_size = .6; env.sdfgi_energy = 1.0
 	env.glow_enabled = true; env.glow_intensity = .3; env.glow_strength = .9; env.glow_bloom = .02; env.glow_hdr_threshold = 1.4
 	env.fog_enabled = true; env.fog_light_color = Color(.78, .85, .95); env.fog_density = .00012; env.fog_sky_affect = .1; env.fog_aerial_perspective = .15
 	env.adjustment_enabled = true; env.adjustment_saturation = 1.04; env.adjustment_contrast = 1.05
 	var we := WorldEnvironment.new(); we.environment = env; add_child(we)
 	var img := hdr.get_image(); if img.is_compressed(): img.decompress()
+	var hz := Color(0, 0, 0); var hn := 0                       # average colour of the horizon band: distance haze should match it, so the far ground melts into the photographed tree line
+	for y in range(int(img.get_height() * .47), int(img.get_height() * .5), 2):
+		for x in range(0, img.get_width(), 8): hz += img.get_pixel(x, y); hn += 1
+	if hn > 0:
+		hz = hz / float(hn); hz = Color(minf(hz.r, 1.0), minf(hz.g, 1.0), minf(hz.b, 1.0))
+		env.fog_light_color = hz.lerp(Color(.78, .85, .95), .25); env.fog_density = .00038; env.fog_sky_affect = .3; env.fog_aerial_perspective = .35
 	var best := 0.0; var bx := 0; var by := 0
 	for y in range(0, img.get_height(), 2):
 		for x in range(0, img.get_width(), 2):
@@ -169,10 +222,14 @@ func _ready() -> void:
 		if a.begins_with("--out="): out_dir = a.substr(6)
 		elif a.begins_with("--shots="): shots = a.substr(8).split(","); play_shots = true
 		elif a == "--gi": use_gi = true
+		elif a == "--noshadow": no_shadow = true
+		elif a == "--nocover": no_cover = true
+		elif a.begins_with("--maxavatars="): max_avatars = int(a.substr(13))
 		elif a.begins_with("--walk="): walk_secs = float(a.substr(7)); play_shots = false
 	info = JSON.parse_string(FileAccess.get_file_as_string(W + "world.json"))
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	sky_and_light(); make_materials(); load_chunks(); place_trees(); place_people()
+	sky_and_light(); if no_shadow: sun.shadow_enabled = false
+	make_materials(); load_chunks(); place_trees(); (place_cover() if not no_cover else null); place_people()
 	var views := {}
 	for v in info.views: views[v.name] = v
 	views["people"] = {}
@@ -186,7 +243,7 @@ func _ready() -> void:
 		if name == "people":                       # in front of the first walking student, looking at them
 			if people == null or people.walkers.is_empty(): continue
 			var wn: Node3D = people.walkers[0].node; var fw: Vector3 = wn.global_transform.basis.z
-			var cp: Vector3 = wn.global_position + fw * 4.2 + Vector3.UP * 1.45; var lp: Vector3 = wn.global_position + Vector3.UP * 1.15
+			var cp: Vector3 = wn.global_position + fw * 7.5 + Vector3.UP * 1.55; var lp: Vector3 = wn.global_position + Vector3.UP * .95
 			v = {"pos": [cp.x, cp.y, cp.z], "look": [lp.x, lp.y, lp.z]}
 		cam.global_position = Vector3(v.pos[0], v.pos[1], v.pos[2]); cam.look_at(Vector3(v.look[0], v.look[1], v.look[2]))
 		for _f in 14: await get_tree().process_frame

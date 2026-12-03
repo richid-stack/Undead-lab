@@ -17,7 +17,8 @@ import argparse, base64, colorsys, json, math, os, random, sys
 from collections import defaultdict
 
 import numpy as np
-import shapely
+from scipy.spatial import Delaunay
+import shapely, shapely.prepared
 from shapely.geometry import LineString, Point, Polygon
 from shapely.strtree import STRtree
 import bpy
@@ -101,7 +102,7 @@ road_tree = STRtree(road_lines) if road_lines else None
 
 LEVELS = {'dormitory': 3, 'apartments': 3, 'university': 2, 'college': 2, 'school': 2, 'hospital': 3, 'commercial': 2, 'retail': 2, 'office': 3}
 PUBLIC = {'university', 'college', 'school', 'hospital', 'commercial', 'retail', 'office', 'dormitory', 'apartments', 'civic', 'public', 'church', 'mosque'}
-TINTS = [(.93, .88, .78), (.95, .93, .86), (.90, .84, .70), (.96, .96, .94), (.88, .90, .84), (.92, .80, .66), (.85, .88, .92), (.94, .86, .80)]
+TINTS = [(.97, .96, .92), (.98, .97, .95), (.96, .94, .88), (.95, .91, .82), (.93, .94, .93), (.97, .95, .90), (.94, .88, .78), (.98, .98, .96)]      # mostly white-washed and cream, as in the reference photos
 def building_polygon(e):
     """a shapely polygon (with courtyards) for a building way or a multipolygon relation, or None"""
     if e['type'] == 'way':
@@ -203,19 +204,20 @@ def material(name, rgb=(.8, .8, .8), rough=.8, metal=0.):
         b.inputs['Base Color'].default_value = (*rgb, 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
         MATS[name] = m
     return MATS[name]
-PAL = {'plaster': (.9, .86, .78), 'concrete': (.62, .62, .6), 'glass': (.05, .08, .1), 'frame': (.15, .16, .18), 'door': (.2, .12, .08), 'roof_metal': (.45, .2, .15), 'roof_flat': (.35, .35, .34),
-       'ground': (.4, .5, .2), 'asphalt': (.2, .2, .21), 'shoulder': (.55, .35, .25), 'mark': (.9, .9, .85), 'pave': (.6, .58, .5), 'dirt': (.5, .33, .24), 'water': (.1, .2, .25), 'wall_block': (.75, .72, .65), 'bcol': (1, 0, 1)}
+PAL = {'plaster': (.9, .86, .78), 'concrete': (.62, .62, .6), 'glass': (.05, .08, .1), 'frame': (.15, .16, .18), 'door': (.2, .12, .08), 'roof_metal': (.45, .2, .15), 'roof_tile': (.55, .2, .12), 'roof_flat': (.35, .35, .34),
+       'ground': (.4, .5, .2), 'asphalt': (.2, .2, .21), 'shoulder': (.55, .35, .25), 'mark': (.9, .9, .85), 'pave': (.6, .58, .5), 'dirt': (.5, .33, .24), 'water': (.1, .2, .25), 'room': (.5, .45, .4), 'wall_block': (.75, .72, .65), 'bcol': (1, 0, 1)}
 
 class MB:
     def __init__(s): s.v = []; s.f = []; s.c = []
-    def quad(s, a, b, c, d, col=None, flip_to=None):
+    def quad(s, a, b, c, d, col=None, flip_to=None, alpha=None):
+        al = list(alpha) if alpha is not None else [1.0] * 4         # per-corner alpha: the plaster shader reads it as metres above the foot of the wall
         if flip_to is not None:                                      # make the face point along flip_to
             n = np.cross(np.subtract(b, a), np.subtract(c, a)) + np.cross(np.subtract(c, a), np.subtract(d, a))
-            if np.dot(n, flip_to) < 0: a, b, c, d = d, c, b, a
-        i = len(s.v); s.v += [a, b, c, d]; s.f.append((i, i + 1, i + 2, i + 3)); s.c += [col or (1, 1, 1)] * 4
-    def tri(s, a, b, c, col=None, flip_to=None):
+            if np.dot(n, flip_to) < 0: a, b, c, d = d, c, b, a; al = al[::-1]
+        i = len(s.v); s.v += [a, b, c, d]; s.f.append((i, i + 1, i + 2, i + 3)); rgb = tuple((col or (1, 1, 1))[:3]); s.c += [rgb + (float(x),) for x in al]
+    def tri(s, a, b, c, col=None, flip_to=None, alpha=1.0):
         if flip_to is not None and np.dot(np.cross(np.subtract(b, a), np.subtract(c, a)), flip_to) < 0: b, c = c, b
-        i = len(s.v); s.v += [a, b, c]; s.f.append((i, i + 1, i + 2)); s.c += [col or (1, 1, 1)] * 3
+        i = len(s.v); s.v += [a, b, c]; s.f.append((i, i + 1, i + 2)); s.c += [tuple((col or (1, 1, 1))[:3]) + (float(alpha),)] * 3
     def poly(s, pts, z, up=True, col=None):                          # a horizontal polygon (list of points or a shapely Polygon, holes allowed), triangulated
         pg = pts if isinstance(pts, Polygon) else Polygon(pts)
         if not pg.is_valid: pg = pg.buffer(0)
@@ -301,12 +303,12 @@ FH = 3.4
 def local_frame(p0, p1):
     d = np.subtract(p1, p0); L = float(np.hypot(*d)); d = d / L; return L, d, np.array([d[1], -d[0]])
 
-def window_wall(mb_w, mb_g, mb_f, mb_c, mb_d, p0, p1, z_base, floors, col, style, door_bay=None, blank=False):
+def window_wall(mb_w, mb_g, mb_f, mb_c, mb_d, p0, p1, z_base, floors, col, style, door_bay=None, blank=False, mb_r=None, band=False):
     L, d, n = local_frame(p0, p1)
     def P(u, off, z): return (p0[0] + d[0] * u + n[0] * off, p0[1] + d[1] * u + n[1] * off, z)
     up = (0, 0, 1); ztop = z_base + floors * FH
     def panel(u0, u1, z0, z1, off=0.):
-        if u1 - u0 > .01 and z1 - z0 > .01: mb_w.quad(P(u0, off, z0), P(u1, off, z0), P(u1, off, z1), P(u0, off, z1), col, (n[0], n[1], 0))
+        if u1 - u0 > .01 and z1 - z0 > .01: mb_w.quad(P(u0, off, z0), P(u1, off, z0), P(u1, off, z1), P(u0, off, z1), col, (n[0], n[1], 0), alpha=(z0 - z_base + (100 if band else 0), z0 - z_base + (100 if band else 0), z1 - z_base + (100 if band else 0), z1 - z_base + (100 if band else 0)))
     if blank or L < 2.2:
         panel(0, L, z_base, ztop); return
     bay = 3.4 if style == 'public' else 3.0
@@ -336,6 +338,14 @@ def window_wall(mb_w, mb_g, mb_f, mb_c, mb_d, p0, p1, z_base, floors, col, style
                 continue
             # glass + frame (frame is a ring of four flat strips in front of the glass)
             mb_g.quad(P(x0, -dd, zl), P(x1, -dd, zl), P(x1, -dd, zh), P(x0, -dd, zh), None, (n[0], n[1], 0))
+            if mb_r is not None:                                         # a dim room behind the glass: five faces, one random look per window (the shader reads it from the vertex colour)
+                p_ = P(uc, 0, zl); rr = random.Random(hash((round(p_[0], 2), round(p_[1], 2), round(zl, 2))))
+                rc = (rr.random(), rr.random(), rr.random()); ob = -(dd + 1.2)
+                mb_r.quad(P(x0, ob, zl), P(x1, ob, zl), P(x1, ob, zh), P(x0, ob, zh), rc, (n[0], n[1], 0))
+                mb_r.quad(P(x0, -dd, zl), P(x0, ob, zl), P(x0, ob, zh), P(x0, -dd, zh), rc, (d[0], d[1], 0))
+                mb_r.quad(P(x1, -dd, zl), P(x1, ob, zl), P(x1, ob, zh), P(x1, -dd, zh), rc, (-d[0], -d[1], 0))
+                mb_r.quad(P(x0, -dd, zl), P(x1, -dd, zl), P(x1, ob, zl), P(x0, ob, zl), rc, (0, 0, 1))
+                mb_r.quad(P(x0, -dd, zh), P(x1, -dd, zh), P(x1, ob, zh), P(x0, ob, zh), rc, (0, 0, -1))
             fw = .06; o = -dd + .015
             for (a0, a1, b0, b1) in ((x0, x1, zl, zl + fw), (x0, x1, zh - fw, zh), (x0, x0 + fw, zl, zh), (x1 - fw, x1, zl, zh)):
                 mb_f.quad(P(a0, o, b0), P(a1, o, b0), P(a1, o, b1), P(a0, o, b1), None, (n[0], n[1], 0))
@@ -344,15 +354,64 @@ def window_wall(mb_w, mb_g, mb_f, mb_c, mb_d, p0, p1, z_base, floors, col, style
                 mb_c.box(P(x0 - .25, 0, zh + .1), (d[0], d[1], 0), (n[0], n[1], 0), up, ww + .5, .65, .09)
             mb_c.box(P(x0 - .08, 0, zl - .06), (d[0], d[1], 0), (n[0], n[1], 0), up, ww + .16, .12, .06)
 
+ROOF_TINTS = [(1.0, 1.0, 1.0), (0.93, 0.84, 0.80), (0.78, 0.66, 0.64), (0.62, 0.52, 0.52)]       # terracotta, a little faded, darker brick red, maroon
+
+def hip_roof(b, K, top, rr):
+    """Clay-tile hipped roof over any footprint. The height at every point is `pitch x distance to the eave line` (that is what a hip roof is), capped
+    so a very wide building does not get a tower of a roof; the surface is triangulated from the eave line plus a grid of interior points."""
+    poly = b['poly']; ov = .55
+    eave = poly.buffer(ov, join_style=2, mitre_limit=3)
+    if eave.is_empty: return False
+    if eave.geom_type != 'Polygon': eave = max(eave.geoms, key=lambda g: g.area)
+    eave = shapely.geometry.polygon.orient(eave, 1.0); bd = eave.boundary
+    minx, miny, maxx, maxy = eave.bounds
+    gx, gy = np.meshgrid(np.arange(minx, maxx + 1.2, 1.2), np.arange(miny, maxy + 1.2, 1.2)); g = np.c_[gx.ravel(), gy.ravel()]
+    inside = shapely.contains_xy(eave, g[:, 0], g[:, 1]); g = g[inside]
+    dg = shapely.distance(shapely.points(g[:, 0], g[:, 1]), bd) if len(g) else np.zeros(0)
+    keep = dg > .5; g = g[keep]; dg = dg[keep]
+    ring = []
+    for r in [eave.exterior] + list(eave.interiors):
+        L = r.length; n = max(int(L / 2.0), 4)
+        ring += [r.interpolate(i * L / n).coords[0] for i in range(n)] + list(r.coords)[:-1]
+    ring = np.unique(np.round(np.array(ring), 3), axis=0)
+    dmax = max(float(dg.max()) if len(dg) else 0.0, .8)
+    pitch = min(math.tan(25 * DEG), 3.6 / dmax)
+    zeave = top - pitch * ov
+    pts2 = np.vstack([ring, g]); dd = np.concatenate([np.zeros(len(ring)), dg])
+    if len(pts2) < 4: return False
+    try: tri = Delaunay(pts2)
+    except Exception: return False
+    tint = ROOF_TINTS[rr.choice([0, 0, 0, 1, 1, 2, 3])]; mt = K('roof_tile'); variant = 2.0 if rr.random() < .25 else 1.0     # 2 = the weathered, mossy tile scan
+    P3 = lambda i: (pts2[i][0], pts2[i][1], zeave + pitch * dd[i])
+    pe = shapely.prepared.prep(eave)
+    for t in tri.simplices:
+        cx_, cy_ = pts2[t].mean(0)
+        if not pe.contains(Point(cx_, cy_)): continue
+        mt.tri(P3(t[0]), P3(t[1]), P3(t[2]), tint, (0, 0, 1), alpha=variant)
+    mc = K('concrete')
+    for r in [eave.exterior]:                                             # fascia board round the eave and a flat soffit under the overhang
+        cs = list(r.coords)
+        for i in range(len(cs) - 1):
+            a0, a1 = cs[i], cs[i + 1]
+            if math.hypot(a1[0] - a0[0], a1[1] - a0[1]) < .05: continue
+            mc.quad((a0[0], a0[1], zeave), (a1[0], a1[1], zeave), (a1[0], a1[1], zeave - .22), (a0[0], a0[1], zeave - .22), (.93, .92, .9), (a1[1] - a0[1], -(a1[0] - a0[0]), 0))
+    try:
+        sof = eave.difference(poly)
+        for sg in (getattr(sof, 'geoms', [sof])): mc.poly(sg, zeave - .2, False, (.85, .84, .82))
+    except Exception: pass
+    return True
+
 def build_building(b):
     poly = b['poly']; pts = list(poly.exterior.coords)[:-1]; c = poly.centroid; cx, cy = c.x, c.y
     rings = [pts] + [list(r.coords)[:-1] for r in poly.interiors]       # outer wall, then the walls round any courtyards (they run clockwise, so "right" is still outside the solid)
     ch = chunk_of(cx, cy); K = lambda m: bank[(ch, m)]
     pad = b['pad']; col = b['tint']
-    mw, mg, mf, mc, md = K('plaster'), K('glass'), K('frame'), K('concrete'), K('door')
+    mw, mg, mf, mc, md, mr = K('plaster'), K('glass'), K('frame'), K('concrete'), K('door'), K('room')
     floors = b['lv']; style = 'public' if b['public'] else 'house'
     H = floors * FH if not b['htag'] else b['htag']
     if b['informal']: floors, H = 1, 2.7; style = 'house'
+    # older low halls have a red-painted band along the foot of the wall (reference photos); bo = 100 marks it for the plaster shader (vertex alpha = metres above the pad, +100 when banded)
+    band = (not b['informal']) and floors <= 3 and random.Random(b['id'] + 99).random() < .5; bo = 100 if band else 0
     # the wall starts below the pad so it never floats over a slope
     zb = pad - .6
     ground = min(hat(x, y) for x, y in pts + [(cx, cy)])
@@ -375,13 +434,13 @@ def build_building(b):
         L = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
         if L < .3: continue
         _, d, n = local_frame(p0, p1)
-        mw.quad((p0[0], p0[1], zb), (p1[0], p1[1], zb), (p1[0], p1[1], pad), (p0[0], p0[1], pad), col, (n[0], n[1], 0))     # plinth below the first floor
+        mw.quad((p0[0], p0[1], zb), (p1[0], p1[1], zb), (p1[0], p1[1], pad), (p0[0], p0[1], pad), col, (n[0], n[1], 0), alpha=(zb - pad + bo, zb - pad + bo, bo, bo))     # plinth below the first floor
         blank = b['informal'] or (L < 2.5) or (rng.random() < .07 and L > 12)
         door_bay = None
         if ri == 0 and i == door_edge and L >= 3: door_bay = max(0, int(round(L / (3.4 if style == 'public' else 3.0))) // 2)
-        window_wall(mw, mg, mf, mc, md, p0, p1, pad, floors, col, style, door_bay, blank)
+        window_wall(mw, mg, mf, mc, md, p0, p1, pad, floors, col, style, door_bay, blank, mr, band)
         if H > floors * FH + .05:                                          # wall above the windowed storeys, up to the roof edge
-            mw.quad((p0[0], p0[1], pad + floors * FH), (p1[0], p1[1], pad + floors * FH), (p1[0], p1[1], pad + H), (p0[0], p0[1], pad + H), col, (n[0], n[1], 0))
+            mw.quad((p0[0], p0[1], pad + floors * FH), (p1[0], p1[1], pad + floors * FH), (p1[0], p1[1], pad + H), (p0[0], p0[1], pad + H), col, (n[0], n[1], 0), alpha=(floors * FH + bo, floors * FH + bo, H + bo, H + bo))
     top = pad + H
     # roof: gabled corrugated sheets on small rectangular buildings, otherwise flat with a parapet
     rect = poly.minimum_rotated_rectangle
@@ -391,13 +450,15 @@ def build_building(b):
         a = e0 / np.hypot(*e0); bb = np.array([-a[1], a[0]]); hl, hw = np.hypot(*e0) / 2, np.hypot(*e1) / 2; C = np.array([c.x, c.y]); ov = .45
         slope = math.tan(20 * DEG) if not b['informal'] else math.tan(8 * DEG); rh = (hw + ov) * slope
         def Q(u, v, z): p = C + a * u + bb * v; return (p[0], p[1], z)
-        mr = K('roof_metal')
+        mr = K('roof_metal' if b['informal'] else 'roof_tile')
         for sg in (-1, 1):
             mr.quad(Q(-hl - ov, sg * (hw + ov), top - ov * slope), Q(hl + ov, sg * (hw + ov), top - ov * slope), Q(hl + ov, 0, top + hw * slope), Q(-hl - ov, 0, top + hw * slope), None, (0, 0, 1))
             mr.quad(Q(-hl - ov, sg * (hw + ov), top - ov * slope), Q(hl + ov, sg * (hw + ov), top - ov * slope), Q(hl + ov, sg * (hw + ov), top - ov * slope - .08), Q(-hl - ov, sg * (hw + ov), top - ov * slope - .08), None, (bb[0] * sg, bb[1] * sg, 0))
         for sg in (-1, 1):
             mw.tri(Q(sg * hl, -hw, top), Q(sg * hl, hw, top), Q(sg * hl, 0, top + hw * slope), col, (a[0] * sg, a[1] * sg, 0))
         mw.poly([tuple(p) for p in pts], top - .05, True, col)            # ceiling cap so no sky shows through
+    elif (not b['informal']) and (floors <= 3 or (floors <= 5 and random.Random(b['id']).random() < .55)) and hip_roof(b, K, top, random.Random(b['id'] * 7 + 1)):
+        pass                                                              # clay-tile hip roof, the Legon look (see the reference photos)
     else:
         par = .55; K('roof_flat')
         # inner ring of the parapet by mitred offset
@@ -451,7 +512,7 @@ noise = np.random.RandomState(args.seed)
 def vnoise(shape, scale):
     g = noise.rand(shape[0] // scale + 3, shape[1] // scale + 3); img = Image.fromarray((g * 255).astype(np.uint8)).resize((shape[1], shape[0]), Image.BICUBIC); return np.asarray(img) / 255
 n1 = vnoise((SZ, SZ), 160); n2 = vnoise((SZ, SZ), 40)
-grass = np.clip(.78 + (n1 - .5) * .9 + (n2 - .5) * .3, 0, 1)
+grass = np.clip(.93 + (n1 - .5) * .6 + (n2 - .5) * .25, 0, 1)
 img = Image.new('RGB', (SZ, SZ)); arr = np.stack([grass * 255, (1 - grass) * 255 * .8, np.zeros_like(grass)], 2).astype(np.uint8); img = Image.fromarray(arr); dr = ImageDraw.Draw(img)
 for pg in lawns: dr.polygon(px(list(pg.exterior.coords)), fill=(255, 20, 0))
 for pg in pitches: dr.polygon(px(list(pg.exterior.coords)), fill=(255, 0, 0))
@@ -488,8 +549,9 @@ def export_chunk(ch, name):
     for (c_, mat), mb in list(bank.items()):
         if c_ != ch or not mb.f: continue
         mesh = bpy.data.meshes.new(f'{mat}_{name}'); mesh.from_pydata([tuple(map(float, v)) for v in mb.v], [], mb.f); mesh.validate()
+        if mat in ('ground', 'asphalt', 'shoulder', 'dirt', 'pave', 'mark', 'water'): mesh.polygons.foreach_set('use_smooth', [True] * len(mesh.polygons))      # terrain and road surfaces are smooth; only buildings keep hard edges
         if mat != 'bcol': mesh.materials.append(material(mat, PAL.get(mat, (.7, .7, .7))))
-        att = mesh.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); att.data.foreach_set('color', [x for c in mb.c for x in (*c, 1.0)])
+        att = mesh.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); att.data.foreach_set('color', [x for c in mb.c for x in (tuple(c) + (1.0,))[:4]])
         ob = bpy.data.objects.new((f'{mat}_{name}' + ('-colonly' if mat == 'bcol' else '')), mesh); bpy.context.scene.collection.objects.link(ob); objs.append(ob)
     for (c_, gx, gy, gz) in ground_meshes:
         if c_ != ch: continue
@@ -497,7 +559,7 @@ def export_chunk(ch, name):
         for r in range(n - 1):
             for q in range(n - 1):
                 i = r * n + q; faces.append((i, i + 1, i + n + 1, i + n))
-        mesh = bpy.data.meshes.new(f'ground_{name}'); mesh.from_pydata(verts, [], faces); mesh.validate()
+        mesh = bpy.data.meshes.new(f'ground_{name}'); mesh.from_pydata(verts, [], faces); mesh.validate(); mesh.polygons.foreach_set('use_smooth', [True] * len(mesh.polygons))
         mesh.polygons.foreach_set('use_smooth', [True] * len(mesh.polygons)); mesh.materials.append(material('ground', PAL['ground']))
         att = mesh.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); att.data.foreach_set('color', [1.0] * (4 * len(verts)))
         ob = bpy.data.objects.new(f'ground_{name}-col', mesh); bpy.context.scene.collection.objects.link(ob); objs.append(ob)

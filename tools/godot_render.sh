@@ -6,4 +6,4 @@ mkdir -p "$OUT"
 ICD="$(ls /usr/share/vulkan/icd.d/lvp_icd*.json 2>/dev/null | head -1)"
 export VK_ICD_FILENAMES="${VK_ICD_FILENAMES:-$ICD}"
 "$GODOT" --headless --path "$HERE/godot" --import > "$OUT/import.log" 2>&1 || true
-xvfb-run -a -s "-screen 0 1600x900x24" "$GODOT" --path "$HERE/godot" --rendering-driver vulkan --resolution 1600x900 "$SCENE" -- --out="$OUT" ${WALK:+--walk=$WALK} ${WALK:---shots="$SHOTS"} 2>&1 | grep -v ALSA | tail -40
+xvfb-run -a -s "-screen 0 1600x900x24" "$GODOT" --path "$HERE/godot" --rendering-driver vulkan --resolution 1600x900 "$SCENE" -- --out="$OUT" ${GODOT_ARGS} ${WALK:+--walk=$WALK} ${WALK:---shots="$SHOTS"} 2>&1 | grep -v ALSA | tail -40

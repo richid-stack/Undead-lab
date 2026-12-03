@@ -20,7 +20,15 @@ func tex_prefix(n: String) -> String:
 		if f.ends_with("_body_color.tga"): return f.replace("_body_color.tga", "")
 	return ""
 
-func make_avatar(n: String) -> Node3D:
+func tones_for(n: String) -> Array:
+	# skin-tone variants made by tools/skintone.py (t0 medium brown ... t3 deep brown); avatars that are already dark may also be used as they are (-1)
+	var pre := tex_prefix(n); var out: Array = []
+	for i in 4:
+		if ResourceLoader.exists(A + "%s/Textures/%s_head_color_t%d.jpg" % [n, pre, i]): out.append(i)
+	if out.size() < 4: out.append(-1)
+	return out
+
+func make_avatar(n: String, tone := -1) -> Node3D:
 	var root: Node3D = (load(A + "%s/Export/%s.fbx" % [n, n]) as PackedScene).instantiate()
 	var tdir := A + n + "/Textures/"; var pre := tex_prefix(n)
 	for mi in root.find_children("*", "MeshInstance3D", true, false):
@@ -31,7 +39,9 @@ func make_avatar(n: String) -> Node3D:
 			if key == "" or pre == "": continue
 			var mm := StandardMaterial3D.new(); mm.roughness = .72
 			var c := tdir + "%s_%s_color.tga" % [pre, key]
-			if ResourceLoader.exists(c): mm.albedo_texture = load(c)
+			var ct := tdir + "%s_%s_color_t%d.jpg" % [pre, key, tone]
+			if tone >= 0 and ResourceLoader.exists(ct): mm.albedo_texture = load(ct)
+			elif ResourceLoader.exists(c): mm.albedo_texture = load(c)
 			var nr := tdir + "%s_%s_normal.tga" % [pre, key]
 			if key != "opacity" and ResourceLoader.exists(nr): mm.normal_enabled = true; mm.normal_texture = load(nr)
 			if key == "opacity": mm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR; mm.alpha_scissor_threshold = .5; mm.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -51,9 +61,16 @@ func get_anim(file: String) -> Animation:
 	if best != null: best = best.duplicate(); best.loop_mode = Animation.LOOP_LINEAR
 	sc.free(); anims[file] = best; return best
 
+var max_kinds := 99          # test pictures on a machine without a GPU keep every texture decompressed in RAM, so they can cap how many different avatars are loaded
+
 func spawn(paths: Array, count: int, seed_: int) -> void:
 	var dirs := avatar_dirs()
 	if dirs.is_empty(): print("people: no avatars"); return
+	if dirs.size() > max_kinds:
+		var keep: Array = []; var i2 := 0
+		var step := float(dirs.size()) / float(max_kinds)
+		while keep.size() < max_kinds: keep.append(dirs[int(float(i2) * step) % dirs.size()]); i2 += 1
+		dirs = keep
 	var good: Array = []
 	for p in paths:
 		if p.pts.size() >= 6 and p.hw != "trunk": good.append(p)
@@ -66,7 +83,15 @@ func spawn(paths: Array, count: int, seed_: int) -> void:
 		var file: String = ("f_" if female else "m_") + String(["walk_neutral_01", "walk_stroll_01"][rng.randi() % 2]) + ".max.fbx"
 		var anim := get_anim(file)
 		if anim == null: continue
-		var av := make_avatar(av_name); add_child(av)
+		var tn := tones_for(av_name); var tone: int = -1
+		if not tn.is_empty():                                  # a spread of brown skin tones, weighted towards the middle
+			var wts := {0: .22, 1: .34, 2: .3, 3: .14, -1: .5}; var tot := 0.0
+			for t in tn: tot += float(wts[t])
+			var r := rng.randf() * tot
+			for t in tn:
+				r -= float(wts[t])
+				if r <= 0.0: tone = t; break
+		var av := make_avatar(av_name, tone); add_child(av)
 		var ap := av.find_children("*", "AnimationPlayer", true, false)
 		if ap.is_empty(): av.queue_free(); continue
 		var player: AnimationPlayer = ap[0]; var lib := AnimationLibrary.new(); lib.add_animation("walk", anim); player.add_animation_library("people", lib)

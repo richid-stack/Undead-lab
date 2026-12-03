@@ -4,5 +4,6 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 tools/fetch_assets.py
+python3 -I tools/skintone.py godot/assets/rocketbox-avatars
 python3 tools/blender/build_world.py --out godot/world --radius "${RADIUS:-600}"
 python3 tools/blender/prep_trees.py island_tree_01 island_tree_02 jacaranda_tree

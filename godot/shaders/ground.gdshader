@@ -37,6 +37,10 @@ void fragment() {
 	w = mix(vec3(0.82, 0.18, 0.0), w, inside);
 	float macro = vnoise(wpos.xz * 0.045) * 0.6 + vnoise(wpos.xz * 0.19) * 0.4;
 	w.r *= 0.75 + 0.5 * macro; w.g *= 1.25 - 0.5 * macro;
+	// bare soil only in patches: the painted soil weight says where it MAY show (road edges), noise decides where it does, the rest is lawn
+	float sp = vnoise(wpos.xz * 0.33) * 0.6 + vnoise(wpos.xz * 1.9) * 0.4;
+	float keep = smoothstep(0.4, 0.62, sp + (w.g - 0.5) * 0.4);
+	w.r += w.g * (1.0 - keep); w.g *= keep;
 	w /= max(w.r + w.g + w.b, 1e-3);
 	float br = vnoise(wpos.xz * 0.31);
 	vec2 u1 = wpos.xz, u2 = wpos.xz * 0.173 + vec2(0.37, 0.71);

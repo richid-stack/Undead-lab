@@ -31,13 +31,22 @@ def fetch(pack, item, dest_root):
     print(f'  {pack}/{item}: {n} files from {part}'); return n
 
 if __name__ == '__main__':
-    dest = os.path.join(ROOT, 'godot', 'assets')
+    dest = os.path.join(ROOT, 'godot', 'assets'); urls = []
     if len(sys.argv) == 3: fetch(sys.argv[1], sys.argv[2], dest)
     else:
         want = json.load(open(os.path.join(ROOT, 'godot', 'assets.json')))
+        urls = want.pop('_urls', [])      # single files from other CC0 mirrors (zuujis-cc0 on GitHub): [url, path under godot/assets]
         raw = want.pop('_raw', [])        # scans far too heavy for the game as they are: Godot must not import them; Blender decimates them into godot/world/props
         for pack, items in want.items():
             for item in items: fetch(pack, item, dest)
         for r in raw:
             d = os.path.join(dest, r)
             if os.path.isdir(d): open(os.path.join(d, '.gdignore'), 'w').write('')
+
+    import urllib.request
+    for url, rel in urls:
+        dst = os.path.join(dest, rel)
+        if os.path.exists(dst) and os.path.getsize(dst) > 1000: continue
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        with urllib.request.urlopen(url, timeout=120) as r, open(dst, 'wb') as f: f.write(r.read())
+        print('  mirror', rel, os.path.getsize(dst) // 1024, 'KB')
