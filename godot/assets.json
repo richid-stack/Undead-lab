@@ -29,12 +29,21 @@
   "tree_small_02"
  ],
  "rocketbox-avatars": [
-  "Male_Adult_01"
+  "Male_Adult_01",
+  "Male_Adult_02",
+  "Male_Adult_05",
+  "Female_Adult_01",
+  "Female_Adult_02",
+  "Female_Adult_05"
  ],
  "_raw": [
   "polyhaven-models/jacaranda_tree",
   "polyhaven-models/island_tree_01",
   "polyhaven-models/island_tree_02",
   "polyhaven-models/tree_small_02"
+ ],
+ "rocketbox-animations": [
+  "all_animations_max_motextr_xy::m_walk_neutral_01,f_walk_neutral_01,m_walk_stroll_01,f_walk_stroll_01,m_run_neutral_01,f_run_neutral_01",
+  "all_animations_max_motextr_xyz::m_idle,f_idle,m_cell_phone_talk_01,f_cell_phone_talk_01"
  ]
 }

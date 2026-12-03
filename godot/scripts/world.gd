@@ -10,6 +10,8 @@ var shots: PackedStringArray = []
 var sun: DirectionalLight3D
 var cam: Camera3D
 var mats := {}
+var people: Node3D
+var use_gi := false        # SDFGI global illumination: nice on a real GPU, but it needs many frames to settle, so it is off for test pictures (--gi turns it on)
 var play_shots := false    # true: take the pictures and quit; false: let a person walk around
 var walk_secs := 0.0       # test mode: walk forward for this long, save a picture, quit
 
@@ -30,7 +32,7 @@ func make_materials() -> void:
 	g.set_shader_parameter("splat", load(W + "splat.png")); g.set_shader_parameter("world_half", float(info.radius))
 	for p in [["g", "Grass001"], ["s", "Ground107"], ["p", "PavingStones138"]]:
 		g.set_shader_parameter(p[0] + "_col", tex("", p[1], "Color")); g.set_shader_parameter(p[0] + "_nrm", tex("", p[1], "NormalGL")); g.set_shader_parameter(p[0] + "_rgh", tex("", p[1], "Roughness"))
-	g.set_shader_parameter("s_tint", Vector3(1.0, .83, .7))
+	g.set_shader_parameter("s_tint", Vector3(.74, .52, .40)); g.set_shader_parameter("g_tint", Vector3(.82, .95, .62))
 	mats["ground"] = g
 	mats["plaster"] = std("Plaster002", .3, Color.WHITE, true)
 	mats["concrete"] = std("Concrete034", .3, Color(.92, .92, .9))
@@ -42,7 +44,7 @@ func make_materials() -> void:
 	mats["pave"] = std("PavingStones138", .4)
 	mats["wall_block"] = std("Concrete034", .3, Color(.95, .93, .88))
 	mats["mark"] = plain(Color(.93, .93, .88), .7)
-	var glass := plain(Color(.07, .1, .12), .04, .0); glass.metallic_specular = .9; mats["glass"] = glass
+	var glass := plain(Color(.30, .32, .34), .05, .92); mats["glass"] = glass
 	mats["frame"] = plain(Color(.17, .18, .2), .35, .85)
 	mats["door"] = plain(Color(.22, .13, .08), .6)
 	var water := plain(Color(.07, .16, .2), .05); water.metallic_specular = .8; mats["water"] = water
@@ -62,12 +64,24 @@ func load_chunks() -> void:
 				else: print("no material for ", key)
 			if String(m.name).begins_with("ground"): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
+var leaf_shader: Shader
+func leafify(mi: MeshInstance3D) -> void:
+	var mesh := mi.mesh
+	if mesh == null: return
+	for s in mesh.get_surface_count():
+		var sm: Material = mesh.surface_get_material(s)
+		if sm is StandardMaterial3D and String(sm.resource_name).ends_with("leaves") and sm.albedo_texture != null:
+			var m := ShaderMaterial.new(); m.shader = leaf_shader; m.set_shader_parameter("albedo_tex", sm.albedo_texture)
+			if sm.roughness_texture != null: m.set_shader_parameter("orm_tex", sm.roughness_texture)
+			mesh.surface_set_material(s, m)
+
 ## Trees: the decimated Poly Haven scans from tools/blender/prep_trees.py, drawn with MultiMesh in 150 m cells and two levels of detail
 func place_trees() -> void:
 	var avail: Array = []
 	for k in ["island_tree_01", "island_tree_02", "jacaranda_tree"]:
 		if ResourceLoader.exists(W + "props/%s_hi.glb" % k) and ResourceLoader.exists(W + "props/%s_lo.glb" % k) and ResourceLoader.exists(W + "props/%s_far.glb" % k): avail.append(k)
 	if avail.is_empty(): print("no tree props, skipping trees"); return
+	leaf_shader = load("res://shaders/leaf.gdshader")
 	var parts := {}      # "kind|lod" -> [{mesh, xf}]
 	var height := {}
 	for k in avail:
@@ -75,6 +89,7 @@ func place_trees() -> void:
 			var root: Node3D = (load(W + "props/%s_%s.glb" % [k, lod]) as PackedScene).instantiate(); add_child(root)
 			var arr: Array = []; var box := AABB(); var first := true
 			for mi in root.find_children("*", "MeshInstance3D", true, false):
+				leafify(mi as MeshInstance3D)
 				var xf: Transform3D = root.global_transform.affine_inverse() * (mi as MeshInstance3D).global_transform
 				arr.append({"mesh": (mi as MeshInstance3D).mesh, "xf": xf})
 				var bb: AABB = xf * (mi as MeshInstance3D).mesh.get_aabb()
@@ -106,20 +121,26 @@ func place_trees() -> void:
 		count += list.size()
 	print("trees placed: ", count)
 
+func place_people() -> void:
+	if not info.has("paths"): return
+	var pp := Node3D.new(); pp.set_script(load("res://scripts/people.gd")); pp.name = "People"; add_child(pp)
+	pp.spawn(info.paths, 28, 11); people = pp
+
 func sky_and_light() -> void:
 	var hdr: Texture2D = load(A + "polyhaven-hdris/noon_grass/noon_grass_2k.hdr")
 	var sm := PanoramaSkyMaterial.new(); sm.panorama = hdr
 	var sky := Sky.new(); sky.sky_material = sm; sky.radiance_size = Sky.RADIANCE_SIZE_512
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY; env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY; env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
-	env.tonemap_mode = Environment.TONE_MAPPER_ACES; env.tonemap_exposure = 1.05; env.tonemap_white = 6.0
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; env.ambient_light_color = Color(.62, .64, .68); env.ambient_light_sky_contribution = .45; env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES; env.tonemap_exposure = 0.9; env.tonemap_white = 6.0
 	env.ssao_enabled = true; env.ssao_radius = 1.6; env.ssao_intensity = 2.0; env.ssao_power = 1.6
 	env.ssil_enabled = true; env.ssil_intensity = 1.0
 	env.ssr_enabled = true; env.ssr_max_steps = 96; env.ssr_fade_in = .15; env.ssr_fade_out = 2.0
-	env.sdfgi_enabled = true; env.sdfgi_use_occlusion = true; env.sdfgi_cascades = 6; env.sdfgi_min_cell_size = .5; env.sdfgi_energy = 1.0
+	env.ambient_light_energy = 0.85
+	if use_gi: env.sdfgi_enabled = true; env.sdfgi_use_occlusion = true; env.sdfgi_cascades = 5; env.sdfgi_min_cell_size = .6; env.sdfgi_energy = 1.0
 	env.glow_enabled = true; env.glow_intensity = .3; env.glow_strength = .9; env.glow_bloom = .02; env.glow_hdr_threshold = 1.4
-	env.fog_enabled = true; env.fog_light_color = Color(.78, .85, .95); env.fog_density = .00035; env.fog_sky_affect = .2; env.fog_aerial_perspective = .35
+	env.fog_enabled = true; env.fog_light_color = Color(.78, .85, .95); env.fog_density = .00012; env.fog_sky_affect = .1; env.fog_aerial_perspective = .15
 	env.adjustment_enabled = true; env.adjustment_saturation = 1.04; env.adjustment_contrast = 1.05
 	var we := WorldEnvironment.new(); we.environment = env; add_child(we)
 	var img := hdr.get_image(); if img.is_compressed(): img.decompress()
@@ -130,7 +151,7 @@ func sky_and_light() -> void:
 			if l > best: best = l; bx = x; by = y
 	var az := float(bx) / img.get_width() * TAU; var th := float(by) / img.get_height() * PI
 	var to_sun := Vector3(sin(az) * sin(th), cos(th), -cos(az) * sin(th)).normalized()
-	sun = DirectionalLight3D.new(); sun.light_energy = 3.2; sun.light_color = Color(1, .96, .9); sun.shadow_enabled = true
+	sun = DirectionalLight3D.new(); sun.light_energy = 2.7; sun.light_color = Color(1, .96, .9); sun.shadow_enabled = true
 	sun.light_angular_distance = .45; sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance = 260.0; sun.shadow_blur = 1.2; sun.shadow_normal_bias = 1.4
 	add_child(sun); sun.global_transform = Transform3D(Basis.looking_at(-to_sun, Vector3.UP), Vector3.ZERO)
@@ -147,12 +168,14 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out_dir = a.substr(6)
 		elif a.begins_with("--shots="): shots = a.substr(8).split(","); play_shots = true
+		elif a == "--gi": use_gi = true
 		elif a.begins_with("--walk="): walk_secs = float(a.substr(7)); play_shots = false
 	info = JSON.parse_string(FileAccess.get_file_as_string(W + "world.json"))
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	sky_and_light(); make_materials(); load_chunks(); place_trees()
+	sky_and_light(); make_materials(); load_chunks(); place_trees(); place_people()
 	var views := {}
 	for v in info.views: views[v.name] = v
+	views["people"] = {}
 	if not play_shots:
 		spawn_player(views); return
 	cam = Camera3D.new(); cam.fov = 58; cam.far = 2500.0; cam.current = true; add_child(cam); cam.attributes = CameraAttributesPractical.new()
@@ -160,6 +183,11 @@ func _ready() -> void:
 	for _f in 20: await get_tree().process_frame
 	for name in shots:
 		var v: Dictionary = views[name]
+		if name == "people":                       # in front of the first walking student, looking at them
+			if people == null or people.walkers.is_empty(): continue
+			var wn: Node3D = people.walkers[0].node; var fw: Vector3 = wn.global_transform.basis.z
+			var cp: Vector3 = wn.global_position + fw * 4.2 + Vector3.UP * 1.45; var lp: Vector3 = wn.global_position + Vector3.UP * 1.15
+			v = {"pos": [cp.x, cp.y, cp.z], "look": [lp.x, lp.y, lp.z]}
 		cam.global_position = Vector3(v.pos[0], v.pos[1], v.pos[2]); cam.look_at(Vector3(v.look[0], v.look[1], v.look[2]))
 		for _f in 14: await get_tree().process_frame
 		await RenderingServer.frame_post_draw

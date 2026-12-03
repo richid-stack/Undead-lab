@@ -16,12 +16,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP = re.compile(r'(\.blend1?$|\.usdc?$|\.mtlx$|NormalDX|_PREVIEW|\.url$|\.txt$|4K|8K|16K)', re.I)   # only what Godot needs; 2K maps are the working size
 
 def fetch(pack, item, dest_root):
+    only = None
+    if '::' in item: item, names = item.split('::', 1); only = tuple(names.split(','))    # "folder::name1,name2": only files whose name starts with one of these
     m = library.manifest(pack); key = next((k for k in m['items'] if k == item or k.endswith('/' + item)), None)
     if not key: print(f'  !! {pack}/{item} is not in the manifest'); return 0
     part = m['items'][key]['part']; z = library.open_zip(library.PACK_RELEASE[pack], part); n = 0
     marker = f'{pack}/{key}/'
     for i in z.infolist():
         if i.is_dir() or marker not in i.filename or (SKIP.search(i.filename) and 'KEEP' not in os.environ): continue
+        if only and not os.path.basename(i.filename).startswith(only): continue
         rel = i.filename.split(marker, 1)[1]; dst = os.path.join(dest_root, pack, item, rel)
         if os.path.exists(dst) and os.path.getsize(dst) == i.file_size: continue
         os.makedirs(os.path.dirname(dst), exist_ok=True); open(dst, 'wb').write(z.read(i)); n += 1

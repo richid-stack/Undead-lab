@@ -4,7 +4,8 @@ Turn the photo-scanned Poly Haven trees (1-4 million triangles each, CC0) into g
     python tools/blender/prep_trees.py --src godot/assets/polyhaven-models --out godot/world/props island_tree_01 island_tree_02 jacaranda_tree
 
 For every tree it writes <name>_hi.glb (close, about 120k triangles), <name>_lo.glb (mid distance, about 20k) and <name>_far.glb (about 3k):
-  * leaves are real leaf-shaped meshes, so we keep a random share of whole leaves and scale them up to cover the same canopy (keeps the scanned look),
+  * every scanned leaf is a leaf-shaped mesh of ~24 triangles; each kept leaf becomes ONE quad carrying the same piece of the leaf texture
+    (the black background of the texture is cut away by the leaf shader in godot/scripts/world.gd), farther versions keep fewer, bigger leaves,
   * trunk and branches go through Blender's collapse decimator,
   * textures keep their photo detail, the leaf material is made opaque (no alpha sorting cost).
 """
@@ -20,7 +21,7 @@ ap.add_argument('--out', default='godot/world/props')
 ap.add_argument('names', nargs='+')
 args = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 os.makedirs(args.out, exist_ok=True)
-LOD = {'hi': dict(keep=.30, cap=1.7, leaf_ratio=.30, branch=30000), 'lo': dict(keep=.07, cap=3.0, leaf_ratio=.25, branch=4000), 'far': dict(keep=.025, cap=4.6, leaf_ratio=.3, branch=1500)}
+LOD = {'hi': dict(quads=45000, cap=1.6, branch=30000), 'lo': dict(quads=9000, cap=2.6, branch=4000), 'far': dict(quads=2500, cap=4.2, branch=1500)}
 
 def corner_normals(me):
     n = np.empty(len(me.loops) * 3, np.float32)
@@ -28,30 +29,44 @@ def corner_normals(me):
     except Exception: me.loops.foreach_get('normal', n)
     return n.reshape(-1, 3)
 
-def thin(ob, keep, cap, seed=3):
-    me = ob.data; me.calc_loop_triangles()
-    nv, nt = len(me.vertices), len(me.loop_triangles)
+def leaf_quads(ob, quads, cap, seed=3):
+    me = ob.data; nl = len(me.loops); nv = len(me.vertices)
+    lv = np.empty(nl, np.int32); me.loops.foreach_get('vertex_index', lv)
+    co = np.empty(nv * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3).astype(np.float64)
+    uvl = me.uv_layers.active; uv = np.empty(nl * 2, np.float32); uvl.data.foreach_get('uv', uv); uv = uv.reshape(-1, 2).astype(np.float64)
+    nrm = corner_normals(me).astype(np.float64)
+    # leaves = connected pieces of the mesh
+    me.calc_loop_triangles(); nt = len(me.loop_triangles)
     tv = np.empty(nt * 3, np.int32); me.loop_triangles.foreach_get('vertices', tv); tv = tv.reshape(-1, 3)
-    tl = np.empty(nt * 3, np.int32); me.loop_triangles.foreach_get('loops', tl); tl = tl.reshape(-1, 3)
-    co = np.empty(nv * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
-    uvl = me.uv_layers.active; uv = np.empty(len(me.loops) * 2, np.float32); uvl.data.foreach_get('uv', uv); uv = uv.reshape(-1, 2)
-    nrm = corner_normals(me)
-    a = np.concatenate([tv[:, 0], tv[:, 1]]); b = np.concatenate([tv[:, 1], tv[:, 2]])
-    nc, lab = connected_components(coo_matrix((np.ones(len(a), np.int8), (a, b)), shape=(nv, nv)), directed=False)
-    rs = np.random.RandomState(seed); pick = rs.rand(nc) < keep
-    s = min(cap, 1 / math.sqrt(max(keep, 1e-4)))
-    cnt = np.bincount(lab, minlength=nc).astype(np.float32).clip(1)
-    cen = np.stack([np.bincount(lab, weights=co[:, k], minlength=nc) / cnt for k in range(3)], 1)
-    vp = pick[lab]; co2 = co.copy(); co2[vp] = cen[lab[vp]] + (co[vp] - cen[lab[vp]]) * s
-    sel = pick[lab[tv[:, 0]]]; used = np.unique(tv[sel]); remap = np.full(nv, -1, np.int64); remap[used] = np.arange(len(used))
-    faces = remap[tv[sel]]; loops = tl[sel].ravel()
-    new = bpy.data.meshes.new(ob.data.name + '_thin'); new.from_pydata(co2[used].tolist(), [], faces.tolist())
-    new.uv_layers.new(name='UVMap').data.foreach_set('uv', uv[loops].ravel())
-    for m in ob.data.materials: new.materials.append(m)
-    try: new.normals_split_custom_set(nrm[loops].tolist())
+    a_ = np.concatenate([tv[:, 0], tv[:, 1]]); b_ = np.concatenate([tv[:, 1], tv[:, 2]])
+    nc, lab = connected_components(coo_matrix((np.ones(len(a_), np.int8), (a_, b_)), shape=(nv, nv)), directed=False)
+    keep = min(1.0, quads / max(nc, 1)); sc = min(cap, 1 / math.sqrt(max(keep, 1e-4)))
+    rs = np.random.RandomState(seed); pick = np.where(rs.rand(nc) < keep)[0]
+    leaf_of_loop = lab[lv]; order = np.argsort(leaf_of_loop, kind='stable'); sl = leaf_of_loop[order]
+    starts = np.searchsorted(sl, pick, 'left'); ends = np.searchsorted(sl, pick, 'right')
+    verts, uvs, nrms, faces = [], [], [], []
+    for st, en in zip(starts, ends):
+        idx = order[st:en]
+        if len(idx) < 3: continue
+        V = co[lv[idx]]; U = uv[idx]; N = nrm[idx]; m = V.mean(0); X = V - m
+        try: _, _, vt = np.linalg.svd(X, full_matrices=False)
+        except np.linalg.LinAlgError: continue
+        a, b = vt[0], vt[1]; u = X @ a; v = X @ b
+        u0, u1, v0, v1 = u.min(), u.max(), v.min(), v.max()
+        if u1 - u0 < 1e-5 or v1 - v0 < 1e-5: continue
+        M = np.linalg.lstsq(np.c_[u, v, np.ones(len(u))], U, rcond=None)[0]
+        uc, vc = (u0 + u1) / 2, (v0 + v1) / 2
+        cn = np.array([[u0, v0], [u1, v0], [u1, v1], [u0, v1]]); cn = np.array([uc, vc]) + (cn - np.array([uc, vc])) * sc
+        P3 = m + cn[:, :1] * a + cn[:, 1:] * b
+        n = N.mean(0); n /= max(np.linalg.norm(n), 1e-9)
+        i = len(verts); verts += P3.tolist(); uvs += (np.c_[cn, np.ones(4)] @ M).tolist(); nrms += [n.tolist()] * 4; faces.append((i, i + 1, i + 2, i + 3))
+    new = bpy.data.meshes.new(ob.data.name + '_quads'); new.from_pydata(verts, [], faces)
+    new.uv_layers.new(name='UVMap').data.foreach_set('uv', np.array(uvs, np.float32).ravel())
+    for m_ in ob.data.materials: new.materials.append(m_)
+    try: new.normals_split_custom_set(nrms)
     except Exception as ex: print('custom normals skipped:', ex)
     old = ob.data; ob.data = new; bpy.data.meshes.remove(old)
-    print(f'  leaves: {nt} -> {len(faces)} triangles ({int(pick.sum())} of {nc} leaves, x{s:.2f})')
+    print(f'  leaves: {nc} scanned leaves -> {len(faces)} quads ({len(faces) * 2} triangles), x{sc:.2f}')
 
 def decimate(ob, target):
     me = ob.data; me.calc_loop_triangles(); nt = len(me.loop_triangles)
@@ -78,7 +93,7 @@ for name in args.names:
             if ob.type != 'MESH': continue
             mat = ob.material_slots[0].material if ob.material_slots else None
             if mat is not None and mat.name.endswith('leaves'):
-                thin(ob, p['keep'], p['cap']); decimate(ob, int(len(ob.data.polygons) * p['leaf_ratio']))
+                leaf_quads(ob, p['quads'], p['cap'])
                 mat.blend_method = 'OPAQUE' if hasattr(mat, 'blend_method') else None
                 mat.use_backface_culling = False
                 bsdf = mat.node_tree.nodes.get('Principled BSDF')

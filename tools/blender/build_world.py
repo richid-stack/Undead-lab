@@ -451,7 +451,7 @@ noise = np.random.RandomState(args.seed)
 def vnoise(shape, scale):
     g = noise.rand(shape[0] // scale + 3, shape[1] // scale + 3); img = Image.fromarray((g * 255).astype(np.uint8)).resize((shape[1], shape[0]), Image.BICUBIC); return np.asarray(img) / 255
 n1 = vnoise((SZ, SZ), 160); n2 = vnoise((SZ, SZ), 40)
-grass = np.clip(.55 + (n1 - .5) * 1.1 + (n2 - .5) * .35, 0, 1)
+grass = np.clip(.78 + (n1 - .5) * .9 + (n2 - .5) * .3, 0, 1)
 img = Image.new('RGB', (SZ, SZ)); arr = np.stack([grass * 255, (1 - grass) * 255 * .8, np.zeros_like(grass)], 2).astype(np.uint8); img = Image.fromarray(arr); dr = ImageDraw.Draw(img)
 for pg in lawns: dr.polygon(px(list(pg.exterior.coords)), fill=(255, 20, 0))
 for pg in pitches: dr.polygon(px(list(pg.exterior.coords)), fill=(255, 0, 0))
@@ -556,7 +556,14 @@ for k, (i, r) in enumerate(cand[:3]):
     dv = (p1 - p0) / max(np.hypot(*(p1 - p0)), 1e-6); right = np.array([dv[1], -dv[0]]); cp = p0 + right * (r['w'] / 4)
     views.append(dict(name=f'road_{k}', pos=G(cp[0], cp[1], hat(*cp) + 1.7), look=G(p2[0], p2[1], hat(*p2) + 2.2)))
 views += [dict(name='entrance', pos=G(0, -14, hat(0, -14) + 1.7), look=G(0, 40, hat(0, 40) + 4)), dict(name='campus_aerial', pos=G(-250, -250, 160), look=G(0, 60, 0))]
-world = dict(origin=dict(lat=LAT0, lon=LON0), radius=R, chunk=CH, chunks=chunks, splat=dict(size=2 * R, px=SZ), trees=[[t['kind'], *G(t['x'], t['y'], t['z']), t['yaw'], t['s']] for t in trees], views=views,
+# walkable lines for people (Godot coordinates, ground height + 6 cm), from the roads and footways near the middle of the map
+paths = []
+for i, r in enumerate(roads):
+    if r['hw'] in ('trunk', 'trunk_link', 'primary_link') or r['w'] < 1.2: continue
+    P, z = road_z[i]
+    if len(P) < 4 or LineString(r['pts']).length < 25 or LineString(r['pts']).distance(Point(0, 0)) > 380: continue
+    paths.append(dict(w=r['w'], hw=r['hw'], pts=[G(x, y, zz + .06) for (x, y), zz in zip(P, z)]))
+world = dict(origin=dict(lat=LAT0, lon=LON0), radius=R, chunk=CH, chunks=chunks, splat=dict(size=2 * R, px=SZ), trees=[[t['kind'], *G(t['x'], t['y'], t['z']), t['yaw'], t['s']] for t in trees], views=views, paths=paths,
              library=(G(bal['poly'].centroid.x, bal['poly'].centroid.y, hat(bal['poly'].centroid.x, bal['poly'].centroid.y)) if bal else None), attribution='Buildings, roads, land use: (c) OpenStreetMap contributors, ODbL. Terrain: SRTM via Mapzen/Tilezen.')
 json.dump(world, open(os.path.join(args.out, 'world.json'), 'w'))
 print('done', len(chunks), 'chunks')
