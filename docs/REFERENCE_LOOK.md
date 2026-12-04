@@ -35,5 +35,5 @@ Sources: the 17 campus photos (aerials, Balme Library and its tower, the entranc
 | Interlocking paver paths, drains, kerbs | Partly (pave material exists, drains missing) |
 | Palms, bigger rain trees | Missing (needs palm model and a wider-crowned tree) |
 | Lamp posts, signs, bollards, bins | Missing |
-| Parked cars, trotros, motorbikes | Missing (no photoreal vehicle asset in the library) |
+| Parked cars, trotros, motorbikes, tuk-tuks | Done: 16 real textured CC-BY models from the private library (Corolla in 5 paints, Hilux-type pickups, Fortuner, Innova, Civic, trotro vans, mopeds ...), placed in car parks, along kerbs and at bus stops. Credits: docs/VEHICLES_CREDITS.md. Missing: moving traffic, Kia/Sportage-type SUVs, Ghana number plates (the T1 van still wears a German plate) |
 | Balme Library + tower hand-modelled | Missing |

@@ -13,6 +13,8 @@ var mats := {}
 var people: Node3D
 var max_avatars := 99
 var no_cover := false
+var no_cars := false
+var no_people := false
 var no_shadow := false     # debugging: sun without shadows
 var use_gi := false        # SDFGI global illumination: nice on a real GPU, but it needs many frames to settle, so it is off for test pictures (--gi turns it on)
 var play_shots := false    # true: take the pictures and quit; false: let a person walk around
@@ -132,6 +134,59 @@ func place_trees() -> void:
 		count += list.size()
 	print("trees placed: ", count)
 
+## Cars: real models (godot/vehicles/*.glb, CC-BY, see docs/VEHICLES_CREDITS.md) parked in the car parks, along the kerbs and at the bus stops. info.cars rows are
+## [kind, x, y, z, yaw, pitch, roll, paint]; they are drawn with MultiMesh in 150 m cells and vanish beyond 320 m. Corolla paint colours are made by copying the body-paint surface.
+const CAR_PAINT := [Color(0.93, 0.93, 0.91), Color(0.52, 0.53, 0.56), Color(0.03, 0.03, 0.035), Color(0.04, 0.08, 0.22), Color(0.42, 0.03, 0.03)]
+const CAR_BOX := {"corolla": Vector3(4.62, 1.47, 1.8), "civic": Vector3(4.5, 1.41, 1.8), "xenia": Vector3(4.1, 1.69, 1.7), "innova": Vector3(4.6, 1.78, 1.8), "fortuner": Vector3(4.8, 1.83, 1.9), "panther": Vector3(4.5, 1.88, 1.85), "alphard": Vector3(4.9, 1.88, 1.85), "hilux_blue": Vector3(5.1, 1.97, 1.8), "hilux_olive": Vector3(5.2, 2.2, 1.8), "carry": Vector3(3.4, 1.67, 1.6), "van_t1": Vector3(5.1, 2.39, 2.0), "angkot": Vector3(3.9, 1.9, 1.6), "tuktuk": Vector3(2.7, 1.78, 1.3), "moped": Vector3(1.75, 1.05, .6), "scooter": Vector3(1.8, 1.0, .7), "vespa": Vector3(1.75, 1.0, .6)}
+func car_parts(kind: String, paint: int) -> Array:
+	var path := "res://vehicles/%s.glb" % kind
+	if not ResourceLoader.exists(path): return []
+	var root: Node3D = (load(path) as PackedScene).instantiate(); add_child(root)
+	var arr: Array = []
+	for mi in root.find_children("*", "MeshInstance3D", true, false):
+		var m: MeshInstance3D = mi
+		var xf: Transform3D = root.global_transform.affine_inverse() * m.global_transform
+		var mesh: Mesh = m.mesh
+		if paint > 0 and kind == "corolla":
+			mesh = mesh.duplicate()
+			for si in mesh.get_surface_count():
+				var sm := mesh.surface_get_material(si) as StandardMaterial3D
+				if sm != null and sm.resource_name.begins_with("main_paint") and sm.albedo_texture == null:
+					var nm := sm.duplicate() as StandardMaterial3D; nm.albedo_color = CAR_PAINT[paint]; mesh.surface_set_material(si, nm)
+		arr.append({"mesh": mesh, "xf": xf})
+	root.queue_free()
+	return arr
+
+func place_cars() -> void:
+	if not info.has("cars"): return
+	var cache := {}          # "kind|paint" -> parts
+	var groups := {}         # "kind|paint|cx|cz" -> rows
+	for c in info.cars:
+		var key := "%s|%d" % [c[0], c[7]]
+		if not cache.has(key): cache[key] = car_parts(c[0], int(c[7]))
+		if (cache[key] as Array).is_empty(): continue
+		var gk := "%s|%d|%d" % [key, floori(c[1] / 150.0), floori(c[3] / 150.0)]
+		if not groups.has(gk): groups[gk] = []
+		groups[gk].append(c)
+	var count := 0
+	var body := StaticBody3D.new(); body.name = "car_colliders"; add_child(body)
+	for gk in groups:
+		var list: Array = groups[gk]; var key: String = "%s|%s" % [gk.split("|")[0], gk.split("|")[1]]
+		for part in cache[key]:
+			var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = part.mesh; mm.instance_count = list.size()
+			for i in list.size():
+				var c: Array = list[i]
+				var b := Basis(Vector3.UP, c[4]) * Basis(Vector3(0, 0, 1), c[5]) * Basis(Vector3(1, 0, 0), c[6])
+				mm.set_instance_transform(i, Transform3D(b, Vector3(c[1], c[2], c[3])) * part.xf)
+			var inst := MultiMeshInstance3D.new(); inst.multimesh = mm; inst.name = "cars_" + gk.replace("|", "_"); inst.visibility_range_end = 320.0
+			add_child(inst)
+		for c in list:
+			var sz: Vector3 = CAR_BOX.get(c[0], Vector3(4.5, 1.5, 1.8))
+			var cs := CollisionShape3D.new(); var bx := BoxShape3D.new(); bx.size = sz; cs.shape = bx
+			var b2 := Basis(Vector3.UP, c[4]) * Basis(Vector3(0, 0, 1), c[5]); cs.transform = Transform3D(b2, Vector3(c[1], c[2], c[3]) + b2 * Vector3(0, sz.y * .5, 0)); body.add_child(cs)
+		count += list.size()
+	print("cars placed: ", count)
+
 ## Undergrowth: grass clumps, ferns and shrubs (Poly Haven scans, CC0) scattered round the feet of the trees, each with a short visibility range so the far field stays cheap.
 func place_cover() -> void:
 	var kinds := [["grass_bermuda_01", 5.0, .55, 45.0], ["fern_02", 1.3, .9, 90.0], ["shrub_sorrel_01", .9, 1.2, 150.0]]     # name, clumps per tree, width in metres, visible out to
@@ -224,12 +279,14 @@ func _ready() -> void:
 		elif a == "--gi": use_gi = true
 		elif a == "--noshadow": no_shadow = true
 		elif a == "--nocover": no_cover = true
+		elif a == "--nocars": no_cars = true
+		elif a == "--nopeople": no_people = true
 		elif a.begins_with("--maxavatars="): max_avatars = int(a.substr(13))
 		elif a.begins_with("--walk="): walk_secs = float(a.substr(7)); play_shots = false
 	info = JSON.parse_string(FileAccess.get_file_as_string(W + "world.json"))
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	sky_and_light(); if no_shadow: sun.shadow_enabled = false
-	make_materials(); load_chunks(); place_trees(); (place_cover() if not no_cover else null); place_people()
+	make_materials(); load_chunks(); place_trees(); (place_cover() if not no_cover else null); (place_cars() if not no_cars else null); (place_people() if not no_people else null)
 	var views := {}
 	for v in info.views: views[v.name] = v
 	views["people"] = {}

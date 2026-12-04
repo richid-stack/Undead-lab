@@ -159,7 +159,7 @@ for e in els:
         if len(pts) >= 3 and inside_box(pts, 0):
             pg = Polygon(pts)
             if pg.is_valid and pg.area > 5: waters.append(dict(poly=shapely.geometry.polygon.orient(pg, 1.0), pool=t.get('leisure') == 'swimming_pool'))
-lawns, pitches, parks = [], [], []
+lawns, pitches, parks, carparks = [], [], [], []
 for e in els:
     t = e.get('tags', {})
     if e['type'] != 'way' or not e.get('geometry'): continue
@@ -170,7 +170,9 @@ for e in els:
     if pg.is_empty or pg.geom_type != 'Polygon': continue
     if t.get('landuse') in ('grass', 'recreation_ground', 'meadow', 'village_green', 'cemetery') or t.get('leisure') in ('park', 'garden', 'golf_course') or t.get('natural') in ('wood', 'scrub', 'grassland', 'heath'): lawns.append(pg)
     elif t.get('leisure') == 'pitch': pitches.append(pg)
-    elif t.get('amenity') == 'parking' or t.get('landuse') in ('commercial', 'retail', 'industrial'): parks.append(pg)
+    elif t.get('amenity') == 'parking' or t.get('landuse') in ('commercial', 'retail', 'industrial'):
+        parks.append(pg)
+        if t.get('amenity') == 'parking' and t.get('parking', 'surface') in ('surface', 'street_side', 'lane', 'layby', 'surface;street_side'): carparks.append(pg)
 print(f'{len(roads)} roads, {len(buildings)} buildings, {len(walls)} walls, {len(waters)} water, {len(lawns)} lawns, {len(pitches)} pitches, {len(parks)} parking')
 
 # ------------------------------------------------------------------ shape the ground: building pads first, then roads
@@ -543,6 +545,115 @@ for gx_ in np.arange(-R + 5, R - 5, step):
         trees.append(dict(x=round(x, 2), y=round(y, 2), z=round(float(hat(x, y)), 2), kind=rng.choice(['jacaranda_tree', 'island_tree_01', 'island_tree_02', 'island_tree_01']), yaw=round(rng.uniform(0, 6.283), 2), s=round(rng.uniform(.85, 1.4), 2)))
 print(len(trees), 'trees')
 
+# ------------------------------------------------------------------ cars: parking bays, kerbside cars, trotros at the bus stops, tuk-tuks and mopeds
+# real car models (tools/blender/prep_vehicles.py); the cars list is [kind, x, y, z, yaw, pitch, roll, paint], Godot coordinates
+import shapely.affinity
+CAR_LEN = dict(corolla=4.62, civic=4.5, xenia=4.1, innova=4.6, fortuner=4.8, panther=4.5, alphard=4.9, hilux_blue=5.1, hilux_olive=5.2, carry=3.4, van_t1=5.1, angkot=3.9, tuktuk=2.7, moped=1.75, scooter=1.8, vespa=1.75)
+CAR_WID = dict(tuktuk=1.4, moped=.6, scooter=.7, vespa=.6)
+CARS_PARK = [('corolla', 30), ('civic', 7), ('xenia', 7), ('innova', 8), ('fortuner', 5), ('panther', 5), ('alphard', 3), ('hilux_blue', 3), ('hilux_olive', 2), ('carry', 3), ('van_t1', 4), ('angkot', 5)]
+CARS_KERB = CARS_PARK + [('tuktuk', 3), ('moped', 6), ('scooter', 2), ('vespa', 1)]
+TROTRO = [('angkot', 5), ('van_t1', 4), ('alphard', 2), ('innova', 2), ('panther', 1)]
+PAINT_W = [(0, 38), (1, 24), (2, 16), (3, 12), (4, 10)]           # corolla: white, silver, black, blue, red
+def wpick(lst):
+    tot = sum(w for _, w in lst); t = rng.random() * tot
+    for k, w in lst:
+        t -= w
+        if t <= 0: return k
+    return lst[-1][0]
+btree_cars = STRtree([b['poly'].buffer(.5) for b in buildings]) if buildings else None
+cars = []; car_fps = []
+def footprint(x, y, a, kind):
+    L, W = CAR_LEN[kind], CAR_WID.get(kind, 1.95)
+    return shapely.affinity.translate(shapely.affinity.rotate(shapely.geometry.box(-L / 2 - .25, -W / 2 - .15, L / 2 + .25, W / 2 + .15), a, use_radians=True, origin=(0, 0)), x, y)
+car_tree_items = []
+def free(fp, own_road=None, in_lot=None):
+    if btree_cars is not None and any(buildings[j]['poly'].buffer(.5).intersects(fp) for j in btree_cars.query(fp)): return False
+    if in_lot is None and road_tree is not None:
+        for j in road_tree.query(fp):
+            if j != own_road and roads[j]['w'] >= 2.5 and road_lines[j].distance(fp) < roads[j]['w'] / 2 + .2: return False
+    for q in car_fps:
+        if q.intersects(fp): return False
+    return True
+def add_car(kind, x, y, a, zc=None, pitch=None, roll=0.0, fp=None):
+    if kind == 'corolla': col = wpick(PAINT_W)
+    else: col = 0
+    z = float(hat(x, y)) + .03 if zc is None else zc
+    if pitch is None:
+        L = CAR_LEN[kind] * .38; zf = float(hat(x + np.cos(a) * L, y + np.sin(a) * L)); zb = float(hat(x - np.cos(a) * L, y - np.sin(a) * L)); pitch = np.arctan2(zf - zb, 2 * L)
+    cars.append([kind, *G(x, y, z), round(float(a), 3), round(float(pitch), 3), round(float(roll), 3), col])
+    if fp is not None: car_fps.append(fp)
+def G(x, y, z): return [round(float(x), 2), round(float(z), 2), round(float(-y), 2)]
+# -- car parks (amenity=parking): rows of bays, nose in, with an aisle between pairs of rows
+for pg in carparks:
+    if pg.area < 120 or pg.area > 40000: continue
+    mrr = pg.minimum_rotated_rectangle; cs = list(mrr.exterior.coords)
+    e0 = np.array(cs[1]) - np.array(cs[0]); e1 = np.array(cs[2]) - np.array(cs[1])
+    long_e = e0 if np.hypot(*e0) >= np.hypot(*e1) else e1
+    ang = float(np.arctan2(long_e[1], long_e[0]))                                    # rows run along the long side, cars point across it
+    inner = pg.buffer(-.5)
+    if inner.is_empty: continue
+    rot = shapely.affinity.rotate(inner, -ang, use_radians=True, origin=(0, 0))
+    minx, miny, maxx, maxy = rot.bounds; occ = rng.uniform(.35, .85)
+    v = miny
+    cu, su = np.cos(ang), np.sin(ang)
+    while v < maxy - 2.5:
+        for row, (dv, face) in enumerate(((2.5, 1.0), (7.5, -1.0))):
+            vc = v + dv; u = minx + 1.4
+            while u < maxx - 1.2:
+                if rng.random() < occ:
+                    kind = wpick(CARS_PARK); a_loc = ang + (np.pi / 2) * face
+                    x = u * cu - vc * su; y = u * su + vc * cu                          # back to the real coordinates
+                    fp = footprint(x, y, a_loc, kind)
+                    if inner.contains(fp) and free(fp, in_lot=True): add_car(kind, x, y, a_loc, fp=fp)
+                u += 2.75
+        v += 16.0
+# -- kerbside cars, mopeds and tuk-tuks along the paved roads
+for i, r in enumerate(roads):
+    if r['kind'] != 'asphalt' or r['hw'] not in ('residential', 'tertiary', 'secondary', 'unclassified', 'service', 'living_street') or r['w'] < 5.0: continue
+    ln = road_lines[i]; P, zz = road_z[i]
+    if ln.length < 24: continue
+    s_ = rng.uniform(8, 16); prob = {'residential': .30, 'service': .28, 'living_street': .3, 'unclassified': .2, 'tertiary': .14, 'secondary': .08}[r['hw']]
+    sdist = np.linspace(0, ln.length, len(P))
+    while s_ < ln.length - 8:
+        p0 = np.array(ln.interpolate(s_).coords[0]); p1 = np.array(ln.interpolate(s_ + 1.5).coords[0]); d = p1 - p0; d = d / max(np.hypot(*d), 1e-6)
+        if rng.random() < prob:
+            kind = wpick(CARS_KERB); side = 1 if rng.random() < .5 else -1                # +1 = left of the direction of travel
+            a = float(np.arctan2(d[1], d[0])) + (np.pi if side > 0 else 0.0)              # right-hand traffic: parked facing the way that lane flows
+            inset = .7 if CAR_LEN[kind] > 2.5 else .45
+            off = side * (r['w'] / 2 - inset); c = p0 + np.array([-d[1], d[0]]) * off
+            fp = footprint(c[0], c[1], a, kind)
+            if free(fp, own_road=i):
+                zc = float(np.interp(s_, sdist, zz)) + .04; za = float(np.interp(s_ + CAR_LEN[kind] * .38, sdist, zz)); zb = float(np.interp(s_ - CAR_LEN[kind] * .38, sdist, zz))
+                pitch = np.arctan2(za - zb, 2 * CAR_LEN[kind] * .38) * (1 if side < 0 else -1)
+                add_car(kind, c[0], c[1], a, zc=zc, pitch=pitch, fp=fp)
+        s_ += rng.uniform(7, 14) * (1 if r['hw'] != 'service' else 1.6)
+# -- trotros (minibuses) waiting at the bus stops
+n_stop = 0
+for e in els:
+    t = e.get('tags', {})
+    if e['type'] != 'node' or t.get('highway') != 'bus_stop' or road_tree is None: continue
+    sx, sy = proj(e)
+    if abs(sx) > R - 20 or abs(sy) > R - 20: continue
+    pt = Point(sx, sy); best = None
+    for j in road_tree.query(pt.buffer(18)):
+        r = roads[j]
+        if r['kind'] != 'asphalt' or r['w'] < 5: continue
+        dd = road_lines[j].distance(pt)
+        if best is None or dd < best[0]: best = (dd, j)
+    if best is None or rng.random() > .75: continue
+    j = best[1]; ln = road_lines[j]; r = roads[j]; sp = ln.project(pt); p0 = np.array(ln.interpolate(sp).coords[0]); p1 = np.array(ln.interpolate(min(ln.length, sp + 1.5)).coords[0])
+    if np.allclose(p0, p1): p1 = np.array(ln.interpolate(max(0, sp - 1.5)).coords[0]); p0, p1 = p1, p0
+    d = p1 - p0; d = d / max(np.hypot(*d), 1e-6); nl = np.array([-d[1], d[0]]); side = 1 if np.dot(np.array([sx, sy]) - p0, nl) > 0 else -1
+    for k in range(2 if rng.random() < .3 else 1):
+        kind = wpick(TROTRO); sp2 = sp - k * 9.0
+        if sp2 < 4: continue
+        q0 = np.array(ln.interpolate(sp2).coords[0]); c = q0 + nl * side * (r['w'] / 2 - 1.15)
+        a = float(np.arctan2(d[1], d[0])) + (np.pi if side > 0 else 0.0)
+        fp = footprint(c[0], c[1], a, kind)
+        if free(fp, own_road=j):
+            P_, zz_ = road_z[j]; sd_ = np.linspace(0, ln.length, len(P_)); add_car(kind, c[0], c[1], a, zc=float(np.interp(sp2, sd_, zz_)) + .04, pitch=0.0, fp=fp); n_stop += 1
+print(len(cars), 'cars (', n_stop, 'trotros at bus stops)')
+
 # ------------------------------------------------------------------ write meshes and export one glb per chunk
 def export_chunk(ch, name):
     objs = []
@@ -617,6 +728,22 @@ for k, (i, r) in enumerate(cand[:3]):
     ln = LineString(r['pts']); s0 = min(30.0, ln.length * .2); p0 = np.array(ln.interpolate(s0).coords[0]); p1 = np.array(ln.interpolate(s0 + 3).coords[0]); p2 = np.array(ln.interpolate(min(ln.length, s0 + 70)).coords[0])
     dv = (p1 - p0) / max(np.hypot(*(p1 - p0)), 1e-6); right = np.array([dv[1], -dv[0]]); cp = p0 + right * (r['w'] / 4)
     views.append(dict(name=f'road_{k}', pos=G(cp[0], cp[1], hat(*cp) + 1.7), look=G(p2[0], p2[1], hat(*p2) + 2.2)))
+# cars: one view on the densest cluster of parked cars, one on a trotro at a bus stop
+if cars:
+    cells = {}
+    for c in cars:
+        cx, cy = c[1], -c[3]
+        if np.hypot(cx, cy) < 380: cells.setdefault((int(cx // 30), int(cy // 30)), []).append(c)
+    if cells:
+        best = max(cells.values(), key=len); mx_ = float(np.mean([c[1] for c in best])); my_ = float(-np.mean([c[3] for c in best]))
+        dv_ = np.array([-mx_, -my_]); dv_ = dv_ / max(np.hypot(*dv_), 1)
+        cp_ = np.array([mx_, my_]) + dv_ * 17
+        views.append(dict(name='cars_lot', pos=G(cp_[0], cp_[1], hat(*cp_) + 1.75), look=G(mx_, my_, hat(mx_, my_) + .8)))
+    tr = [c for c in cars if c[0] in ('angkot', 'van_t1', 'alphard')]
+    if tr:
+        c = min(tr, key=lambda q: np.hypot(q[1], q[3])); tx, ty = c[1], -c[3]; a_ = c[4]
+        cp_ = np.array([tx - np.cos(a_) * 10 + np.sin(a_) * 3.5, ty - np.sin(a_) * 10 - np.cos(a_) * 3.5])
+        views.append(dict(name='trotro', pos=G(cp_[0], cp_[1], hat(*cp_) + 1.7), look=G(tx, ty, hat(tx, ty) + 1.0)))
 views += [dict(name='entrance', pos=G(0, -14, hat(0, -14) + 1.7), look=G(0, 40, hat(0, 40) + 4)), dict(name='campus_aerial', pos=G(-250, -250, 160), look=G(0, 60, 0))]
 # walkable lines for people (Godot coordinates, ground height + 6 cm), from the roads and footways near the middle of the map
 paths = []
@@ -625,7 +752,7 @@ for i, r in enumerate(roads):
     P, z = road_z[i]
     if len(P) < 4 or LineString(r['pts']).length < 25 or LineString(r['pts']).distance(Point(0, 0)) > 380: continue
     paths.append(dict(w=r['w'], hw=r['hw'], pts=[G(x, y, zz + .06) for (x, y), zz in zip(P, z)]))
-world = dict(origin=dict(lat=LAT0, lon=LON0), radius=R, chunk=CH, chunks=chunks, splat=dict(size=2 * R, px=SZ), trees=[[t['kind'], *G(t['x'], t['y'], t['z']), t['yaw'], t['s']] for t in trees], views=views, paths=paths,
+world = dict(origin=dict(lat=LAT0, lon=LON0), radius=R, chunk=CH, chunks=chunks, splat=dict(size=2 * R, px=SZ), trees=[[t['kind'], *G(t['x'], t['y'], t['z']), t['yaw'], t['s']] for t in trees], views=views, paths=paths, cars=cars,
              library=(G(bal['poly'].centroid.x, bal['poly'].centroid.y, hat(bal['poly'].centroid.x, bal['poly'].centroid.y)) if bal else None), attribution='Buildings, roads, land use: (c) OpenStreetMap contributors, ODbL. Terrain: SRTM via Mapzen/Tilezen.')
 json.dump(world, open(os.path.join(args.out, 'world.json'), 'w'))
 print('done', len(chunks), 'chunks')

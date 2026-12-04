@@ -40,3 +40,12 @@ The three.js game (`src/`) stays as the quick browser prototype. The photoreal v
 * The browser cannot run this renderer (Godot web export is limited to the Compatibility renderer), so the photoreal game is a download for Windows/Linux. The three.js game stays the browser version.
 * Test pictures are rendered without a GPU and without SDFGI (global illumination needs many frames to settle); on a real GPU, run with `--gi` for bounce light.
 * Content, not the engine, is the ceiling: buildings are generated from footprints (real hero buildings such as the Balme Library still need hand modelling or the user's photos/video), cars have no photoreal asset in the library yet.
+
+
+## Vehicles
+
+`godot/vehicles/*.glb` (committed, about 15 MB) are real, textured Sketchfab models (CC-BY, credits in `docs/VEHICLES_CREDITS.md`) from the private library
+(`richid-stack/Game-Asset`, releases `assets-vehicles`). `tools/blender/prep_vehicles.py --src <extracted zips>` scales each to its real length, puts the wheels on z = 0 and the
+nose towards +X, reduces the mesh, shrinks the pictures, merges the parts and exports. `tools/blender/vehicle_flips.json` lists the models whose source faced backwards.
+`build_world.py` writes `cars` into world.json (car-park bays, kerbside cars, trotros at the OSM bus stops, tuk-tuks and mopeds) and `world.gd place_cars()` draws them with MultiMesh
+(visible to 320 m) with box colliders. Corolla paint colours are made at run time by copying the body-paint surface. Test flags: `--nocars`, `--nopeople`.
