@@ -15,6 +15,7 @@ var max_avatars := 99
 var no_cover := false
 var no_cars := false
 var no_people := false
+var no_flora := false
 var no_shadow := false     # debugging: sun without shadows
 var use_gi := false        # SDFGI global illumination: nice on a real GPU, but it needs many frames to settle, so it is off for test pictures (--gi turns it on)
 var play_shots := false    # true: take the pictures and quit; false: let a person walk around
@@ -123,7 +124,7 @@ func place_trees() -> void:
 			for part in parts["%s|%s" % [k, lod]]:
 				var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = part.mesh; mm.instance_count = list.size()
 				for i in list.size():
-					var t: Array = list[i][1]; var sc: float = 9.5 * t[5] / height[k]
+					var t: Array = list[i][1]; var sc: float = (11.5 if k == "jacaranda_tree" else 8.5) * t[5] / height[k]
 					var b := Basis(Vector3.UP, t[4]).scaled(Vector3.ONE * sc)
 					mm.set_instance_transform(i, Transform3D(b, Vector3(t[1], t[2], t[3])) * part.xf)
 				var inst := MultiMeshInstance3D.new(); inst.multimesh = mm; inst.name = "trees_%s_%s" % [k, lod]
@@ -186,6 +187,42 @@ func place_cars() -> void:
 			var b2 := Basis(Vector3.UP, c[4]) * Basis(Vector3(0, 0, 1), c[5]); cs.transform = Transform3D(b2, Vector3(c[1], c[2], c[3]) + b2 * Vector3(0, sz.y * .5, 0)); body.add_child(cs)
 		count += list.size()
 	print("cars placed: ", count)
+
+## Palms, garden shrubs and wooden poles (godot/flora/*.glb, CC-BY, docs/FLORA_CREDITS.md). info.flora rows are [kind, x, y, z, yaw, scale]; MultiMesh in 150 m cells,
+## palms and poles are visible far, shrubs only up close.
+const FLORA_RANGE := {"palm_royal": 520.0, "palm_coconut": 520.0, "palm_fan": 260.0, "palm_date": 260.0, "pole_wood": 330.0}
+func place_flora() -> void:
+	if not info.has("flora"): return
+	var cache := {}
+	var groups := {}
+	for f in info.flora:
+		var k: String = f[0]
+		if not cache.has(k):
+			var arr: Array = []
+			var path := "res://flora/%s.glb" % k
+			if ResourceLoader.exists(path):
+				var root: Node3D = (load(path) as PackedScene).instantiate(); add_child(root)
+				for mi in root.find_children("*", "MeshInstance3D", true, false):
+					arr.append({"mesh": (mi as MeshInstance3D).mesh, "xf": root.global_transform.affine_inverse() * (mi as MeshInstance3D).global_transform})
+				root.queue_free()
+			cache[k] = arr
+		if (cache[k] as Array).is_empty(): continue
+		var gk := "%s|%d|%d" % [k, floori(f[1] / 150.0), floori(f[3] / 150.0)]
+		if not groups.has(gk): groups[gk] = []
+		groups[gk].append(f)
+	var count := 0
+	for gk in groups:
+		var list: Array = groups[gk]; var k: String = gk.split("|")[0]
+		for part in cache[k]:
+			var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = part.mesh; mm.instance_count = list.size()
+			for i in list.size():
+				var f: Array = list[i]
+				mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, f[4]).scaled(Vector3.ONE * f[5]), Vector3(f[1], f[2], f[3])) * part.xf)
+			var inst := MultiMeshInstance3D.new(); inst.multimesh = mm; inst.name = "flora_" + gk.replace("|", "_")
+			inst.visibility_range_end = FLORA_RANGE.get(k, 130.0)
+			add_child(inst)
+		count += list.size()
+	print("flora placed: ", count)
 
 ## Undergrowth: grass clumps, ferns and shrubs (Poly Haven scans, CC0) scattered round the feet of the trees, each with a short visibility range so the far field stays cheap.
 func place_cover() -> void:
@@ -281,12 +318,13 @@ func _ready() -> void:
 		elif a == "--nocover": no_cover = true
 		elif a == "--nocars": no_cars = true
 		elif a == "--nopeople": no_people = true
+		elif a == "--noflora": no_flora = true
 		elif a.begins_with("--maxavatars="): max_avatars = int(a.substr(13))
 		elif a.begins_with("--walk="): walk_secs = float(a.substr(7)); play_shots = false
 	info = JSON.parse_string(FileAccess.get_file_as_string(W + "world.json"))
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	sky_and_light(); if no_shadow: sun.shadow_enabled = false
-	make_materials(); load_chunks(); place_trees(); (place_cover() if not no_cover else null); (place_cars() if not no_cars else null); (place_people() if not no_people else null)
+	make_materials(); load_chunks(); place_trees(); (place_cover() if not no_cover else null); (place_cars() if not no_cars else null); (place_flora() if not no_flora else null); (place_people() if not no_people else null)
 	var views := {}
 	for v in info.views: views[v.name] = v
 	views["people"] = {}

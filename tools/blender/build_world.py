@@ -542,7 +542,7 @@ for gx_ in np.arange(-R + 5, R - 5, step):
         if rng.random() > .12 + .5 * gr * dens - pv or pv > .3: continue
         pt = Point(x, y)
         if otree is not None and len(otree.query(pt)) and any(obst[j].contains(pt) for j in otree.query(pt)): continue
-        trees.append(dict(x=round(x, 2), y=round(y, 2), z=round(float(hat(x, y)), 2), kind=rng.choice(['jacaranda_tree', 'island_tree_01', 'island_tree_02', 'island_tree_01']), yaw=round(rng.uniform(0, 6.283), 2), s=round(rng.uniform(.85, 1.4), 2)))
+        trees.append(dict(x=round(x, 2), y=round(y, 2), z=round(float(hat(x, y)), 2), kind=rng.choice(['jacaranda_tree'] * 6 + ['island_tree_01', 'island_tree_02']), yaw=round(rng.uniform(0, 6.283), 2), s=round(rng.uniform(.85, 1.4), 2)))
 print(len(trees), 'trees')
 
 # ------------------------------------------------------------------ cars: parking bays, kerbside cars, trotros at the bus stops, tuk-tuks and mopeds
@@ -654,6 +654,52 @@ for e in els:
             P_, zz_ = road_z[j]; sd_ = np.linspace(0, ln.length, len(P_)); add_car(kind, c[0], c[1], a, zc=float(np.interp(sp2, sd_, zz_)) + .04, pitch=0.0, fp=fp); n_stop += 1
 print(len(cars), 'cars (', n_stop, 'trotros at bus stops)')
 
+# ------------------------------------------------------------------ palms in front of the public buildings, shrub rows along their walls, wooden power poles on the main roads
+# real models (tools/blender/prep_flora.py); flora rows are [kind, x, y, z, yaw, scale], Godot coordinates
+PALMS = [('palm_royal', 45), ('palm_coconut', 20), ('palm_fan', 20), ('palm_date', 15)]
+BUSHES = [('bush_green_a', 30), ('bush_green_b', 25), ('bush_ixora', 25), ('bush_hibiscus', 12), ('elephant_ear', 8)]
+flora = []
+def off_road(x, y, m):
+    pt = Point(x, y)
+    return not any(roads[j]['w'] >= 1.2 and road_lines[j].distance(pt) < roads[j]['w'] / 2 + m for j in road_tree.query(pt.buffer(14))) if road_tree is not None else True
+def off_building(x, y, m):
+    pt = Point(x, y)
+    return not (btree_cars is not None and any(buildings[j]['poly'].buffer(m).contains(pt) for j in btree_cars.query(pt.buffer(m + 1))))
+def off_water(x, y):
+    pt = Point(x, y); return not any(wt['poly'].contains(pt) for wt in waters)
+for b in buildings:
+    if b.get('informal'): continue
+    ext = list(b['poly'].exterior.coords); pub = b['public']
+    segs = [(np.array(ext[i]), np.array(ext[i + 1])) for i in range(len(ext) - 1)]
+    segs = [(p0, p1) for p0, p1 in segs if np.hypot(*(p1 - p0)) >= 5]
+    if not segs: continue
+    if pub:                                                                         # palms stand in front of the public buildings
+        for _ in range(rng.choice([0, 1, 2, 2, 3, 3, 4])):
+            p0, p1 = segs[rng.randrange(len(segs))]; d = p1 - p0; L = np.hypot(*d); d = d / L; nrm = np.array([d[1], -d[0]])
+            c = p0 + d * rng.uniform(.15, .85) * L + nrm * rng.uniform(5, 10)
+            if off_road(c[0], c[1], 3.0) and off_building(c[0], c[1], 3.0) and off_water(c[0], c[1]):
+                kind = wpick(PALMS); flora.append([kind, *G(c[0], c[1], float(hat(*c))), round(rng.uniform(0, 6.283), 2), round(rng.uniform(.75, 1.15), 2)])
+    for p0, p1 in segs:                                                              # hedge rows of shrubs along the wall
+        if rng.random() > (.4 if pub else .22): continue
+        d = p1 - p0; L = np.hypot(*d); d = d / L; nrm = np.array([d[1], -d[0]]); k = wpick(BUSHES); u = 1.2
+        while u < L - 1.2:
+            c = p0 + d * u + nrm * 1.6
+            if off_road(c[0], c[1], 1.2) and off_building(c[0], c[1], 1.0) and off_water(c[0], c[1]):
+                flora.append([k if rng.random() < .8 else wpick(BUSHES), *G(c[0], c[1], float(hat(*c))), round(rng.uniform(0, 6.283), 2), round(rng.uniform(.8, 1.3), 2)])
+            u += rng.uniform(1.6, 2.3)
+n_bush = sum(1 for f in flora if f[0].startswith(('bush', 'elephant')))
+n_pole = 0
+for i, r in enumerate(roads):                                                        # poles along the main roads, one side each
+    if r['hw'] not in ('secondary', 'tertiary', 'primary', 'trunk', 'residential') or r['kind'] != 'asphalt' or r['w'] < 5: continue
+    ln = road_lines[i]; side = 1 if i % 2 else -1; s_ = rng.uniform(5, 25)
+    while s_ < ln.length - 5:
+        p0 = np.array(ln.interpolate(s_).coords[0]); p1 = np.array(ln.interpolate(s_ + 2).coords[0]); d = p1 - p0; d = d / max(np.hypot(*d), 1e-6)
+        c = p0 + np.array([-d[1], d[0]]) * side * (r['w'] / 2 + 2.6)
+        if rng.random() < (.7 if r['hw'] != 'residential' else .35) and off_road(c[0], c[1], 1.6) and off_building(c[0], c[1], 2.0) and off_water(c[0], c[1]):
+            flora.append(['pole_wood', *G(c[0], c[1], float(hat(*c))), round(float(np.arctan2(d[1], d[0])), 3), 1.0]); n_pole += 1
+        s_ += rng.uniform(38, 50)
+print(len(flora), 'flora (', n_bush, 'shrubs,', n_pole, 'poles )')
+
 # ------------------------------------------------------------------ write meshes and export one glb per chunk
 def export_chunk(ch, name):
     objs = []
@@ -744,6 +790,12 @@ if cars:
         c = min(tr, key=lambda q: np.hypot(q[1], q[3])); tx, ty = c[1], -c[3]; a_ = c[4]
         cp_ = np.array([tx - np.cos(a_) * 10 + np.sin(a_) * 3.5, ty - np.sin(a_) * 10 - np.cos(a_) * 3.5])
         views.append(dict(name='trotro', pos=G(cp_[0], cp_[1], hat(*cp_) + 1.7), look=G(tx, ty, hat(tx, ty) + 1.0)))
+# palms and shrubs: one view on the nearest palm, with the shrub rows round it
+pl = [f for f in flora if f[0].startswith('palm')]
+if pl:
+    f = min(pl, key=lambda q: np.hypot(q[1], q[3]) + (0 if q[0] == 'palm_royal' else 40)); px_, py_ = f[1], -f[3]
+    dv_ = np.array([-px_, -py_]); dv_ = dv_ / max(np.hypot(*dv_), 1); cp_ = np.array([px_, py_]) + dv_ * 17
+    views.append(dict(name='palms', pos=G(cp_[0], cp_[1], hat(*cp_) + 1.7), look=G(px_, py_, hat(px_, py_) + 6.0)))
 views += [dict(name='entrance', pos=G(0, -14, hat(0, -14) + 1.7), look=G(0, 40, hat(0, 40) + 4)), dict(name='campus_aerial', pos=G(-250, -250, 160), look=G(0, 60, 0))]
 # walkable lines for people (Godot coordinates, ground height + 6 cm), from the roads and footways near the middle of the map
 paths = []
@@ -752,7 +804,7 @@ for i, r in enumerate(roads):
     P, z = road_z[i]
     if len(P) < 4 or LineString(r['pts']).length < 25 or LineString(r['pts']).distance(Point(0, 0)) > 380: continue
     paths.append(dict(w=r['w'], hw=r['hw'], pts=[G(x, y, zz + .06) for (x, y), zz in zip(P, z)]))
-world = dict(origin=dict(lat=LAT0, lon=LON0), radius=R, chunk=CH, chunks=chunks, splat=dict(size=2 * R, px=SZ), trees=[[t['kind'], *G(t['x'], t['y'], t['z']), t['yaw'], t['s']] for t in trees], views=views, paths=paths, cars=cars,
+world = dict(origin=dict(lat=LAT0, lon=LON0), radius=R, chunk=CH, chunks=chunks, splat=dict(size=2 * R, px=SZ), trees=[[t['kind'], *G(t['x'], t['y'], t['z']), t['yaw'], t['s']] for t in trees], views=views, paths=paths, cars=cars, flora=flora,
              library=(G(bal['poly'].centroid.x, bal['poly'].centroid.y, hat(bal['poly'].centroid.x, bal['poly'].centroid.y)) if bal else None), attribution='Buildings, roads, land use: (c) OpenStreetMap contributors, ODbL. Terrain: SRTM via Mapzen/Tilezen.')
 json.dump(world, open(os.path.join(args.out, 'world.json'), 'w'))
 print('done', len(chunks), 'chunks')
