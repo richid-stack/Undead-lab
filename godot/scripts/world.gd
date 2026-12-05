@@ -15,6 +15,7 @@ var max_avatars := 99
 var no_cover := false
 var no_cars := false
 var no_people := false
+var low_trees := false      # test pictures only: leave out the close-up trees (the heaviest level of detail) so a small machine can draw the far ones
 var no_flora := false
 var no_shadow := false     # debugging: sun without shadows
 var use_gi := false        # SDFGI global illumination: nice on a real GPU, but it needs many frames to settle, so it is off for test pictures (--gi turns it on)
@@ -79,37 +80,49 @@ func load_chunks() -> void:
 			if String(m.name).begins_with("ground"): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 var leaf_shader: Shader
-func leafify(mi: MeshInstance3D) -> void:
+func leafify(mi: MeshInstance3D, lod: String = "hi") -> void:
 	var mesh := mi.mesh
 	if mesh == null: return
 	for s in mesh.get_surface_count():
 		var sm: Material = mesh.surface_get_material(s)
 		if sm is StandardMaterial3D and String(sm.resource_name).ends_with("leaves") and sm.albedo_texture != null:
 			var m := ShaderMaterial.new(); m.shader = leaf_shader; m.set_shader_parameter("albedo_tex", sm.albedo_texture)
+			m.set_shader_parameter("mip_bias", {"hi": 0.0, "lo": 1.0, "far": 2.0}.get(lod, 0.0))
+			m.set_shader_parameter("blob", {"hi": 0.0, "lo": 0.6, "far": 1.0}.get(lod, 0.0))
+			m.set_shader_parameter("cutoff", {"hi": 0.06, "lo": 0.035, "far": 0.018}.get(lod, 0.06))
 			if sm.roughness_texture != null: m.set_shader_parameter("orm_tex", sm.roughness_texture)
 			mesh.surface_set_material(s, m)
 
 ## Trees: the decimated Poly Haven scans from tools/blender/prep_trees.py, drawn with MultiMesh in 150 m cells and two levels of detail
+## Shade trees: real scanned trees (godot/trees/*.glb: Royal poinciana, Chinese banyan, see docs/TREES_CREDITS.md) and the Poly Haven jacaranda (built in CI into world/props).
+## Three levels of detail each: the scan (to 60 m), a thinned scan (to 175 m) and, beyond, an impostor made of renders of the same tree. Value = height in metres of a mature tree here.
+const TREE_H := {"poinciana_a": 7.2, "poinciana_b": 7.8, "poinciana_c": 7.5, "poinciana_red": 7.6, "banyan": 13.0, "jacaranda_tree": 11.5}
+func tree_path(k: String, lod: String) -> String:
+	for p in ["res://trees/%s_%s.glb" % [k, lod], W + "props/%s_%s.glb" % [k, lod]]:
+		if ResourceLoader.exists(p): return p
+	return ""
+
 func place_trees() -> void:
 	var avail: Array = []
-	for k in ["island_tree_01", "island_tree_02", "jacaranda_tree"]:
-		if ResourceLoader.exists(W + "props/%s_hi.glb" % k) and ResourceLoader.exists(W + "props/%s_lo.glb" % k) and ResourceLoader.exists(W + "props/%s_far.glb" % k): avail.append(k)
+	for k in TREE_H:
+		if tree_path(k, "hi") != "" and tree_path(k, "lo") != "" and tree_path(k, "far") != "": avail.append(k)
 	if avail.is_empty(): print("no tree props, skipping trees"); return
 	leaf_shader = load("res://shaders/leaf.gdshader")
 	var parts := {}      # "kind|lod" -> [{mesh, xf}]
 	var height := {}
+	var lods: Array = ["lo", "far"] if low_trees else ["hi", "lo", "far"]
 	for k in avail:
-		for lod in ["hi", "lo", "far"]:
-			var root: Node3D = (load(W + "props/%s_%s.glb" % [k, lod]) as PackedScene).instantiate(); add_child(root)
+		for lod in lods:
+			var root: Node3D = (load(tree_path(k, lod)) as PackedScene).instantiate(); add_child(root)
 			var arr: Array = []; var box := AABB(); var first := true
 			for mi in root.find_children("*", "MeshInstance3D", true, false):
-				leafify(mi as MeshInstance3D)
+				leafify(mi as MeshInstance3D, lod)
 				var xf: Transform3D = root.global_transform.affine_inverse() * (mi as MeshInstance3D).global_transform
 				arr.append({"mesh": (mi as MeshInstance3D).mesh, "xf": xf})
 				var bb: AABB = xf * (mi as MeshInstance3D).mesh.get_aabb()
 				box = bb if first else box.merge(bb); first = false
 			parts["%s|%s" % [k, lod]] = arr
-			if lod == "hi": height[k] = maxf(box.size.y, .1)
+			if lod == lods[0]: height[k] = maxf(box.size.y, .1)
 			root.queue_free()
 	var groups := {}
 	for t in info.trees:
@@ -120,17 +133,19 @@ func place_trees() -> void:
 	var count := 0
 	for key in groups:
 		var list: Array = groups[key]; var k: String = list[0][0]
-		for lod in ["hi", "lo", "far"]:
+		for lod in lods:
 			for part in parts["%s|%s" % [k, lod]]:
 				var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = part.mesh; mm.instance_count = list.size()
 				for i in list.size():
-					var t: Array = list[i][1]; var sc: float = (11.5 if k == "jacaranda_tree" else 8.5) * t[5] / height[k]
+					var t: Array = list[i][1]; var sc: float = TREE_H[k] * t[5] / height[k]
 					var b := Basis(Vector3.UP, t[4]).scaled(Vector3.ONE * sc)
 					mm.set_instance_transform(i, Transform3D(b, Vector3(t[1], t[2], t[3])) * part.xf)
 				var inst := MultiMeshInstance3D.new(); inst.multimesh = mm; inst.name = "trees_%s_%s" % [k, lod]
-				if lod == "hi": inst.visibility_range_end = 55.0
-				elif lod == "lo": inst.visibility_range_begin = 50.0; inst.visibility_range_end = 260.0
-				else: inst.visibility_range_begin = 250.0; inst.visibility_range_end = 1400.0
+				if lod == "hi": inst.visibility_range_end = 60.0
+				elif lod == "lo": inst.visibility_range_begin = 0.0 if low_trees else 55.0; inst.visibility_range_end = 175.0
+				else:
+					inst.visibility_range_begin = 165.0; inst.visibility_range_end = 1400.0
+					inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				add_child(inst)
 		count += list.size()
 	print("trees placed: ", count)
@@ -318,6 +333,7 @@ func _ready() -> void:
 		elif a == "--nocover": no_cover = true
 		elif a == "--nocars": no_cars = true
 		elif a == "--nopeople": no_people = true
+		elif a == "--lowtrees": low_trees = true
 		elif a == "--noflora": no_flora = true
 		elif a.begins_with("--maxavatars="): max_avatars = int(a.substr(13))
 		elif a.begins_with("--walk="): walk_secs = float(a.substr(7)); play_shots = false

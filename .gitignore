@@ -11,3 +11,6 @@ godot/*.import
 build/
 tools/__pycache__/
 godot/world/
+godot/trees/*.import
+godot/trees/*_Image_*.png
+godot/trees/*_impostor.png

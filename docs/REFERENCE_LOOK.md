@@ -33,7 +33,7 @@ Sources: the 17 campus photos (aerials, Balme Library and its tower, the entranc
 | White/cream walls | **Done** (palette); red wall base band: next |
 | Window screens, arches, verandas | Missing |
 | Interlocking paver paths, drains, kerbs | Partly (pave material exists, drains missing) |
-| Palms, bigger rain trees | Missing (needs palm model and a wider-crowned tree) |
+| Palms, bigger rain trees | **Done**: real scanned palms and shrubs (docs/FLORA_CREDITS.md) and wide-crowned scanned shade trees (Royal poinciana x4 incl. one in red bloom, Chinese banyan; docs/TREES_CREDITS.md; scan up close, thinned scan mid-range, impostor rendered from the real tree far away). Missing: a true rain tree (Samanea) and mango/neem scans (none of good quality found on Sketchfab) |
 | Lamp posts, signs, bollards, bins | Missing |
 | Parked cars, trotros, motorbikes, tuk-tuks | Done: 16 real textured CC-BY models from the private library (Corolla in 5 paints, Hilux-type pickups, Fortuner, Innova, Civic, trotro vans, mopeds ...), placed in car parks, along kerbs and at bus stops. Credits: docs/VEHICLES_CREDITS.md. Missing: moving traffic, Kia/Sportage-type SUVs, Ghana number plates (the T1 van still wears a German plate) |
 | Balme Library + tower hand-modelled | Missing |

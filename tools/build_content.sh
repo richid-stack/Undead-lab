@@ -6,4 +6,4 @@ cd "$(dirname "$0")/.."
 python3 tools/fetch_assets.py
 python3 -I tools/skintone.py godot/assets/rocketbox-avatars
 python3 tools/blender/build_world.py --out godot/world --radius "${RADIUS:-600}"
-python3 tools/blender/prep_trees.py island_tree_01 island_tree_02 jacaranda_tree
+python3 tools/blender/prep_trees.py jacaranda_tree      # the scanned shade trees (poinciana, banyan ...) are made once by tools/blender/prep_trees2.py and committed in godot/trees

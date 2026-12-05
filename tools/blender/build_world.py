@@ -35,6 +35,8 @@ ap.add_argument('--seed', type=int, default=7)
 args = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 os.makedirs(args.out, exist_ok=True)
 rng = random.Random(args.seed)
+# which scanned tree a campus tree is (see godot/scripts/world.gd TREE_H; kinds that have no files are replaced by another at run time)
+TREE_MIX = ['poinciana_a'] * 5 + ['poinciana_b'] * 5 + ['poinciana_c'] * 5 + ['poinciana_red'] * 1 + ['banyan'] * 1 + ['jacaranda_tree'] * 3
 R, CH = args.radius, args.chunk
 
 # ------------------------------------------------------------------ data + projection
@@ -542,7 +544,7 @@ for gx_ in np.arange(-R + 5, R - 5, step):
         if rng.random() > .12 + .5 * gr * dens - pv or pv > .3: continue
         pt = Point(x, y)
         if otree is not None and len(otree.query(pt)) and any(obst[j].contains(pt) for j in otree.query(pt)): continue
-        trees.append(dict(x=round(x, 2), y=round(y, 2), z=round(float(hat(x, y)), 2), kind=rng.choice(['jacaranda_tree'] * 6 + ['island_tree_01', 'island_tree_02']), yaw=round(rng.uniform(0, 6.283), 2), s=round(rng.uniform(.85, 1.4), 2)))
+        trees.append(dict(x=round(x, 2), y=round(y, 2), z=round(float(hat(x, y)), 2), kind=rng.choice(TREE_MIX), yaw=round(rng.uniform(0, 6.283), 2), s=round(rng.uniform(.85, 1.4), 2)))
 print(len(trees), 'trees')
 
 # ------------------------------------------------------------------ cars: parking bays, kerbside cars, trotros at the bus stops, tuk-tuks and mopeds

@@ -18,10 +18,11 @@ from scipy.sparse.csgraph import connected_components
 ap = argparse.ArgumentParser()
 ap.add_argument('--src', default='godot/assets/polyhaven-models')
 ap.add_argument('--out', default='godot/world/props')
+ap.add_argument('--lods', default='hi,lo,far', help='which levels of detail to build (a small machine can do one per run)')
 ap.add_argument('names', nargs='+')
 args = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 os.makedirs(args.out, exist_ok=True)
-LOD = {'hi': dict(quads=45000, cap=1.6, branch=30000), 'lo': dict(quads=9000, cap=2.6, branch=4000), 'far': dict(quads=2500, cap=4.2, branch=1500)}
+LOD = {'hi': dict(quads=45000, cap=1.6, branch=30000), 'lo': dict(quads=22000, cap=3.4, branch=4000, solid=4), 'far': dict(quads=5500, cap=5.0, branch=1500, solid=3)}
 
 def corner_normals(me):
     n = np.empty(len(me.loops) * 3, np.float32)
@@ -67,6 +68,25 @@ def leaf_quads(ob, quads, cap, seed=3):
     except Exception as ex: print('custom normals skipped:', ex)
     old = ob.data; ob.data = new; bpy.data.meshes.remove(old)
     print(f'  leaves: {nc} scanned leaves -> {len(faces)} quads ({len(faces) * 2} triangles), x{sc:.2f}')
+    cnt = np.maximum(np.bincount(lab, minlength=nc), 1)
+    return np.c_[[np.bincount(lab, co[:, i], minlength=nc) / cnt for i in range(3)]].T          # where every scanned leaf sits: the crown's real shape
+
+def solidify(mat, rad):
+    # a scanned compound leaf is a thin feather with gaps between its leaflets; seen from 60 m or more the gaps cut the crown to a skeleton.
+    # Close the gaps in the colour picture (and fill them with the colour of the nearest leaflet) so each far-away leaf is one soft solid shape.
+    from scipy import ndimage as ndi
+    for n in mat.node_tree.nodes:
+        if n.type != 'TEX_IMAGE' or n.image is None or 'diff' not in n.image.name.lower(): continue
+        im = n.image; w, h = im.size; px = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(px); a = px.reshape(h, w, 4)
+        lit = a[..., :3].max(-1) > 0.04
+        disk = ndi.iterate_structure(ndi.generate_binary_structure(2, 1), rad)
+        solid = ndi.binary_fill_holes(ndi.binary_closing(lit, structure=disk))
+        idx = ndi.distance_transform_edt(~lit, return_distances=False, return_indices=True)
+        new = a.copy(); fill = solid & ~lit
+        new[fill, :3] = a[..., :3][idx[0], idx[1]][fill] * 0.85
+        new[~solid, :3] = 0
+        im.pixels.foreach_set(new.ravel()); im.update()
+        print(f'  solidified {im.name}: leaf pixels {lit.mean():.2f} -> {solid.mean():.2f}')
 
 def decimate(ob, target):
     me = ob.data; me.calc_loop_triangles(); nt = len(me.loop_triangles)
@@ -80,6 +100,7 @@ except Exception: pass
 for name in args.names:
     src = os.path.join(args.src, name, 'gltf', f'{name}_2k.gltf')
     for tag, p in LOD.items():
+        if tag not in args.lods.split(','): continue
         bpy.ops.wm.read_factory_settings(use_empty=True)
         try: bpy.ops.preferences.addon_enable(module='io_scene_gltf2')
         except Exception: pass
@@ -103,6 +124,10 @@ for name in args.names:
         px = {'hi': 2048, 'lo': 1024, 'far': 512}[tag]               # distant versions do not need the 2K photo textures
         for img in bpy.data.images:
             if img.size[0] > px and img.size[1] > px: img.scale(px, px)
+        if p.get('solid'):
+            for ob in bpy.context.scene.objects:
+                for m_ in (ob.data.materials if ob.type == 'MESH' else []):
+                    if m_ is not None and m_.name.endswith('leaves') and not m_.get('solidified'): m_['solidified'] = 1; solidify(m_, p['solid'])
         out = os.path.join(args.out, f'{name}_{tag}.glb')
         bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_image_format='JPEG', export_jpeg_quality=88, export_materials='EXPORT', export_yup=True)
         print('wrote', out, os.path.getsize(out) // 1024, 'KB')
