@@ -19,6 +19,8 @@ from collections import defaultdict
 import numpy as np
 from scipy.spatial import Delaunay
 import shapely, shapely.prepared
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import balme
 from shapely.geometry import LineString, Point, Polygon
 from shapely.strtree import STRtree
 import bpy
@@ -32,6 +34,7 @@ ap.add_argument('--radius', type=float, default=600)
 ap.add_argument('--chunk', type=float, default=300)
 ap.add_argument('--cell', type=float, default=4, help='ground mesh spacing, metres')
 ap.add_argument('--seed', type=int, default=7)
+ap.add_argument('--keep', default='', help='x,y,r (metres from the origin): write only the chunks and props within r of that point, for fast local pictures of one place')
 args = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 os.makedirs(args.out, exist_ok=True)
 rng = random.Random(args.seed)
@@ -179,12 +182,14 @@ print(f'{len(roads)} roads, {len(buildings)} buildings, {len(walls)} walls, {len
 
 # ------------------------------------------------------------------ shape the ground: building pads first, then roads
 for b in buildings:
+    if b['name'] == 'The Balme Library' and balme.applies(b['poly']): b.update(balme=True, tint=(.98, .97, .94), lv=2, htag=None, public=True)       # hand-built roofs, tower and porch (tools/blender/balme.py)
     poly = b['poly']; c0, c1, r0, r1 = window(*poly.bounds)
     xs, ys = GX[r0:r1, c0:c1], GY[r0:r1, c0:c1]; m = shapely.contains_xy(poly.buffer(1.5), xs, ys)
     vals = H[r0:r1, c0:c1][m]
     b['pad'] = float(np.median(vals)) if vals.size else float(hat(*poly.centroid.coords[0])) + .0
     b['pad'] = round(b['pad'] + .12, 2)
     level(poly.buffer(1.0), b['pad'] - .12, 5)
+    if b.get('balme'): level(shapely.geometry.box(balme.XC - 30, 94, balme.XC + 30, balme.FRONT), b['pad'] - .62, 9)       # the paved forecourt, half a metre below the entrance floor
 road_z = {}
 order = sorted(range(len(roads)), key=lambda i: roads[i]['w'])   # wide roads last so they win at junctions
 for i in order:
@@ -415,7 +420,7 @@ def build_building(b):
     H = floors * FH if not b['htag'] else b['htag']
     if b['informal']: floors, H = 1, 2.7; style = 'house'
     # older low halls have a red-painted band along the foot of the wall (reference photos); bo = 100 marks it for the plaster shader (vertex alpha = metres above the pad, +100 when banded)
-    band = (not b['informal']) and floors <= 3 and random.Random(b['id'] + 99).random() < .5; bo = 100 if band else 0
+    band = (not b['informal']) and floors <= 3 and random.Random(b['id'] + 99).random() < .5 and not b.get('balme'); bo = 100 if band else 0
     # the wall starts below the pad so it never floats over a slope
     zb = pad - .6
     ground = min(hat(x, y) for x, y in pts + [(cx, cy)])
@@ -461,6 +466,12 @@ def build_building(b):
         for sg in (-1, 1):
             mw.tri(Q(sg * hl, -hw, top), Q(sg * hl, hw, top), Q(sg * hl, 0, top + hw * slope), col, (a[0] * sg, a[1] * sg, 0))
         mw.poly([tuple(p) for p in pts], top - .05, True, col)            # ceiling cap so no sky shows through
+    elif b.get('balme'):
+        mw.poly(poly, top - .05, True, col)                                # flat ceiling under the roofs, so no sky shows through
+        balme.build(K, b, pad, top, rng)
+        slab = shapely.geometry.box(balme.XC - 30, 94, balme.XC + 30, balme.FRONT); K('pave').poly(slab, pad - .5, True)
+        for (a0, a1, n_) in (((balme.XC - 30, 94), (balme.XC + 30, 94), (0, -1)), ((balme.XC - 30, 94), (balme.XC - 30, balme.FRONT), (-1, 0)), ((balme.XC + 30, 94), (balme.XC + 30, balme.FRONT), (1, 0))):
+            mc.quad((a0[0], a0[1], pad - .75), (a1[0], a1[1], pad - .75), (a1[0], a1[1], pad - .45), (a0[0], a0[1], pad - .45), (.82, .8, .76), (n_[0], n_[1], 0))     # kerb
     elif (not b['informal']) and (floors <= 3 or (floors <= 5 and random.Random(b['id']).random() < .55)) and hip_roof(b, K, top, random.Random(b['id'] * 7 + 1)):
         pass                                                              # clay-tile hip roof, the Legon look (see the reference photos)
     else:
@@ -532,6 +543,7 @@ img = img.filter(ImageFilter.GaussianBlur(2)); img.save(os.path.join(args.out, '
 
 # ------------------------------------------------------------------ trees: a jittered grid, thinned by the lawn weights, kept off buildings and roads
 obst = [b['poly'].buffer(3.5) for b in buildings] + [ln.buffer(r['w'] / 2 + 2.2) for ln, r in zip(road_lines, roads) if r['w'] >= 1.2]
+if any(b.get('balme') for b in buildings): obst.append(shapely.geometry.box(balme.XC - 48, 60, balme.XC + 48, balme.FRONT + 2))        # no trees on the library's forecourt and the open lawn in front of it
 otree = STRtree(obst) if obst else None
 trees = []; sp_arr = np.asarray(img)
 step = 11.0
@@ -765,7 +777,12 @@ except Exception: pass
 MATS.clear()
 chunks = []
 keys = sorted({c_ for (c_, m) in bank} | {c_ for (c_, *_r) in ground_meshes}) + ['apron']
+KEEP = [float(v) for v in args.keep.split(',')] if args.keep else None
+def near_keep(x0, y0, x1, y1):                 # does the square touch the --keep circle?
+    if not KEEP: return True
+    dx = max(x0 - KEEP[0], 0, KEEP[0] - x1); dy = max(y0 - KEEP[1], 0, KEEP[1] - y1); return math.hypot(dx, dy) <= KEEP[2]
 for ch in keys:
+    if KEEP and (ch == 'apron' or not near_keep(ch[0] * CH, ch[1] * CH, (ch[0] + 1) * CH, (ch[1] + 1) * CH)): continue
     name = 'apron' if ch == 'apron' else f"{'n' if ch[0] < 0 else 'p'}{abs(ch[0])}_{'n' if ch[1] < 0 else 'p'}{abs(ch[1])}"
     f = export_chunk(ch, name)
     if f: chunks.append(f); print('exported', f, os.path.getsize(os.path.join(args.out, f)) // 1024, 'KB')
@@ -777,7 +794,13 @@ def find(name):
         if name.lower() in b['name'].lower(): return b
 bal = find('The Balme Library') or find('Balme Library')
 views = []
-if bal:
+if bal and bal.get('balme'):
+    X_, F_ = balme.XC, balme.FRONT; pd_ = bal['pad']
+    views += [dict(name='library_front', pos=G(X_ + 6, F_ - 42, hat(X_ + 6, F_ - 42) + 1.7), look=G(X_, F_, pd_ + 10)),
+              dict(name='library_aerial', pos=G(X_ + 70, F_ - 120, hat(X_ + 70, F_ - 120) + 60), look=G(X_, 150, pd_ + 4)),
+              dict(name='library_corner', pos=G(X_ - 36, F_ - 21, hat(X_ - 36, F_ - 21) + 1.7), look=G(X_ + 4, F_ + 2, pd_ + 8)),
+              dict(name='library_tower', pos=G(X_ + 10, F_ - 38, hat(X_ + 10, F_ - 38) + 1.7), look=G(X_, 125, pd_ + 19))]
+elif bal:
     c = bal['poly'].centroid; dirv = np.array([-c.x, -c.y]); dirv = dirv / max(np.hypot(*dirv), 1)
     step = 20.0
     while step < 160 and bal['poly'].distance(Point(c.x + dirv[0] * step, c.y + dirv[1] * step)) < 24: step += 4
@@ -832,6 +855,9 @@ for i, r in enumerate(roads):
     P, z = road_z[i]
     if len(P) < 4 or LineString(r['pts']).length < 25 or LineString(r['pts']).distance(Point(0, 0)) > 380: continue
     paths.append(dict(w=r['w'], hw=r['hw'], pts=[G(x, y, zz + .06) for (x, y), zz in zip(P, z)]))
+if KEEP:                                       # test pictures of one place: only the props near it (Godot rows are x, up, -north)
+    _n = lambda r, i=1: math.hypot(r[i] - KEEP[0], -r[i + 2] - KEEP[1]) <= KEEP[2] + 150
+    trees = [t for t in trees if math.hypot(t['x'] - KEEP[0], t['y'] - KEEP[1]) <= KEEP[2] + 150]; ftrees = []; cars = [c_ for c_ in cars if _n(c_)]; flora = [f_ for f_ in flora if _n(f_)]
 world = dict(origin=dict(lat=LAT0, lon=LON0), radius=R, chunk=CH, chunks=chunks, splat=dict(size=2 * R, px=SZ), trees=[[t['kind'], *G(t['x'], t['y'], t['z']), t['yaw'], t['s']] for t in trees], ftrees=ftrees, views=views, paths=paths, cars=cars, flora=flora,
              library=(G(bal['poly'].centroid.x, bal['poly'].centroid.y, hat(bal['poly'].centroid.x, bal['poly'].centroid.y)) if bal else None), attribution='Buildings, roads, land use: (c) OpenStreetMap contributors, ODbL. Terrain: SRTM via Mapzen/Tilezen.')
 json.dump(world, open(os.path.join(args.out, 'world.json'), 'w'))

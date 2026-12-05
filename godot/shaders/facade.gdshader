@@ -57,7 +57,7 @@ void fragment() {
 		vec3 red = vec3(0.34, 0.05, 0.035) * (0.8 + 0.4 * vnoise(wpos.xz * 11.0 + wpos.y * 9.0)) * (1.0 - 0.35 * splash);
 		col = mix(col, red, paint);
 	}
-	col *= 1.1;                                                          // whitewash reads brighter than the raw scan
+	col *= 1.45;                                                         // whitewash reads much brighter than the grey ambientCG scan (the reference photos show white and cream, not concrete grey)
 	ALBEDO = clamp(col, 0.0, 1.0);
 	ROUGHNESS = clamp(rg * 0.8 + 0.25 + splash * 0.2, 0.0, 1.0);
 	// triplanar normal map without mesh tangents: each projection perturbs the normal in its own plane
