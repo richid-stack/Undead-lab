@@ -138,8 +138,9 @@ def export(name, objs):
 
 
 def impostor(name, objs, H):
-    """render the tree flat-lit (plain colour, no shading) from three directions 60 degrees apart, a little above the horizon, and stand three cards on
-    those pictures, each facing the direction it was taken from; seen from the ground or from the air it is the real tree's crown, not a stand-in shape"""
+    """render the tree flat-lit (plain colour, no shading) from three directions 60 degrees apart, a little above the horizon, and once from straight above;
+    three upright cards and one flat card carry those pictures, so from the ground the crown is the real tree's and from the air the top of the real crown is
+    what shows (three upright cards alone look like a dark six-armed star from above)"""
     sc = bpy.context.scene
     allv = np.array([(o.matrix_world @ v.co)[:] for o in objs for v in o.data.vertices], np.float32)
     mn, mx = allv.min(0), allv.max(0); ctr = Vector(((mn + mx) / 2).tolist())
@@ -169,7 +170,7 @@ def impostor(name, objs, H):
     cards = []
     from PIL import Image
     from scipy import ndimage as ndi
-    atlas = Image.new('RGBA', (R * 3, R), (0, 0, 0, 0))
+    atlas = Image.new('RGBA', (R * 4, R), (0, 0, 0, 0))
     for i, az in enumerate((0, 60, 120)):
         a_ = math.radians(az)
         pos = ctr + Vector((math.sin(a_) * math.cos(EL), -math.cos(a_) * math.cos(EL), math.sin(EL))) * dist
@@ -184,7 +185,7 @@ def impostor(name, objs, H):
         am = np.array(Image.open(sc.render.filepath).convert('RGBA')).astype(np.float32) / 255.0
         alpha = am[..., 3]; rgb = am[..., :3]
         rgb = np.where(alpha[..., None] > 0.01, rgb / np.maximum(alpha[..., None], 0.01), 0)         # un-premultiply
-        rgb = rgb * np.linspace(1.0, 0.55, R)[:, None, None] * 0.82        # a crown is shadier toward its underside; flat colour is also brighter than the lit scan
+        rgb = rgb * np.linspace(1.0, 0.7, R)[:, None, None] * 0.85         # a crown is shadier toward its underside; flat colour is also brighter than the lit scan
         solid = alpha > 0.5
         idx = ndi.distance_transform_edt(~solid, return_distances=False, return_indices=True)
         rgb = rgb[idx[0], idx[1]]                                           # colour bled under the clear pixels, so no light fringe appears
@@ -193,6 +194,23 @@ def impostor(name, objs, H):
         # the card: the part of the picture the tree really fills
         tv0 = (v0 - (cv - ext / 2)) / ext; tv1 = (v1 - (cv - ext / 2)) / ext; tu0 = (u0 - (cu - ext / 2)) / ext; tu1 = (u1 - (cu - ext / 2)) / ext
         cards.append((ctr + ux * u0 + vy * v0, ctr + ux * u1 + vy * v0, ctr + ux * u1 + vy * v1, ctr + ux * u0 + vy * v1, i, tu0, tu1, tv0, tv1))
+    # the top view: camera straight down, picture axes = world x (right) and world y (up); a flat card at the height where most of the crown's leaves are
+    zc = float(np.percentile(allv[:, 2], 70))
+    cx_, cy_ = float((mn[0] + mx[0]) / 2), float((mn[1] + mx[1]) / 2); ext = float(max(mx[0] - mn[0], mx[1] - mn[1])) * 1.04
+    co.location = (cx_, cy_, float(mx[2]) + dist); co.rotation_euler = (0, 0, 0); cam.ortho_scale = ext
+    sc.render.filepath = os.path.join(args.tmp, f'{name}_top.png'); bpy.ops.render.render(write_still=True)
+    am = np.array(Image.open(sc.render.filepath).convert('RGBA')).astype(np.float32) / 255.0
+    alpha = am[..., 3]; rgb = am[..., :3]
+    rgb = np.where(alpha[..., None] > 0.01, rgb / np.maximum(alpha[..., None], 0.01), 0) * 0.85
+    solid = alpha > 0.5
+    idx = ndi.distance_transform_edt(~solid, return_distances=False, return_indices=True)
+    rgb = rgb[idx[0], idx[1]]
+    atlas.paste(Image.fromarray((np.dstack([np.clip(rgb, 0, 1), (alpha > 0.5).astype(np.float32)]) * 255).astype(np.uint8), 'RGBA'), (3 * R, 0))
+    x0, x1, y0, y1 = cx_ - ext / 2, cx_ + ext / 2, cy_ - ext / 2, cy_ + ext / 2
+    # trim the flat card to the crown's own footprint
+    ys_, xs_ = np.where(alpha > 0.5)
+    fx0, fx1 = xs_.min() / R, (xs_.max() + 1) / R; fy0, fy1 = 1 - (ys_.max() + 1) / R, 1 - ys_.min() / R
+    flat = ((x0 + fx0 * ext, y0 + fy0 * ext, zc), (x0 + fx1 * ext, y0 + fy0 * ext, zc), (x0 + fx1 * ext, y0 + fy1 * ext, zc), (x0 + fx0 * ext, y0 + fy1 * ext, zc), 3, fx0, fx1, fy0, fy1)
     ap_ = os.path.join(args.tmp, f'{name}_impostor.png'); atlas.save(ap_)
     for o in list(sc.objects): bpy.data.objects.remove(o, do_unlink=True)
     img = bpy.data.images.load(ap_); img.pack()
@@ -205,9 +223,9 @@ def impostor(name, objs, H):
     m.blend_method = 'CLIP'; m.alpha_threshold = 0.5; m.use_backface_culling = False
     if hasattr(m, 'shadow_method'): m.shadow_method = 'CLIP'
     me = bpy.data.meshes.new(name + '_far'); bm = bmesh.new(); uv = bm.loops.layers.uv.new('UVMap')
-    for p0, p1, p2, p3, tile, tu0, tu1, tv0, tv1 in cards:
+    for p0, p1, p2, p3, tile, tu0, tu1, tv0, tv1 in cards + [(Vector(flat[0]), Vector(flat[1]), Vector(flat[2]), Vector(flat[3]), 3, fx0, fx1, fy0, fy1)]:
         f = bm.faces.new([bm.verts.new(p[:]) for p in (p0, p1, p2, p3)])
-        for l, (u, v) in zip(f.loops, ((tu0, tv0), (tu1, tv0), (tu1, tv1), (tu0, tv1))): l[uv].uv = ((tile + u) / 3.0, v)
+        for l, (u, v) in zip(f.loops, ((tu0, tv0), (tu1, tv0), (tu1, tv1), (tu0, tv1))): l[uv].uv = ((tile + u) / 4.0, v)
     bm.to_mesh(me); bm.free(); me.materials.append(m)
     ob = bpy.data.objects.new(name + '_far', me); sc.collection.objects.link(ob)
     return ob

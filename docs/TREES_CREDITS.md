@@ -9,5 +9,5 @@ The shade trees of the Legon scene are real 3D scans from Sketchfab, kept in the
 - "Realistic HD Royal poinciana (7/40)" by PlantCatalog, cc-by (the one in red bloom): https://sketchfab.com/3d-models/none-95d184371e884357a91b11286393ed75
 - "Chinese Banyan (Ficus Microcarpa)" by Valery.Li, cc-by: https://sketchfab.com/3d-models/none-2a0dbcdf8f5d48f5ad79987c7a8170ce
 
-Changes made: scaled, stood on the ground, trunk and twigs reduced, leaf cards thinned for the middle level, and for the far level replaced by three pictures rendered from the model.
-The Poly Haven jacaranda (CC0) is still built in CI (`tools/blender/prep_trees.py`).
+Changes made: scaled, stood on the ground, trunk and twigs reduced, leaf cards thinned for the middle level, and for the far level replaced by four pictures rendered from the model (three from the side, one from straight above, so a crown seen from the air is the real crown).
+The Poly Haven jacaranda is no longer used (its far level read as dark balls); `tools/blender/prep_trees.py` stays in the repo for reference.

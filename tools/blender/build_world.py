@@ -36,7 +36,7 @@ args = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv els
 os.makedirs(args.out, exist_ok=True)
 rng = random.Random(args.seed)
 # which scanned tree a campus tree is (see godot/scripts/world.gd TREE_H; kinds that have no files are replaced by another at run time)
-TREE_MIX = ['poinciana_a'] * 5 + ['poinciana_b'] * 5 + ['poinciana_c'] * 5 + ['poinciana_red'] * 1 + ['banyan'] * 1 + ['jacaranda_tree'] * 3
+TREE_MIX = ['poinciana_a'] * 10 + ['poinciana_b'] * 10 + ['poinciana_c'] * 10 + ['poinciana_red'] * 2 + ['banyan'] * 1       # all real scans (docs/TREES_CREDITS.md); the Poly Haven jacaranda was dropped, its far level read as dark balls
 R, CH = args.radius, args.chunk
 
 # ------------------------------------------------------------------ data + projection
@@ -547,6 +547,22 @@ for gx_ in np.arange(-R + 5, R - 5, step):
         trees.append(dict(x=round(x, 2), y=round(y, 2), z=round(float(hat(x, y)), 2), kind=rng.choice(TREE_MIX), yaw=round(rng.uniform(0, 6.283), 2), s=round(rng.uniform(.85, 1.4), 2)))
 print(len(trees), 'trees')
 
+# far-field trees on the apron (R .. R + 1.5 km): only the impostor level is ever drawn for them (godot world.gd, info.ftrees). Own random stream, so nothing
+# placed later changes. The real surroundings of the campus are wooded suburbs, so the density follows slow noise: dense woods, thinner lawns and roofs between.
+frng = np.random.default_rng(77); ph = frng.uniform(0, 6.28, 4)
+ftrees = []
+FAR_EXT = R + 1500
+for gx_ in np.arange(-FAR_EXT, FAR_EXT, 34.0):
+    for gy_ in np.arange(-FAR_EXT, FAR_EXT, 34.0):
+        x, y = gx_ + frng.uniform(-15, 15), gy_ + frng.uniform(-15, 15)
+        if max(abs(x), abs(y)) < R + 12 or max(abs(x), abs(y)) > FAR_EXT: continue
+        nz = .5 + .25 * np.sin(x / 310 + ph[0]) * np.cos(y / 270 + ph[1]) + .25 * np.sin((x + y) / 190 + ph[2])
+        if frng.random() > .22 + .6 * nz: continue
+        ftrees.append((TREE_MIX[int(frng.integers(len(TREE_MIX)))], x, y, round(frng.uniform(0, 6.283), 2), round(frng.uniform(2.0, 3.2), 2)))
+fz = srtm(np.array([t[1] for t in ftrees]), np.array([t[2] for t in ftrees])) - ref if ftrees else []
+ftrees = [[t[0], round(float(t[1]), 1), round(float(z), 1), round(float(-t[2]), 1), t[3], t[4]] for t, z in zip(ftrees, fz)]      # Godot coordinates (x, up, -north)
+print(len(ftrees), 'far trees')
+
 # ------------------------------------------------------------------ cars: parking bays, kerbside cars, trotros at the bus stops, tuk-tuks and mopeds
 # real car models (tools/blender/prep_vehicles.py); the cars list is [kind, x, y, z, yaw, pitch, roll, paint], Godot coordinates
 import shapely.affinity
@@ -806,7 +822,7 @@ for i, r in enumerate(roads):
     P, z = road_z[i]
     if len(P) < 4 or LineString(r['pts']).length < 25 or LineString(r['pts']).distance(Point(0, 0)) > 380: continue
     paths.append(dict(w=r['w'], hw=r['hw'], pts=[G(x, y, zz + .06) for (x, y), zz in zip(P, z)]))
-world = dict(origin=dict(lat=LAT0, lon=LON0), radius=R, chunk=CH, chunks=chunks, splat=dict(size=2 * R, px=SZ), trees=[[t['kind'], *G(t['x'], t['y'], t['z']), t['yaw'], t['s']] for t in trees], views=views, paths=paths, cars=cars, flora=flora,
+world = dict(origin=dict(lat=LAT0, lon=LON0), radius=R, chunk=CH, chunks=chunks, splat=dict(size=2 * R, px=SZ), trees=[[t['kind'], *G(t['x'], t['y'], t['z']), t['yaw'], t['s']] for t in trees], ftrees=ftrees, views=views, paths=paths, cars=cars, flora=flora,
              library=(G(bal['poly'].centroid.x, bal['poly'].centroid.y, hat(bal['poly'].centroid.x, bal['poly'].centroid.y)) if bal else None), attribution='Buildings, roads, land use: (c) OpenStreetMap contributors, ODbL. Terrain: SRTM via Mapzen/Tilezen.')
 json.dump(world, open(os.path.join(args.out, 'world.json'), 'w'))
 print('done', len(chunks), 'chunks')
