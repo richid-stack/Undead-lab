@@ -814,7 +814,17 @@ if pl:
     f = min(pl, key=lambda q: np.hypot(q[1], q[3]) + (0 if q[0] == 'palm_royal' else 40)); px_, py_ = f[1], -f[3]
     dv_ = np.array([-px_, -py_]); dv_ = dv_ / max(np.hypot(*dv_), 1); cp_ = np.array([px_, py_]) + dv_ * 17
     views.append(dict(name='palms', pos=G(cp_[0], cp_[1], hat(*cp_) + 1.7), look=G(px_, py_, hat(px_, py_) + 6.0)))
-views += [dict(name='entrance', pos=G(0, -14, hat(0, -14) + 1.7), look=G(0, 40, hat(0, 40) + 4)), dict(name='campus_aerial', pos=G(-250, -250, 160), look=G(0, 60, 0))]
+# the entrance view looks along the clearest line from the gate (a building a few metres ahead made a picture of a bare wall)
+from shapely.ops import unary_union
+_bu = unary_union([b['poly'] for b in buildings]); _ep = (0.0, -14.0); _best = (-1e9, 0.0)
+for _a in range(0, 360, 10):
+    _d = (math.sin(math.radians(_a)), math.cos(math.radians(_a)))
+    _x = _bu.intersection(LineString([_ep, (_ep[0] + 90 * _d[0], _ep[1] + 90 * _d[1])]))
+    _free = 90.0 if _x.is_empty else Point(_ep).distance(_x)
+    _sc = _free - .15 * min(_a, 360 - _a)                    # prefer north, into the campus
+    if _sc > _best[0]: _best = (_sc, float(_a))
+_ed = (math.sin(math.radians(_best[1])), math.cos(math.radians(_best[1])))
+views += [dict(name='entrance', pos=G(_ep[0], _ep[1], hat(*_ep) + 1.7), look=G(_ep[0] + 40 * _ed[0], _ep[1] + 40 * _ed[1], hat(_ep[0] + 40 * _ed[0], _ep[1] + 40 * _ed[1]) + 3.5)), dict(name='campus_aerial', pos=G(-250, -250, 160), look=G(0, 60, 0))]
 # walkable lines for people (Godot coordinates, ground height + 6 cm), from the roads and footways near the middle of the map
 paths = []
 for i, r in enumerate(roads):
