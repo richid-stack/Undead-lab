@@ -238,7 +238,7 @@ func place_cars() -> void:
 
 ## Palms, garden shrubs and wooden poles (godot/flora/*.glb, CC-BY, docs/FLORA_CREDITS.md). info.flora rows are [kind, x, y, z, yaw, scale]; MultiMesh in 150 m cells,
 ## palms and poles are visible far, shrubs only up close.
-const FLORA_RANGE := {"palm_royal": 520.0, "palm_coconut": 520.0, "palm_fan": 260.0, "palm_date": 260.0, "pole_wood": 330.0}
+const FLORA_RANGE := {"palm_royal": 520.0, "palm_coconut": 520.0, "palm_fan": 260.0, "palm_date": 260.0, "pole_wood": 330.0, "pole_concrete": 330.0, "lamp_road": 300.0, "lamp_vintage": 200.0, "bus_shelter_a": 220.0, "bus_shelter_b": 220.0, "billboard": 300.0, "fountain": 260.0, "dumpster": 130.0, "bench": 110.0, "bins": 90.0, "bollard": 90.0}
 func place_flora() -> void:
 	if not info.has("flora"): return
 	var cache := {}

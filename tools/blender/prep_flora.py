@@ -30,6 +30,18 @@ MODELS = {
     'bush_hibiscus': dict(src='realistic-hd-chinese-hibiscus-6-20', H=1.8, faces=8000),
     'elephant_ear': dict(src='elephant-ear-bush', H=1.1, faces=2300),
     'pole_wood':    dict(src='13-8kv-power-pole', H=10.0, faces=1100),
+    # street furniture (Sketchfab pack sketchfab-streetprops, CC-BY): arm = turn it so the lamp arm / open side points to +X, long_x = long side along X
+    'lamp_road':    dict(src='street-lamp', H=9.0, faces=900, arm=True),
+    'lamp_vintage': dict(src='vintage-lamp-post', H=4.2, faces=3000, arm=True),
+    'pole_concrete': dict(src='rural-area-old-concrete-electric-utility-pole', H=9.5, faces=2500, arm=True),
+    'bollard':      dict(src='concrete-bollard-scan-01-retopologized', H=0.85, faces=1200),
+    'bins':         dict(src='trash-can', H=1.05, faces=2800, long_x=True),
+    'dumpster':     dict(src='dumpster', H=1.5, faces=1100, long_x=True),
+    'bus_shelter_a': dict(src='modern-bus-stop-shelter', H=2.7, faces=3500, long_x=True),
+    'bus_shelter_b': dict(src='bus-stop-shelter', H=2.7, faces=700, long_x=True),
+    'bench':        dict(src='outdoor-bench-low-poly', H=0.45, faces=350, long_x=True),
+    'billboard':    dict(src='billboard', H=2.2, faces=3000),
+    'fountain':     dict(src='simple-fountain', H=3.0, faces=5000),
 }
 
 
@@ -72,6 +84,15 @@ def prep(name, cfg):
     bx = sum(c.x for c in base) / len(base); by = sum(c.y for c in base) / len(base)
     from mathutils import Matrix
     me.transform(Matrix.Translation((-bx, -by, -mn.z))); me.transform(Matrix.Scale(s, 4)); me.update()
+    if cfg.get('arm'):                                                            # lamp arm: the highest part of the model, to +X
+        top = [v.co for v in me.vertices if v.co.z > cfg['H'] * .85]
+        cx = sum(c.x for c in top) / len(top); cy = sum(c.y for c in top) / len(top)
+        if math.hypot(cx, cy) > .15: me.transform(Matrix.Rotation(-math.atan2(cy, cx), 4, 'Z')); me.update()
+    if cfg.get('long_x'):
+        xs_ = [v.co.x for v in me.vertices]; ys_ = [v.co.y for v in me.vertices]
+        if max(ys_) - min(ys_) > max(xs_) - min(xs_): me.transform(Matrix.Rotation(math.pi / 2, 4, 'Z')); me.update()
+        cx = (max(v.co.x for v in me.vertices) + min(v.co.x for v in me.vertices)) / 2; cy = (max(v.co.y for v in me.vertices) + min(v.co.y for v in me.vertices)) / 2
+        me.transform(Matrix.Translation((-cx, -cy, 0))); me.update()
     for m in me.materials:
         if m is None or not m.use_nodes: continue
         b = m.node_tree.nodes.get('Principled BSDF')

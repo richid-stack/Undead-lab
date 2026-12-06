@@ -518,6 +518,23 @@ for w in walls:
 for wt in waters:
     poly = wt['poly']; zz = float(min(hat(x, y) for x, y in poly.exterior.coords)) - (.2 if wt['pool'] else .05)
     c = poly.centroid; B(c.x, c.y, 'water').poly(list(poly.exterior.coords)[:-1], zz, True)
+FOUNTAINS = []                                                                       # decorative fountains (amenity=fountain, e.g. the Balme Library Fountain): a raised stone basin with water; the jets are a model, placed with the street furniture
+for e in els:
+    t = e.get('tags', {})
+    if e['type'] == 'way' and t.get('amenity') == 'fountain' and e.get('geometry'):
+        pts = ring(e)
+        if len(pts) < 3 or not inside_box(pts, 0): continue
+        pg = shapely.geometry.polygon.orient(Polygon(pts), 1.0)
+        if pg.area < 25: continue
+        zf = float(max(hat(x, y) for x, y in pg.exterior.coords)); P_ = np.array(pg.exterior.coords)
+        for i in range(len(P_) - 1):
+            p0, p1 = P_[i], P_[i + 1]; L, d, n = local_frame(p0, p1)
+            if L < .2: continue
+            B(*((p0 + p1) / 2), 'wall_block').box((p0[0] - n[0] * .3, p0[1] - n[1] * .3, zf - .6), (d[0], d[1], 0), (n[0], n[1], 0), (0, 0, 1), L, .6, 1.05)
+        c = pg.centroid; B(c.x, c.y, 'water').poly(list(pg.exterior.coords)[:-1], zf + .3, True)
+        mrr = pg.minimum_rotated_rectangle; rc = list(mrr.exterior.coords); e0 = np.array(rc[1]) - np.array(rc[0]); e1 = np.array(rc[2]) - np.array(rc[1])
+        long_ = e0 if np.hypot(*e0) >= np.hypot(*e1) else e1; Ll = float(np.hypot(*long_)); ax = long_ / max(Ll, 1e-6)
+        FOUNTAINS.append(dict(c=(c.x, c.y), ax=ax, L=Ll, w=float(min(np.hypot(*e0), np.hypot(*e1))), z=zf))
 
 # ------------------------------------------------------------------ splat map (R grass, G bare soil, B paving) for the ground shader
 from PIL import Image, ImageDraw, ImageFilter
@@ -726,9 +743,84 @@ for i, r in enumerate(roads):                                                   
         p0 = np.array(ln.interpolate(s_).coords[0]); p1 = np.array(ln.interpolate(s_ + 2).coords[0]); d = p1 - p0; d = d / max(np.hypot(*d), 1e-6)
         c = p0 + np.array([-d[1], d[0]]) * side * (r['w'] / 2 + 2.6)
         if rng.random() < (.7 if r['hw'] != 'residential' else .35) and off_road(c[0], c[1], 1.6) and off_building(c[0], c[1], 2.0) and off_water(c[0], c[1]):
-            flora.append(['pole_wood', *G(c[0], c[1], float(hat(*c))), round(float(np.arctan2(d[1], d[0])), 3), 1.0]); n_pole += 1
+            if rng.random() < .35: flora.append(['pole_concrete', *G(c[0], c[1], float(hat(*c))), round(float(np.arctan2(-side * d[0], side * d[1])), 3), 1.0])   # bracket towards the road
+            else: flora.append(['pole_wood', *G(c[0], c[1], float(hat(*c))), round(float(np.arctan2(d[1], d[0])), 3), 1.0])
+            n_pole += 1
         s_ += rng.uniform(38, 50)
 print(len(flora), 'flora (', n_bush, 'shrubs,', n_pole, 'poles )')
+
+# ------------------------------------------------------------------ street furniture (real models, tools/blender/prep_flora.py, credits in docs/FLORA_CREDITS.md):
+# road lamps, bus shelters, benches, bins, dumpsters, billboards, bollards and lamps on the library forecourt, a fountain in its pool. Yaw is the angle (from east towards north) of the model's +X.
+def put(kind, x, y, yaw, s=1.0, z=None):
+    flora.append([kind, *G(x, y, float(hat(x, y)) if z is None else z), round(float(yaw), 3), s])
+n_lamp = n_shel = n_furn = n_bill = 0
+for i, r in enumerate(roads):                                                        # road lamps on the side opposite the poles, the arm reaching over the road
+    if r['hw'] not in ('secondary', 'tertiary', 'primary', 'trunk', 'residential') or r['kind'] != 'asphalt' or r['w'] < 5: continue
+    ln = road_lines[i]; lside = -1 if i % 2 else 1; s_ = rng.uniform(8, 30); main = r['hw'] != 'residential'
+    while s_ < ln.length - 8:
+        p0 = np.array(ln.interpolate(s_).coords[0]); p1 = np.array(ln.interpolate(s_ + 2).coords[0]); d = p1 - p0; d = d / max(np.hypot(*d), 1e-6); nl = np.array([-d[1], d[0]]) * lside
+        c = p0 + nl * (r['w'] / 2 + 1.5)
+        if rng.random() < (.8 if main else .4) and off_road(c[0], c[1], .9) and off_building(c[0], c[1], 1.5) and off_water(c[0], c[1]):
+            put('lamp_road', c[0], c[1], np.arctan2(-nl[1], -nl[0])); n_lamp += 1
+        s_ += rng.uniform(36, 46) if main else rng.uniform(46, 62)
+for e in els:                                                                        # a shelter at every bus stop on a proper road
+    t = e.get('tags', {})
+    if e['type'] != 'node' or t.get('highway') != 'bus_stop' or road_tree is None: continue
+    sx, sy = proj(e)
+    if abs(sx) > R - 20 or abs(sy) > R - 20: continue
+    pt = Point(sx, sy); best = None
+    for j in road_tree.query(pt.buffer(18)):
+        if roads[j]['kind'] != 'asphalt' or roads[j]['w'] < 5: continue
+        dd = road_lines[j].distance(pt)
+        if best is None or dd < best[0]: best = (dd, j)
+    if best is None: continue
+    j = best[1]; ln = road_lines[j]; r = roads[j]; sp = ln.project(pt); p0 = np.array(ln.interpolate(sp).coords[0]); p1 = np.array(ln.interpolate(min(ln.length, sp + 1.5)).coords[0])
+    if np.allclose(p0, p1): p1 = np.array(ln.interpolate(max(0, sp - 1.5)).coords[0]); p0, p1 = p1, p0
+    d = p1 - p0; d = d / max(np.hypot(*d), 1e-6); nl = np.array([-d[1], d[0]]); side = 1 if np.dot(np.array([sx, sy]) - p0, nl) > 0 else -1
+    for off in (3.2, 4.6, 6.0):
+        c = p0 + nl * side * (r['w'] / 2 + off)
+        if off_building(c[0], c[1], 1.2) and off_water(c[0], c[1]) and off_road(c[0], c[1], .8):
+            phi = np.arctan2(-nl[1] * side, -nl[0] * side)                           # the open side faces the road
+            if e['id'] % 2: put('bus_shelter_a', c[0], c[1], phi + np.pi / 2)        # (its open side is the model's -Y)
+            else: put('bus_shelter_b', c[0], c[1], phi - np.pi / 2)                  # (its open side is +Y)
+            n_shel += 1; break
+for b in buildings:                                                                  # benches, bins, dumpsters by the walls
+    if b.get('informal'): continue
+    ext = list(b['poly'].exterior.coords); pub = b['public']
+    segs = [(np.array(ext[i]), np.array(ext[i + 1])) for i in range(len(ext) - 1)]
+    segs = [(p0, p1) for p0, p1 in segs if np.hypot(*(p1 - p0)) >= 7]
+    if not segs: continue
+    def at_wall(kind, back, along, p0, p1):
+        d = p1 - p0; L = np.hypot(*d); d = d / L; nrm = np.array([d[1], -d[0]]); c = p0 + d * along * L + nrm * back
+        if off_road(c[0], c[1], 1.6) and off_building(c[0], c[1], 1.4) and off_water(c[0], c[1]):
+            put(kind, c[0], c[1], np.arctan2(d[1], d[0]) + (np.pi if kind == 'bins' and rng.random() < .5 else 0)); return True
+        return False
+    if pub:
+        for _ in range(rng.choice([0, 1, 1, 2, 2])):
+            p0, p1 = segs[rng.randrange(len(segs))]; n_furn += at_wall('bench', rng.uniform(2.6, 4.0), rng.uniform(.25, .75), p0, p1)
+        if rng.random() < .4:
+            p0, p1 = segs[rng.randrange(len(segs))]; n_furn += at_wall('bins', 1.5, rng.uniform(.1, .9), p0, p1)
+    elif b['poly'].area > 300 and rng.random() < .25:
+        p0, p1 = segs[rng.randrange(len(segs))]; n_furn += at_wall('dumpster', 3.0, rng.uniform(.2, .8), p0, p1)
+for i, r in enumerate(roads):                                                        # a few advertising boards along the big roads, readable from the carriageway
+    if r['hw'] not in ('trunk', 'primary') or r['kind'] != 'asphalt' or r['w'] < 6 or n_bill >= 10: continue
+    ln = road_lines[i]; s_ = rng.uniform(30, 120)
+    while s_ < ln.length - 20 and n_bill < 10:
+        p0 = np.array(ln.interpolate(s_).coords[0]); p1 = np.array(ln.interpolate(s_ + 2).coords[0]); d = p1 - p0; d = d / max(np.hypot(*d), 1e-6); nl = np.array([-d[1], d[0]]) * (1 if i % 2 else -1)
+        c = p0 + nl * (r['w'] / 2 + 7.0)
+        if abs(c[0]) < R - 60 and abs(c[1]) < R - 60 and off_road(c[0], c[1], 3.0) and off_building(c[0], c[1], 3.0) and off_water(c[0], c[1]):
+            phi = np.arctan2(-nl[1], -nl[0]); put('billboard', c[0], c[1], phi + np.pi / 2 + rng.uniform(-.25, .25)); n_bill += 1; s_ += rng.uniform(220, 320)
+        else: s_ += 25
+bal_ = next((b for b in buildings if b.get('balme')), None)
+if bal_:                                                                             # the library forecourt: a row of bollards on its edge, globe lamps behind them
+    zf = bal_['pad'] - .5
+    for xx in np.arange(balme.XC - 30, balme.XC + 30.1, 6.0): put('bollard', xx, 94.6, 0.0, z=zf)
+    for xx in (-30, -15, 0, 15, 30): put('lamp_vintage', balme.XC + xx, 96.5, np.pi / 2, z=zf)
+for fo in FOUNTAINS:                                                                 # jets along the long axis of every decorative fountain pool
+    cnt = max(1, int(fo['L'] // 11)); sc_ = float(np.clip(fo['w'] / 3.2, .8, 1.6))
+    for k in range(cnt):
+        u = (k - (cnt - 1) / 2) * min(11.0, fo['L'] / cnt); put('fountain', fo['c'][0] + fo['ax'][0] * u, fo['c'][1] + fo['ax'][1] * u, 0.0, sc_, z=fo['z'] + .15)
+print('street furniture:', n_lamp, 'lamps,', n_shel, 'bus shelters,', n_furn, 'benches/bins/dumpsters,', n_bill, 'billboards;', len(flora), 'flora in all')
 
 # ------------------------------------------------------------------ write meshes and export one glb per chunk
 def export_chunk(ch, name):
@@ -809,6 +901,21 @@ elif bal:
     near = bal['poly'].exterior.interpolate(bal['poly'].exterior.project(Point(*cam))); tgt = np.array([near.x, near.y])
     views += [dict(name='library_front', pos=G(cam[0], cam[1], hat(*cam) + 1.7), look=G(tgt[0], tgt[1], bal['top'] - 2.5)),
               dict(name='library_aerial', pos=G(cam[0] + dirv[0] * 90, cam[1] + dirv[1] * 90, hat(*cam) + 85), look=G(c.x, c.y, bal['top']))]
+def _from(f, ang, dist, up, name, tz=1.0):                                           # a picture of one flora instance, from `dist` m away in direction `ang` (east towards north)
+    x, y = f[1], -f[3]; cx, cy = x + dist * math.cos(ang), y + dist * math.sin(ang)
+    views.append(dict(name=name, pos=G(cx, cy, hat(cx, cy) + up), look=G(x, y, hat(x, y) + tz)))
+for _kind, _nm, _fr in (('bus_shelter_a', 'prop_shelter_a', -.5), ('bus_shelter_b', 'prop_shelter_b', .5), ('lamp_road', 'prop_lamp', 0), ('bins', 'prop_bins', 0), ('bench', 'prop_bench', 0), ('billboard', 'prop_billboard', 0), ('pole_concrete', 'prop_pole', 0)):
+    _l = [f for f in flora if f[0] == _kind and (not KEEP or math.hypot(f[1] - KEEP[0], -f[3] - KEEP[1]) <= KEEP[2])]
+    if not _l: continue
+    f = _l[0]; a = f[4]
+    if _kind == 'bus_shelter_a': _from(f, a - math.pi / 2 + .5, 10, 1.7, _nm, 1.2)
+    elif _kind == 'bus_shelter_b': _from(f, a + math.pi / 2 - .5, 10, 1.7, _nm, 1.2)
+    elif _kind == 'billboard': _from(f, a - math.pi / 2 - .3, 14, 1.7, _nm, 1.5)
+    elif _kind in ('lamp_road', 'pole_concrete'): _from(f, a + math.pi / 2 + .4, 16, 1.7, _nm, 5.0)
+    else: _from(f, a + math.pi / 2 + .5, 6, 1.6, _nm, .5)
+if bal and bal.get('balme'):
+    views += [dict(name='library_plaza', pos=G(balme.XC + 22, 70, hat(balme.XC + 22, 70) + 1.7), look=G(balme.XC - 4, 96, bal['pad'] + 1.2)),
+              dict(name='library_fountain', pos=G(balme.XC + 14, 6, hat(balme.XC + 14, 6) + 1.7), look=G(balme.XC, 52, hat(balme.XC, 52) + 2.0))]
 # a few street-level views along the longest paved roads near the Main Entrance
 cand = sorted([(i, r) for i, r in enumerate(roads) if r['kind'] == 'asphalt' and r['w'] >= 6 and LineString(r['pts']).length > 160 and LineString(r['pts']).distance(Point(0, 0)) < 260],
               key=lambda t: -LineString(t[1]['pts']).length)
