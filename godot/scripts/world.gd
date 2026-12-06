@@ -16,6 +16,9 @@ var no_cover := false
 var no_cars := false
 var no_people := false
 var far_only := false      # test pictures only: draw only the impostor level of every tree (a small machine cannot hold more)
+var no_soldiers := false
+var students := 28
+var squads := 5
 var no_ftrees := false     # test pictures only: leave out the far-field trees beyond the map
 var low_trees := false      # test pictures only: leave out the close-up trees (the heaviest level of detail) so a small machine can draw the far ones
 var no_flora := false
@@ -311,7 +314,7 @@ func place_cover() -> void:
 func place_people() -> void:
 	if not info.has("paths"): return
 	var pp := Node3D.new(); pp.set_script(load("res://scripts/people.gd")); pp.name = "People"; add_child(pp)
-	pp.max_kinds = max_avatars; pp.spawn(info.paths, 28, 11); people = pp
+	pp.max_kinds = max_avatars; pp.spawn(info.paths, students, 11); (pp.spawn_armed(info.paths, squads, 23) if not no_soldiers else null); people = pp
 
 func sky_and_light() -> void:
 	var hdr: Texture2D = load(A + "polyhaven-hdris/noon_grass/noon_grass_2k.hdr")
@@ -366,6 +369,9 @@ func _ready() -> void:
 		elif a == "--nocover": no_cover = true
 		elif a == "--nocars": no_cars = true
 		elif a == "--nopeople": no_people = true
+		elif a == "--nosoldiers": no_soldiers = true
+		elif a.begins_with("--students="): students = int(a.substr(11))
+		elif a.begins_with("--squads="): squads = int(a.substr(9))
 		elif a == "--lowtrees": low_trees = true
 		elif a == "--noftrees": no_ftrees = true
 		elif a == "--fartrees": far_only = true; low_trees = true
@@ -379,6 +385,7 @@ func _ready() -> void:
 	var views := {}
 	for v in info.views: views[v.name] = v
 	views["people"] = {}
+	views["soldiers"] = {}; views["soldiers_side"] = {}
 	if not play_shots:
 		spawn_player(views); return
 	cam = Camera3D.new(); cam.fov = 58; cam.far = 2500.0; cam.current = true; add_child(cam); cam.attributes = CameraAttributesPractical.new()
@@ -391,6 +398,15 @@ func _ready() -> void:
 			var wn: Node3D = people.walkers[0].node; var fw: Vector3 = wn.global_transform.basis.z
 			var cp: Vector3 = wn.global_position + fw * 7.5 + Vector3.UP * 1.55; var lp: Vector3 = wn.global_position + Vector3.UP * .95
 			v = {"pos": [cp.x, cp.y, cp.z], "look": [lp.x, lp.y, lp.z]}
+		if name == "soldiers" or name == "soldiers_side":      # the first armed patrol, from the front / from the side
+			var sw = null
+			if people != null:
+				for ww in people.walkers:
+					if ww.get("armed", false): sw = ww; break
+			if sw == null: continue
+			var sn: Node3D = sw.node; var sf: Vector3 = sn.global_transform.basis.z; var sr := Vector3(-sf.z, 0, sf.x)
+			var cp2: Vector3 = sn.global_position + (sf * 6.0 + sr * 1.0 if name == "soldiers" else sr * 5.5 + sf * 1.0) + Vector3.UP * 1.5; var lp2: Vector3 = sn.global_position - sf * 2.0 * (1.0 if name == "soldiers" else 0.0) + Vector3.UP * 1.0
+			v = {"pos": [cp2.x, cp2.y, cp2.z], "look": [lp2.x, lp2.y, lp2.z]}
 		cam.global_position = Vector3(v.pos[0], v.pos[1], v.pos[2]); cam.look_at(Vector3(v.look[0], v.look[1], v.look[2]))
 		for _f in 14: await get_tree().process_frame
 		await RenderingServer.frame_post_draw

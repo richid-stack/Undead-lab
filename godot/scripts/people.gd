@@ -110,6 +110,57 @@ func spawn(paths: Array, count: int, seed_: int) -> void:
 		walkers.append(w)
 	print("people placed: ", walkers.size())
 
+## Armed patrols: squads of three or four soldiers in file along the roads, in helmets or balaclavas, plate carriers and packs, rifles held low-ready in both hands (see gear.gd).
+func kit_for(rng: RandomNumberGenerator) -> Dictionary:
+	var olive := Color(1, 1, 1); var black := Color(.24, .24, .24); var sand := Color(1.5, 1.28, .9)
+	var kit := {"weapon": ["ak12", "ak105", "ak12", "mp5", "shotgun"][rng.randi() % 5], "vest": [olive, olive, black, sand][rng.randi() % 4]}
+	var h := rng.randf()
+	if h < .65: kit["head"] = "helmet"
+	elif h < .85: kit["head"] = "balaclava"
+	if rng.randf() < .55: kit["pack"] = true
+	if rng.randf() < .5: kit["radio"] = true
+	return kit
+
+func spawn_armed(paths: Array, squads: int, seed_: int) -> void:
+	var dirs := avatar_dirs(); if dirs.is_empty(): return
+	var males: Array = []
+	for n in dirs:
+		if String(n).begins_with("Male"): males.append(n)
+	if males.is_empty(): males = dirs
+	if males.size() > max_kinds: males = males.slice(0, max_kinds)
+	var good: Array = []
+	for p in paths:
+		if p.pts.size() >= 8 and p.hw != "trunk":
+			var tot := 0.0
+			for k in range(1, p.pts.size()): tot += Vector3(p.pts[k][0], p.pts[k][1], p.pts[k][2]).distance_to(Vector3(p.pts[k - 1][0], p.pts[k - 1][1], p.pts[k - 1][2]))
+			if tot > 70.0: good.append(p)
+	if good.is_empty(): return
+	var rng := RandomNumberGenerator.new(); rng.seed = seed_
+	var made := 0
+	for sq in squads:
+		var p: Dictionary = good[rng.randi() % good.size()]
+		var pts := PackedVector3Array(); var total := 0.0
+		for k in p.pts.size():
+			var a: Array = p.pts[k]; var b: Array = p.pts[min(k + 1, p.pts.size() - 1)]; var c: Array = p.pts[max(k - 1, 0)]
+			var d := Vector3(b[0] - c[0], 0, b[2] - c[2]).normalized(); var right := Vector3(-d.z, 0, d.x)
+			pts.append(Vector3(a[0], a[1], a[2]) + right * (p.w * .5 - .6 if p.w > 4.0 else 0.0))
+		for k in range(1, pts.size()): total += pts[k].distance_to(pts[k - 1])
+		var s0 := rng.randf() * total; var dir := 1.0 if rng.randf() < .5 else -1.0; var speed := rng.randf_range(1.2, 1.5)
+		for i in rng.randi_range(3, 4):
+			var av_name: String = males[rng.randi() % males.size()]
+			var anim := get_anim("m_walk_neutral_01.max.fbx"); if anim == null: continue
+			var tn := tones_for(av_name); var tone: int = -1
+			if not tn.is_empty(): tone = int(tn[rng.randi() % tn.size()])
+			var av := make_avatar(av_name, tone); add_child(av)
+			var ap := av.find_children("*", "AnimationPlayer", true, false)
+			if ap.is_empty(): av.queue_free(); continue
+			var player: AnimationPlayer = ap[0]; var lib := AnimationLibrary.new(); lib.add_animation("walk", anim); player.add_animation_library("people", lib)
+			Gear.dress(av, kit_for(rng))
+			var w := {"node": av, "player": player, "pts": pts, "total": total, "s": clampf(s0 - dir * float(i) * 2.4, 0.0, total), "dir": dir, "speed": speed, "armed": true}
+			player.play("people/walk"); player.speed_scale = speed / 1.3; player.seek(rng.randf() * 1.2)
+			walkers.append(w); made += 1
+	print("soldiers placed: ", made)
+
 func _process(dt: float) -> void:
 	for w in walkers:
 		w.s += w.dir * w.speed * dt
