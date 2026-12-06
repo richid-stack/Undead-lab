@@ -150,7 +150,48 @@ def build(K, b, pad, top, rr):
     mc.box((XC - 1.15, sy - 1.15, zt0 + .45), (1, 0, 0), (0, 1, 0), (0, 0, 1), 2.3, 2.3, 2.6, (.78, .76, .72))
     mc.box((XC - 1.35, sy - 1.35, zt0 + 3.05), (1, 0, 0), (0, 1, 0), (0, 0, 1), 2.7, 2.7, .25, (.82, .8, .76))
     _figure(K, XC, sy, zt0 + 3.3)
+    for (a0, a1, yw) in ARCADES: _arcade(K, a0, a1, yw, pad)
     return tx, ty, cap_top + 1.6
+
+
+
+# south-facing wall segments (x0, x1, y of the wall) that get a ground-floor arcade with a balcony gallery above it, like the wings in the reference photos
+ARCADES = [(-704.6, -683.6, 146.1), (-625.2, -602.6, 146.1), (-734.0, -718.8, 146.1), (-588.6, -573.8, 146.1), (-718.8, -704.6, 120.9), (-602.6, -588.6, 120.9)]
+
+
+def _arcade(K, x0, x1, yw, pad):
+    """white round arches on square piers along a south-facing wall, a concrete balcony slab on top with a brown timber balustrade"""
+    mw, mc, md = K('plaster'), K('concrete'), K('door')
+    white = (.98, .97, .94); trim = (.93, .92, .88)
+    dep = 2.7; yf = yw - dep; zf = pad - .45; zs = pad + 2.45; zb = pad + 3.05            # floor (below pad), arch springing, underside of the beam
+    n = max(2, int(round((x1 - x0) / 3.6))); bay = (x1 - x0) / n; pw = .55
+    al = lambda z: z - pad + .45
+    for i in range(n + 1):                                                                # square piers (the end ones sit at the corners)
+        px = x0 + i * bay; xa = min(max(px - pw / 2, x0), x1 - pw); 
+        mw.box((xa, yf, zf), (1, 0, 0), (0, 1, 0), (0, 0, 1), pw, pw, zs - zf, white, False)
+    seg = 12
+    for i in range(n):
+        xl, xr = x0 + i * bay + pw / 2, x0 + (i + 1) * bay - pw / 2; xc = (xl + xr) / 2; r = (xr - xl) / 2
+        if i == 0: xl = x0 + pw
+        if i == n - 1: xr = x1 - pw
+        xc = (xl + xr) / 2; r = (xr - xl) / 2
+        zsp = zs - max(0.0, r - (zb - zs) + .15)                                          # lower the springing a little on very wide bays so the arch fits under the beam
+        pts = [(xc - r * math.cos(math.pi * k / seg), zsp + r * math.sin(math.pi * k / seg)) for k in range(seg + 1)]
+        for k in range(seg):
+            (xa, za), (xb, zb_) = pts[k], pts[k + 1]
+            mw.quad((xa, yf, za), (xb, yf, zb_), (xb, yf, zb), (xa, yf, zb), white, (0, -1, 0), alpha=(al(za), al(zb_), al(zb), al(zb)))      # spandrel, front face
+            mw.quad((xa, yf, za), (xb, yf, zb_), (xb, yw, zb_), (xa, yw, za), white, (xc - (xa + xb) / 2, 0, zsp + r * .3 - (za + zb_) / 2))   # intrados of the arch, facing the opening
+            mw.quad((xa, yf, zb), (xb, yf, zb), (xb, yw, zb), (xa, yw, zb), white, (0, 0, -1))                                                   # veranda ceiling
+    mc.box((x0 - .15, yf - .15, zb), (1, 0, 0), (0, 1, 0), (0, 0, 1), x1 - x0 + .3, dep + .15, .38, trim)                                       # balcony slab and fascia
+    # balustrade: posts every 1.4 m and two rails, dark timber
+    zt = zb + .38; m = max(2, int(round((x1 - x0) / 1.4)))
+    for i in range(m + 1):
+        px = x0 + i * (x1 - x0) / m
+        md.box((px - .045, yf - .1, zt), (1, 0, 0), (0, 1, 0), (0, 0, 1), .09, .09, 1.0, None, False)
+    for zr_ in (zt + .45, zt + .95):
+        md.box((x0 - .1, yf - .12, zr_), (1, 0, 0), (0, 1, 0), (0, 0, 1), x1 - x0 + .2, .08, .06, None)
+    for sx in (x0 - .15, x1 + .15 - .06):                                                  # the two returns of the balcony at its ends
+        md.box((sx, yf - .1, zt + .45), (1, 0, 0), (0, 1, 0), (0, 0, 1), .06, dep, .06, None)
 
 
 def _pyr(K, cx, cy, hw, z0, h, tint):

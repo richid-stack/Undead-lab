@@ -799,6 +799,7 @@ if bal and bal.get('balme'):
     views += [dict(name='library_front', pos=G(X_ + 6, F_ - 42, hat(X_ + 6, F_ - 42) + 1.7), look=G(X_, F_, pd_ + 10)),
               dict(name='library_aerial', pos=G(X_ + 70, F_ - 120, hat(X_ + 70, F_ - 120) + 60), look=G(X_, 150, pd_ + 4)),
               dict(name='library_corner', pos=G(X_ - 36, F_ - 21, hat(X_ - 36, F_ - 21) + 1.7), look=G(X_ + 4, F_ + 2, pd_ + 8)),
+              dict(name='library_wing', pos=G(-694.0, 104.0, hat(-694.0, 104.0) + 1.7), look=G(-694.0, 146.1, pd_ + 3.5)),
               dict(name='library_tower', pos=G(X_ + 10, F_ - 38, hat(X_ + 10, F_ - 38) + 1.7), look=G(X_, 125, pd_ + 19))]
 elif bal:
     c = bal['poly'].centroid; dirv = np.array([-c.x, -c.y]); dirv = dirv / max(np.hypot(*dirv), 1)
