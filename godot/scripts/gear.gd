@@ -113,7 +113,7 @@ static func disarm(sk: Skeleton3D, arm_: Dictionary) -> void:
 ## Puts the weapon where it belongs this frame. aim 0 = low ready, 1 = shouldered; pitch_up (radians) tilts it with the camera; kick (0..1) is the recoil pushing it back;
 ## dip (0..1) lowers it for the reload. Hands follow by IK.
 static func pose(arm_: Dictionary, aim: float, pitch_up: float, kick: float, dip: float) -> void:
-	if arm_.is_empty(): return
+	if arm_.is_empty() or arm_.get("dropped", false): return          # a dropped weapon belongs to the ground now
 	var n: Node3D = arm_.node; var k: float = arm_.k; var sp: Vector3 = arm_.sp; var kind: String = arm_.kind
 	var q := (arm_.low_basis as Basis).get_rotation_quaternion().slerp(TURN.get_rotation_quaternion(), aim)
 	var p: Vector3 = (arm_.low_pos as Vector3).lerp(sp + (AIM[kind] as Vector3) * k, aim)
@@ -142,6 +142,7 @@ static func dress(av: Node3D, kit: Dictionary) -> Dictionary:
 static func drop(ctx: Node3D, arm_: Dictionary) -> Node3D:
 	var n: Node3D = arm_.get("node")
 	if n == null or not is_instance_valid(n) or n.get_parent() == null: return null
+	arm_["dropped"] = true
 	var gt := n.global_transform
 	n.get_parent().remove_child(n); Fx.scene_root(ctx).add_child(n); n.global_transform = gt
 	var q := PhysicsRayQueryParameters3D.create(gt.origin + Vector3(0, .5, 0), gt.origin + Vector3(0, -3, 0)); q.collision_mask = 1

@@ -131,6 +131,22 @@ func _ready() -> void:
 						if s.flash != null and s.flash.visible: got = true
 					if got: break
 				await snap("hostile_soldiers"); use_hero_camera(); await frames(1); await snap("hostile_hero"); print("hero hp ", hero.hp)
+			"move":
+				hero.sim_aim = false; hero.sim = Vector2(0, 1); await frames(30); await snap("move_walk")
+				use_test_camera(hero.global_position + Vector3(4.0, 1.5, 1.0), hero.global_position + Vector3(0, 1.0, -1.0), 38.0); await frames(2); await snap("move_walk_side"); use_hero_camera()
+				hero.sim_run = true; await frames(30); await snap("move_run")
+				use_test_camera(hero.global_position + Vector3(4.0, 1.5, 1.0), hero.global_position + Vector3(0, 1.0, -1.0), 38.0); await frames(2); await snap("move_run_side"); use_hero_camera()
+				hero.sim_run = false; hero.sim = Vector2(1, 0); hero.sim_aim = true; await frames(30); await snap("move_strafe"); hero.sim = Vector2.ZERO; hero.sim_aim = false
+			"down":
+				hero.sim = Vector2.ZERO; hero.hurt(500.0, hero.global_position + Vector3(0, 1, -10))
+				var guard := 0
+				while hero.dead and hero.down_t > 3.2 and guard < 200: await frames(1); guard += 1    # wait by the hero's own clock: slow frames run several physics steps each
+				use_test_camera(hero.global_position + Vector3(4.0, 2.0, 3.0), hero.global_position + Vector3(0, .3, 0), 45.0); await frames(2); await snap("down_side")
+				print("dropped=", hero.dropped, " at ", hero.dropped.global_position if hero.dropped != null else Vector3.ZERO, " hero at ", hero.global_position, " down_t=", hero.down_t)
+				if hero.dropped != null:
+					for c in hero.dropped.get_children(): print("  child ", c.name, " ", c.get_class(), " ", (c as Node3D).global_position if c is Node3D else "")
+				hero.hud.visible = false; await frames(1); await snap("down_clean"); hero.hud.visible = true
+				use_hero_camera(); await snap("down_hero")
 			"switch":
 				hero.sim_aim = false
 				for i in [2, 3]:
