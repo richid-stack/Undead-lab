@@ -52,7 +52,7 @@ jobs:
       - name: Render the Legon world
         env:
           SCENE: res://scenes/world.tscn
-        run: tools/godot_render.sh "$PWD/shots" "${{ inputs.shots || 'all' }}"
+        run: tools/godot_render.sh "$PWD/shots" "${{ inputs.shots || 'soldiers,soldiers_side,library_front,road_0,fight' }}"
       - uses: actions/upload-artifact@v4
         with:
           name: godot-shots

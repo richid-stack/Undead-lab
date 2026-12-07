@@ -28,7 +28,11 @@ The three.js game (`src/`) stays as the quick browser prototype. The photoreal v
 | `godot/shaders/glass.gdshader`, `room.gdshader` | Window glass is nearly clear head-on and mirror-like at a slant; behind it Blender builds a small five-sided room per window, and the room shader gives each one its own light level, curtains or blinds. |
 | `tools/skintone.py` | Rocketbox has almost no dark-skinned women and few dark-skinned men. This re-colours only the skin pixels of the head and body textures to four brown tones (hair, eyes, clothes untouched); `people.gd` picks a tone per walker. |
 | `godot/scripts/people.gd` | Rocketbox avatars with Rocketbox walk cycles (same skeleton, no retargeting) walking back and forth along the real paths. |
-| `godot/scripts/player.gd` | WASD / Shift / Space / mouse walker with a capsule collider. |
+| `godot/scripts/player.gd` (`Hero`) | The playable hero: third-person over the shoulder, WASD / Shift / Space / mouse, aim, fire, reload, four weapons, health, respawn. See [COMBAT.md](COMBAT.md). |
+| `godot/scripts/gear.gd`, `weapon_follow.gd`, `tools/blender/prep_gear.py` | Helmets, vests, packs, radios, balaclavas and six weapons (CC-BY from Sketchfab, [GEAR_CREDITS.md](GEAR_CREDITS.md)) scaled to real size and fitted to the avatar's bones; arm IK to the weapon's grips; `Gear.pose()` raises, kicks and lowers the weapon. |
+| `godot/scripts/soldier.gd`, `hitbox.gd`, `combat.gd`, `weapons.gd`, `fx.gd`, `hud.gd` | The armed patrols (see, hear, shoot back, fall), hit boxes for bullets, weapon numbers, muzzle flash / tracers / impacts / sound, the crosshair and ammo display. |
+| `tools/cloth_mask.py`, `godot/shaders/uniform.gdshader` | Marks the clothes pixels of each avatar's body texture; the shader dyes only those in woodland camouflage, black, olive or desert at run time, over any skin tone. Avatars whose clothes are skin-coloured get no mask and no uniform. |
+| `godot/scenes/lineup.tscn`, `range.tscn` | Test scenes: the character line-up (gear check) and a shooting range (`-- --play` to play it; `-- --shots=aim,fire,dead` for pictures). |
 
 ## Workflows
 

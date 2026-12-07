@@ -17,6 +17,7 @@ var no_cars := false
 var no_people := false
 var far_only := false      # test pictures only: draw only the impostor level of every tree (a small machine cannot hold more)
 var no_soldiers := false
+var peace := false         # the armed patrols do not react to the hero
 var students := 28
 var squads := 5
 var no_ftrees := false     # test pictures only: leave out the far-field trees beyond the map
@@ -353,12 +354,57 @@ func sky_and_light() -> void:
 	add_child(sun); sun.global_transform = Transform3D(Basis.looking_at(-to_sun, Vector3.UP), Vector3.ZERO)
 
 func spawn_player(views: Dictionary) -> void:
-	var p := CharacterBody3D.new(); p.set_script(load("res://scripts/player.gd")); add_child(p)
-	var v: Dictionary = views["entrance"]; p.global_position = Vector3(v.pos[0], v.pos[1] - 1.5, v.pos[2]); p.look_toward(Vector3(v.look[0], v.pos[1], v.look[2]))
-	var hud := CanvasLayer.new(); var l := Label.new(); l.text = "WASD move   Shift run   Space jump   Esc mouse"; l.position = Vector2(16, 12); l.add_theme_color_override("font_color", Color(1, 1, 1, .8)); l.add_theme_color_override("font_outline_color", Color(0, 0, 0, .8)); l.add_theme_constant_override("outline_size", 6); hud.add_child(l); add_child(hud)
+	var p := Hero.new(); p.people = people
+	if walk_secs > 0.0: p.sim_on = true
+	add_child(p)
+	var v: Dictionary = views["entrance"]; p.global_position = Vector3(v.pos[0], v.pos[1] - 1.5, v.pos[2]); p.start_pos = p.global_position; p.look_toward(Vector3(v.look[0], v.pos[1], v.look[2]))
 	if walk_secs > 0.0:            # scripted walk for tests
 		p.sim_on = true; p.sim = Vector2(0, 1); await get_tree().create_timer(walk_secs).timeout
 		await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png("%s/walk.png" % out_dir); print("walked to ", p.global_position); get_tree().quit()
+
+## Test scenario: the hero stands in the road 16 m in front of the first armed patrol, aims, shoots the leader, and the squad answers. Saves fight_*.png.
+func fight_scenario() -> void:
+	if people == null: return
+	var sw = null
+	for ww in people.walkers:
+		if ww.get("armed", false): sw = ww; break
+	if sw == null: return
+	var sol: Soldier = sw.node as Soldier; var squad: Array = sol.squad
+	var sf := sol.global_transform.basis.z
+	var h := Hero.new(); h.people = people; h.sim_on = true; add_child(h); h.global_position = sol.global_position + sf * 16.0 + Vector3(0, .4, 0); h.start_pos = h.global_position
+	for _f in 25: await get_tree().process_frame
+	Fx.still = true; h.sim_aim = true; h.look_toward(sol.global_position)
+	var chest := func() -> Vector3: return sol.global_position + Vector3(0, 1.3, 0)
+	for _f in 3: aim_hero(h, chest.call()); await get_tree().process_frame
+	for _f in 12: await get_tree().process_frame
+	await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png("%s/fight_aim.png" % out_dir); print("saved fight_aim")
+	h.fire_cd = 0.0; h.fire(); await get_tree().process_frame; await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/fight_fire.png" % out_dir); print("saved fight_fire")
+	var n := 0
+	while sol.state != "dead" and n < 12:
+		aim_hero(h, chest.call()); await get_tree().process_frame; h.fire_cd = 0.0; h.fire(); n += 1; await get_tree().process_frame
+	print("leader dead after ", n, " shots: ", sol.state == "dead")
+	for _f in 10: await get_tree().process_frame
+	await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png("%s/fight_hit.png" % out_dir); print("saved fight_hit")
+	h.sim_aim = false
+	var got := false
+	for _i in 120:
+		await get_tree().process_frame
+		for m in squad:
+			if is_instance_valid(m) and m.state != "dead" and m.flash != null and m.flash.visible: got = true
+		if got: break
+	await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png("%s/fight_back.png" % out_dir); print("saved fight_back, hero hp ", h.hp)
+	var side := sf.cross(Vector3.UP).normalized()
+	cam.global_position = sol.global_position + sf * 8.0 + side * 9.0 + Vector3(0, 2.2, 0); cam.look_at(sol.global_position + sf * 6.0 + Vector3(0, 1.1, 0)); cam.current = true
+	for _f in 6: await get_tree().process_frame
+	await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png("%s/fight_side.png" % out_dir); print("saved fight_side")
+	h.queue_free()
+
+func aim_hero(h: Hero, p: Vector3) -> void:
+	for _i in 4:
+		h.rig.rotation = Vector3(h.pitch, h.yaw, 0); var d: Vector3 = p - h.rig.to_global(h.cam.position)
+		h.yaw = atan2(-d.x, -d.z); h.pitch = atan2(d.y, Vector2(d.x, d.z).length())
+	h.rig.rotation = Vector3(h.pitch, h.yaw, 0)
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
@@ -370,6 +416,7 @@ func _ready() -> void:
 		elif a == "--nocars": no_cars = true
 		elif a == "--nopeople": no_people = true
 		elif a == "--nosoldiers": no_soldiers = true
+		elif a == "--peace": peace = true
 		elif a.begins_with("--students="): students = int(a.substr(11))
 		elif a.begins_with("--squads="): squads = int(a.substr(9))
 		elif a == "--lowtrees": low_trees = true
@@ -382,10 +429,12 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	sky_and_light(); if no_shadow: sun.shadow_enabled = false
 	make_materials(); load_chunks(); place_trees(); (place_cover() if not no_cover else null); (place_cars() if not no_cars else null); (place_flora() if not no_flora else null); (place_people() if not no_people else null)
+	if peace:
+		for sd in get_tree().get_nodes_in_group("soldiers"): sd.hostile = false
 	var views := {}
 	for v in info.views: views[v.name] = v
 	views["people"] = {}
-	views["soldiers"] = {}; views["soldiers_side"] = {}
+	views["soldiers"] = {}; views["soldiers_side"] = {}; views["fight"] = {}
 	if not play_shots:
 		spawn_player(views); return
 	cam = Camera3D.new(); cam.fov = 58; cam.far = 2500.0; cam.current = true; add_child(cam); cam.attributes = CameraAttributesPractical.new()
@@ -398,6 +447,8 @@ func _ready() -> void:
 			var wn: Node3D = people.walkers[0].node; var fw: Vector3 = wn.global_transform.basis.z
 			var cp: Vector3 = wn.global_position + fw * 7.5 + Vector3.UP * 1.55; var lp: Vector3 = wn.global_position + Vector3.UP * .95
 			v = {"pos": [cp.x, cp.y, cp.z], "look": [lp.x, lp.y, lp.z]}
+		if name == "fight":
+			await fight_scenario(); continue
 		if name == "soldiers" or name == "soldiers_side":      # the first armed patrol, from the front / from the side
 			var sw = null
 			if people != null:

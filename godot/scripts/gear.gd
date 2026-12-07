@@ -23,6 +23,21 @@ const CARRY := {
 	"shotgun": [Vector3(-0.12, -0.17, 0.24), 28.0, 2.0, true],
 	"pistol":  [Vector3(-0.20, -0.27, 0.30), 8.0, 0.0, false],
 }
+# the same grip hand position when the weapon is shouldered to fire (offset from the Spine2 joint's rest position); the weapon then points straight ahead
+const AIM := {
+	"rifle":   Vector3(-0.10, 0.13, 0.36),
+	"smg":     Vector3(-0.10, 0.13, 0.36),
+	"shotgun": Vector3(-0.10, 0.13, 0.36),
+	"pistol":  Vector3(-0.08, 0.15, 0.55),
+}
+const SHOULDER := Vector3(-0.17, 0.14, 0.0)      # the right shoulder joint, from Spine2: the weapon pitches up and down about it
+# uniforms: four colours that the camouflage blends (a plain uniform repeats one colour), and the scale of the pattern
+const UNIFORMS := {
+	"woodland": {"c": [Color(.17, .20, .11), Color(.27, .31, .17), Color(.40, .34, .20), Color(.09, .09, .06)], "scale": 9.0},
+	"black":    {"c": [Color(.06, .06, .065), Color(.075, .075, .08), Color(.05, .05, .055), Color(.09, .09, .09)], "scale": 3.0},
+	"olive":    {"c": [Color(.20, .23, .13), Color(.22, .25, .14), Color(.18, .21, .12), Color(.24, .27, .15)], "scale": 3.0},
+	"desert":   {"c": [Color(.50, .42, .29), Color(.44, .36, .24), Color(.56, .47, .33), Color(.38, .31, .20)], "scale": 8.0},
+}
 const KINDS := {"ak12": "rifle", "ak105": "rifle", "mp5": "smg", "shotgun": "shotgun", "pistol": "pistol", "makarov": "pistol"}
 
 static func fit(sk: Skeleton3D) -> float:
@@ -84,8 +99,31 @@ static func arm(sk: Skeleton3D, model: String) -> Dictionary:
 		ik.set_target_node(i, ik.get_path_to(arms[i][1]))
 		var pole := Node3D.new(); pole.name = "pole_" + side; carrier.add_child(pole); pole.transform = Transform3D(Basis(), sp + (arms[i][2] as Vector3))
 		ik.set_pole_node(i, ik.get_path_to(pole))
-	out["ik"] = ik; out["carrier"] = carrier
+	out["ik"] = ik; out["carrier"] = carrier; out["follow"] = fol
+	out["low_basis"] = b; out["low_pos"] = sp + (c[0] as Vector3) * k; out["sp"] = sp; out["k"] = k
 	return out
+
+## Takes the weapon away again (to put another one in the hands).
+static func disarm(sk: Skeleton3D, arm_: Dictionary) -> void:
+	for key in ["ik", "follow", "carrier"]:
+		var n = arm_.get(key)
+		if n != null and is_instance_valid(n):
+			(n as Node).name = "gone_" + key; (n as Node).queue_free()
+
+## Puts the weapon where it belongs this frame. aim 0 = low ready, 1 = shouldered; pitch_up (radians) tilts it with the camera; kick (0..1) is the recoil pushing it back;
+## dip (0..1) lowers it for the reload. Hands follow by IK.
+static func pose(arm_: Dictionary, aim: float, pitch_up: float, kick: float, dip: float) -> void:
+	if arm_.is_empty(): return
+	var n: Node3D = arm_.node; var k: float = arm_.k; var sp: Vector3 = arm_.sp; var kind: String = arm_.kind
+	var q := (arm_.low_basis as Basis).get_rotation_quaternion().slerp(TURN.get_rotation_quaternion(), aim)
+	var p: Vector3 = (arm_.low_pos as Vector3).lerp(sp + (AIM[kind] as Vector3) * k, aim)
+	var b := Basis(q)
+	var pv := sp + SHOULDER * k; var rot := Basis(Vector3.RIGHT, -pitch_up * aim)
+	p = pv + rot * (p - pv); b = rot * b
+	var fwd := b * Vector3(0, 0, -1)
+	p -= fwd * 0.045 * kick; b = Basis(Vector3.RIGHT, deg_to_rad(-3.0) * kick) * b
+	p += Vector3(0, -0.16, -0.05) * dip; b = Basis(Vector3.RIGHT, deg_to_rad(38.0) * dip) * b
+	n.transform = Transform3D(b, p)
 
 ## kit = {"head": "helmet"|"balaclava"|"", "vest": tint colour or null, "pack": bool, "radio": bool, "weapon": model name or ""}
 static func dress(av: Node3D, kit: Dictionary) -> Dictionary:
@@ -99,3 +137,17 @@ static func dress(av: Node3D, kit: Dictionary) -> Dictionary:
 	if kit.get("radio", false): wear(sk, "radio", "radio")
 	if kit.get("weapon", "") != "": res = arm(sk, kit["weapon"])
 	return res
+
+## The weapon falls from the hands (when its owner is hit) and lies on the ground where it lands, flat, pointing the way it was pointing.
+static func drop(ctx: Node3D, arm_: Dictionary) -> Node3D:
+	var n: Node3D = arm_.get("node")
+	if n == null or not is_instance_valid(n) or n.get_parent() == null: return null
+	var gt := n.global_transform
+	n.get_parent().remove_child(n); Fx.scene_root(ctx).add_child(n); n.global_transform = gt
+	var q := PhysicsRayQueryParameters3D.create(gt.origin + Vector3(0, .5, 0), gt.origin + Vector3(0, -3, 0)); q.collision_mask = 1
+	var r := ctx.get_world_3d().direct_space_state.intersect_ray(q)
+	var gy: float = (r.position.y + .04) if not r.is_empty() else (ctx.global_position.y + .04)
+	var f := -gt.basis.z; f.y = 0.0; f = f.normalized() if f.length() > .01 else Vector3.FORWARD
+	var dest := Transform3D(Basis(Vector3.UP, atan2(-f.x, -f.z)), Vector3(gt.origin.x + f.x * .3, gy, gt.origin.z + f.z * .3))
+	var tw := n.create_tween(); tw.set_trans(Tween.TRANS_QUAD); tw.set_ease(Tween.EASE_IN); tw.tween_property(n, "global_transform", dest, .5)
+	return n
