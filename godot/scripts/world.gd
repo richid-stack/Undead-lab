@@ -25,6 +25,8 @@ var low_trees := false      # test pictures only: leave out the close-up trees (
 var no_flora := false
 var no_shadow := false     # debugging: sun without shadows
 var use_gi := false        # SDFGI global illumination: nice on a real GPU, but it needs many frames to settle, so it is off for test pictures (--gi turns it on)
+var batch_i := 0
+var batch_n := 1
 var play_shots := false    # true: take the pictures and quit; false: let a person walk around
 var walk_secs := 0.0       # test mode: walk forward for this long, save a picture, quit
 
@@ -411,6 +413,9 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out_dir = a.substr(6)
 		elif a.begins_with("--shots="): shots = a.substr(8).split(","); play_shots = true
+		elif a.begins_with("--batch="):                    # "--batch=1/4": with "all", render only every 4th view starting at the 2nd (one Godot process per batch keeps memory down)
+			var bp := a.substr(8).split("/")
+			if bp.size() == 2: batch_i = int(bp[0]); batch_n = maxi(int(bp[1]), 1)
 		elif a == "--gi": use_gi = true
 		elif a == "--noshadow": no_shadow = true
 		elif a == "--nocover": no_cover = true
@@ -439,7 +444,12 @@ func _ready() -> void:
 	if not play_shots:
 		spawn_player(views); return
 	cam = Camera3D.new(); cam.fov = 58; cam.far = 2500.0; cam.current = true; add_child(cam); cam.attributes = CameraAttributesPractical.new()
-	if shots.is_empty() or shots[0] == "" or shots[0] == "all" or not views.has(shots[0]): shots = PackedStringArray(views.keys())
+	if shots.is_empty() or shots[0] == "" or shots[0] == "all" or not views.has(shots[0]):
+		shots = PackedStringArray()
+		var vi := 0
+		for k in views.keys():
+			if vi % batch_n == batch_i: shots.append(k)
+			vi += 1
 	for _f in 20: await get_tree().process_frame
 	for name in shots:
 		var v: Dictionary = views[name]
