@@ -64,6 +64,7 @@ func aim_at(p: Vector3) -> void:
 		hero.rig.rotation = Vector3(hero.pitch, hero.yaw, 0); var cp := hero.rig.to_global(hero.cam.position); var d := p - cp
 		hero.yaw = atan2(-d.x, -d.z); hero.pitch = atan2(d.y, Vector2(d.x, d.z).length())
 	hero.rig.rotation = Vector3(hero.pitch, hero.yaw, 0)
+	hero.body_yaw = hero.yaw + PI; hero.avatar.rotation.y = hero.body_yaw       # in play the body turns to the aim within a quarter second
 
 func chest(s: Soldier) -> Vector3:
 	return s.global_position + Vector3(0, 1.3, 0)
@@ -99,7 +100,8 @@ func _ready() -> void:
 				use_test_camera(hero.global_position + Vector3(3.2, 1.6, -.5), hero.global_position + Vector3(0, 1.4, -.6), 30.0); await frames(3); await snap("aim_side"); use_hero_camera()
 			"fire":
 				hero.sim_aim = true; aim_at(chest(sols[1])); await frames(5); refill(); hero.fire(); await frames(1); await snap("fire")
-				use_test_camera(hero.global_position + Vector3(3.2, 1.6, -.5), hero.global_position + Vector3(0, 1.4, -.9), 30.0); hero.fire_cd = 0; hero.fire(); await frames(1); await snap("fire_side"); use_hero_camera()
+				use_test_camera(hero.global_position + Vector3(3.2, 1.6, -.5), hero.global_position + Vector3(0, 1.4, -.9), 30.0); hero.fire_cd = 0; hero.fire(); await frames(1); await snap("fire_side")
+				use_test_camera(hero.global_position + Vector3(0, 7.0, 1.2), hero.global_position + Vector3(0, 1.2, -.6), 35.0); await frames(2); await snap("fire_top"); use_hero_camera()
 			"impact":
 				hero.sim_aim = true; refill(); aim_at(Vector3(-7, 1.6, -12)); await frames(4)
 				for i in 6: hero.fire(); await frames(1)

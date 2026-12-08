@@ -405,6 +405,7 @@ func aim_hero(h: Hero, p: Vector3) -> void:
 		h.rig.rotation = Vector3(h.pitch, h.yaw, 0); var d: Vector3 = p - h.rig.to_global(h.cam.position)
 		h.yaw = atan2(-d.x, -d.z); h.pitch = atan2(d.y, Vector2(d.x, d.z).length())
 	h.rig.rotation = Vector3(h.pitch, h.yaw, 0)
+	h.body_yaw = h.yaw + PI; h.avatar.rotation.y = h.body_yaw
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():

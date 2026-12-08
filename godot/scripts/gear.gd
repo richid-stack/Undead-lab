@@ -124,6 +124,8 @@ static func pose(arm_: Dictionary, aim: float, pitch_up: float, kick: float, dip
 	p -= fwd * 0.045 * kick; b = Basis(Vector3.RIGHT, deg_to_rad(-3.0) * kick) * b
 	p += Vector3(0, -0.16, -0.05) * dip; b = Basis(Vector3.RIGHT, deg_to_rad(38.0) * dip) * b
 	n.transform = Transform3D(b, p)
+	var fol = arm_.get("follow")
+	if fol != null and is_instance_valid(fol): fol.neutral = aim
 
 ## kit = {"head": "helmet"|"balaclava"|"", "vest": tint colour or null, "pack": bool, "radio": bool, "weapon": model name or ""}
 static func dress(av: Node3D, kit: Dictionary) -> Dictionary:

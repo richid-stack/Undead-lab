@@ -79,7 +79,7 @@ class Flash:
 	func show_flash(scale_: float = 1.0) -> void:
 		visible = true; frames_left = 3
 		quad.scale = Vector3.ONE * scale_ * randf_range(.8, 1.25); quad.rotation.z = randf() * TAU
-		lamp.light_energy = randf_range(5.0, 8.0) * scale_
+		lamp.light_energy = randf_range(3.5, 5.5) * scale_
 
 static func make_flash(muzzle: Node3D) -> Flash:
 	var f := Flash.new(); f.name = "flash"; f.visible = false
@@ -87,7 +87,7 @@ static func make_flash(muzzle: Node3D) -> Flash:
 	var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	m.albedo_texture = star_texture(); m.albedo_color = Color(2.6, 2.0, 1.2); m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED; m.billboard_keep_scale = true; m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	q.material_override = m; q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; f.add_child(q); f.quad = q
-	var l := OmniLight3D.new(); l.light_color = Color(1.0, .72, .38); l.omni_range = 9.0; l.light_energy = 6.0; l.shadow_enabled = false; f.add_child(l); f.lamp = l
+	var l := OmniLight3D.new(); l.light_color = Color(1.0, .72, .38); l.omni_range = 8.0; l.light_energy = 4.0; l.light_specular = .4; l.shadow_enabled = false; f.add_child(l); f.lamp = l
 	muzzle.add_child(f); return f
 
 # ---------------------------------------------------------------- tracers
